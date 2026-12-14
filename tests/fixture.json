@@ -1,0 +1,25 @@
+{
+  "book": "test-only",
+  "ideas": [
+    {
+      "id": "personal-test-demo",
+      "mine": true,
+      "t": "Pickaxe",
+      "g": "Tools",
+      "n": "Strata",
+      "c": "CY",
+      "effect": "Show the type of the block under the cursor.",
+      "limit": "Only visible surfaces."
+    }
+  ],
+  "choices": {
+    "Pickaxe-Excavation": {
+      "state": "Revise",
+      "note": "Test note with a line break.\nKeep 3×3."
+    },
+    "personal-test-demo": {
+      "state": "Keep",
+      "note": "Test entry only."
+    }
+  }
+}

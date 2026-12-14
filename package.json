@@ -1,0 +1,14 @@
+{
+  "name": "luminancy-imbuements",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local tools/server.js",
+    "test": "node --test tests/*.test.js",
+    "link": "node tools/link.js"
+  }
+}
