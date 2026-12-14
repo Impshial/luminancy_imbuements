@@ -1,3 +1,4 @@
 .env*
 *Reviewed*.html
 *backup*.json
+supabase/.temp/
