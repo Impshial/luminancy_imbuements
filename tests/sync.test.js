@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import * as model from '../public/model.js'
 const src=readFileSync(new URL('../public/app.js',import.meta.url),'utf8').replace(/^import[^\n]*\n/,'').replace(/\nsync\(\)\s*$/,'')
-const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8')
+const html=readFileSync(new URL('../public/imbuements.html',import.meta.url),'utf8')
 class El{
  constructor(){this.options=[];this.children=[];this.els={};this.value='';this.dataset={};this.textContent=''}
  add(x){this.options.push(x)}

@@ -1,6 +1,29 @@
-# Luminancy Imbuements
+# Luminancy design tools
 
-A single shared catalog with no sign-in screen. The app has a small Node backend, a browser interface and one Supabase table. No third-party npm dependencies are required. Use Node 22.12+ or 24. Open START-HERE.md for the Codex task.
+The homepage links to Imbuements and the Resonator Simulator. Run `npm start` and open the existing private bookmark. The catalog keeps its existing Supabase configuration. The simulator works without database credentials.
+
+| Page | Path | Storage |
+| --- | --- | --- |
+| Home | / | No database requests |
+| Imbuements | /imbuements.html | Existing catalog backend and pending drafts |
+| Resonator Simulator | /resonator.html | Browser storage and JSON layout files |
+
+When a valid private bookmark is present, Home passes its fragment only to Imbuements. The simulator opens separately so the original bookmark stays open. The catalog's home link keeps the fragment. Do not share the private URL.
+
+## Resonator Simulator
+
+- Choose White light and press Extract for a single pulse. The first Resource Block adds the active colors to the white carrier. A sample disappears during the run and only pure hits light collectors. Simulate returns to the editable preview. Run again starts with a fresh copy. No end-of-run statistics are shown.
+- A bare Splitter takes the strongest color left. The rest leave on the right. A single incoming color always goes left. A lens picks a color out of a mix. If absent, the entire mix goes right. A Dampener discards the right output.
+- Drag any empty tile to pan. A short click still places the selected tool. Middle-drag or Space-drag pans over equipment. With Select, drag equipment to the edge to keep scrolling. Scroll to zoom and Shift-scroll over a rotatable device to turn it.
+- Fit layout frames every device. Find source returns to the Resonator at 100%. The editing area covers 16,384 tiles on each axis, with a 4,096-platform limit per layout. The grid draws only the visible area.
+- Save layout exports a portable JSON file. Load layout accepts earlier workbench files. To move a layout from a downloaded HTML file to the hosted simulator, use Save layout on the original and Load layout on the site.
+- This models paths and single-shot capture. Fuel, numeric SU values, material inventories and persistent collector storage are outside this simulation.
+
+To add another tool later, add a link card to `public/index.html`, add its assets to `tools/server.js` and optionally add a short route in `vercel.json`. No placeholder is linked.
+
+## Imbuements
+
+A single shared catalog with no sign-in screen. The app has a small Node backend, a browser interface and one Supabase table. No third-party npm dependencies are required. Use Node 22.12+ or 24.
 
 ## Open the configured local copy
 

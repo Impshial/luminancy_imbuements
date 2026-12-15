@@ -23,5 +23,15 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/imbuements",
+      "destination": "/imbuements.html"
+    },
+    {
+      "source": "/resonator",
+      "destination": "/resonator.html"
+    }
   ]
 }

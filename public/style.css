@@ -40,3 +40,5 @@ fieldset{border:0;padding:0;min-width:0;margin:0}legend{padding:0;margin:0 0 7px
 #sync[data-state=ok]::before{background:#22815f}#sync[data-state=error]::before{background:#bf5c24}
 #retry{border-radius:6px;background:#503785;color:#fff;padding:4px 12px}
 .actions button{padding:8px 12px}textarea{scroll-margin-top:90px}
+
+a.logo{color:inherit;text-decoration:none}a.logo:hover span{color:white}
