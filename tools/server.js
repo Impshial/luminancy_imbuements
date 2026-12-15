@@ -7,12 +7,9 @@ const assets = [
   "app.js",
   "model.js",
   "style.css",
-  "imbuements.html",
-  "home.css",
+  "bookmark.js",
+  "drafts.js",
   "favicon.svg",
-  "home.js",
-  "book.png",
-  "optics.png",
   "resonator.html",
   "resonator.css",
   "optics.js",
@@ -22,7 +19,7 @@ const assets = [
 ]
 const files = Object.fromEntries(assets.map(name=>['/'+name,name]))
 files['/']='index.html'
-files['/imbuements']='imbuements.html'
+files['/imbuements']=files['/imbuements.html']='index.html'
 files['/resonator']='resonator.html'
 const mime={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',svg:'image/svg+xml'}
 createServer(async (req,res)=>{
@@ -40,4 +37,4 @@ createServer(async (req,res)=>{
  res.setHeader('Content-Type',mime[file.split('.').pop()]+(file.endsWith('.png')?'':'; charset=utf-8'))
  res.end(await readFile(new URL('../public/'+file,import.meta.url)))
  }catch{res.writeHead(500).end()}
-}).listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('http://127.0.0.1:'+(process.env.PORT||3000)+'/  Open your private bookmark.'))
+}).listen(Number(process.env.PORT||3000),'127.0.0.1',()=>console.log('http://127.0.0.1:'+(process.env.PORT||3000)+'/'))

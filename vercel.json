@@ -27,7 +27,11 @@
   "rewrites": [
     {
       "source": "/imbuements",
-      "destination": "/imbuements.html"
+      "destination": "/index.html"
+    },
+    {
+      "source": "/imbuements.html",
+      "destination": "/index.html"
     },
     {
       "source": "/resonator",

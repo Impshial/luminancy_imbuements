@@ -1,4 +1,5 @@
-import {valid,same,imported,reconcile} from './model.js'
+import {valid,validRecord,same,imported,reconcile,recoverDrafts} from './model.js'
+import {draftKey,readDrafts,writeDraft} from './drafts.js'
 
 const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), choices=Object.create(null)
 const colors={R:['Red','Force','#E53935'],O:['Orange','Heat','#FF8800'],Y:['Yellow','Radiance','#FFE135'],G:['Green','Life','#35D04F'],C:['Cyan','Cohesion','#00E5E5'],B:['Blue','Space','#2855FF'],V:['Violet','Essence','#A020F0']}
@@ -9,7 +10,7 @@ let mineOnly=false,editing="",pending=""
 const safe=x=>String(x).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))
 const norm=v=>v.trim().replace(/\s+/g,' ')
 const key=v=>norm(v).toLowerCase()
-const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)
 function selectMine(v){mineOnly=v;$('mine').setAttribute('aria-pressed',String(v))}
 function resetFilters(){group='All';item='';$('color').value=$('state').value=$('search').value='';selectMine(false)}
 function editorTargets(){
@@ -45,6 +46,7 @@ function commit(e){
  if(!t)return fail('Choose an item or type its name.','target')
  if(!n)return fail('Give this Imbuement a name.','titleField')
  if(!effect)return fail('Describe the effect first.','effectField')
+ if(!editing&&data.length-initialCount>=2000)return fail('The catalog already has 2,000 custom ideas.','titleField')
  const same=data.find(d=>key(d.t)===key(t)&&d.id!==editing)
  if(same&&same.g!==g)return fail('This item is listed under '+same.g+'. Choose that category.','cat')
  if(same)t=same.t
@@ -69,7 +71,7 @@ function removeIdea(){
 function customControls(d,a){
  a.id='card-'+d.id
  const box=document.createElement('div');box.className='customactions'
- box.innerHTML='<small>My idea</small><button>Edit</button><button>Delete</button>'
+ box.innerHTML='<small>Custom idea</small><button>Edit</button><button>Delete</button>'
  box.querySelector('button').onclick=()=>openEditor(d)
  box.querySelector('button:last-child').onclick=()=>{
  pending=d.id;$('deleting').textContent=d.n+' on '+d.t+' and its notes will be removed from this catalog.'
@@ -108,15 +110,16 @@ function nav(){
  $('items').value=item
 }
 function render(){
- $('mine').textContent='My ideas ('+(data.length-initialCount)+')'
+ $('mine').textContent='Custom ideas ('+(data.length-initialCount)+')'
  stats();let q=$('search').value.toLowerCase().trim(),filter=$('state').value,c=$('color').value
  let list=data.filter(d=>(!mineOnly||d.mine)&&(group==='All'||group===d.g)&&(!item||d.t===item)&&(!filter||decisionFor(d)===filter)&&d.c.includes(c)&&[d.g,d.t,d.n,d.effect,d.limit,note(d)].join(' ').toLowerCase().includes(q))
  $('rule').textContent=item==='Pickaxe'?'Proposed combination rule • A direct hit sets the 3×3 plane. Only the original ore can start a vein. Count overlapping blocks once, then apply Fortune, AutoSmelt and Magnetism in that order. Silk Touch bypasses smelting.':rules[group]
  $('heading').textContent=(item|| (group==='All'?'All items':group))+'  ·  '+list.length+ (list.length===1?' idea':' ideas')
  $('cards').replaceChildren()
- if(!list.length)$('cards').textContent=mineOnly&&data.length===initialCount?'Choose + New Imbuement to start your own list.':'No matches. Clear filters to see the full catalog.'
+ if(!list.length)$('cards').textContent=mineOnly&&data.length===initialCount?'Use + New Imbuement to add a custom idea.':'No matches. Clear filters to see the full catalog.'
  for(let d of list){
  let a=document.createElement('article'),title=safe(d.n),target=safe(d.t)
+ a.dataset.entryId=d.id
  a.innerHTML='<div class="row"><span class="label">'+target+'</span><select aria-label="Decision for '+target+' '+title+'"></select></div><h2>'+title+'</h2><div class="spectrum">'+(d.c?[...d.c].map(k=>swatch(k)).join(''):'<span class="muted">Spectra undecided</span>')+'</div><p>'+safe(d.effect)+'</p>'+(d.limit?'<div class="limit">'+safe(d.limit)+'</div>':'')+(d.fixed?'<div class="line"><span class="baseline">Original choice</span> · '+safe(d.fixed)+'</div>':'')+'<details class="note"><summary></summary><textarea aria-label="Notes for '+target+' '+title+'" placeholder="What would you change?"></textarea></details>'
  if(d.mine)customControls(d,a)
  let sel=a.querySelector('select'),ta=a.querySelector('textarea'),sm=a.querySelector('summary')
@@ -131,26 +134,61 @@ $('color').onchange=$('state').onchange=render
 $('items').onchange=()=>{item=$('items').value;render()}
 $('clear').onclick=()=>{resetFilters();nav();render()}
 function dl(txt,name,mime){const url=URL.createObjectURL(new Blob([txt],{type:mime})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)}
-const md=value=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const md=value=>value.replace(/[!-/:-@\[-`{-~]/g,ch=>'&#'+ch.charCodeAt(0)+';')
 $('export').onclick=()=>{
  let text='# Luminancy Imbuements\n\nSpectra and tuning are proposals.\n',last=''
  for(let d of [...data].sort((a,b)=>groups.indexOf(a.g)-groups.indexOf(b.g)||a.t.localeCompare(b.t))){if(d.t!==last){text+='\n## '+d.g+' / '+md(d.t)+'\n\n';last=d.t}
- text+='- **'+decisionFor(d)+' · '+md(d.n)+'** '+(d.mine?'[My idea] ':'')+'('+(d.c?[...d.c].map(k=>colors[k][0]).join(' + '):'Spectra undecided')+') '+md(d.effect)+' '+md(d.limit)+(note(d)?'\n  - Note · '+md(note(d)).replaceAll('\n','\n    '):'')+'\n'}
+ text+='- **'+decisionFor(d)+' · '+md(d.n)+'** '+(d.mine?'[Custom idea] ':'')+'('+(d.c?[...d.c].map(k=>colors[k][0]).join(' + '):'Spectra undecided')+') '+md(d.effect)+' '+md(d.limit)+(note(d)?'\n  - Note · '+md(note(d)).replaceAll('\n','\n    '):'')+'\n'}
  dl(text,'Luminancy-Imbuement-Notes.md','text/markdown;charset=utf-8')
 }
 
-const token=new URLSearchParams(location.hash.slice(1)).get('key')
+const writer=uid()
 const empty=()=>({ideas:[],choices:{}})
-const draftKey='luminancy.pending.v1.'+token?.slice(0,16)
+let heldDrafts=[], acknowledged=[], reviewRequested=false, pendingCacheWrites=0
 let base,ready=false,busy=false,dirty=false,timer,again=false,cacheOK=true,needsRefresh=false
 function banner(msg,state='wait',retry=false){
  $('sync').textContent=msg;$('sync').dataset.state=state;$('retry').hidden=!retry
 }
 function snapshot(){return structuredClone({ideas:data.slice(initialCount),choices})}
 function cache(){
- try{if(dirty)localStorage.setItem(draftKey,JSON.stringify({base,local:snapshot()}))
- else localStorage.removeItem(draftKey)
- cacheOK=true}catch{cacheOK=false}
+ const draft=dirty?{base,local:snapshot()}:null
+ const retire=dirty?[]:acknowledged.slice()
+ const write=()=>{
+  writeDraft(localStorage,writer,draft,retire)
+  acknowledged=acknowledged.filter(entry=>!retire.includes(entry))
+  cacheOK=true
+ }
+ const failed=()=>{
+  cacheOK=false
+  if(dirty)banner('Unsaved changes. Keep this tab open or download a backup.','error',true)
+ }
+ // Serialize updates to the shared draft list, including between tabs.
+ if(globalThis.navigator?.locks){
+  pendingCacheWrites++
+  navigator.locks.request(draftKey,write).catch(failed).finally(()=>pendingCacheWrites--)
+ }else{try{write()}catch{failed()}}
+}
+function recover(drafts,resolve){
+ const plan=recoverDrafts(base.payload,drafts,resolve)
+ if(!valid(plan.payload)){
+  heldDrafts=drafts
+  $('recover').hidden=false
+  apply(base.payload)
+  $('toast').textContent='Pending edits exceed the catalog limits and are still saved on this device.'
+  return
+ }
+ heldDrafts=[]
+ for(const source of drafts){
+  const remainder=plan.leftovers.get(source)
+  const keep=remainder?{id:source.id||uid(),...remainder}:null
+  if(keep)heldDrafts.push(keep)
+  if(!keep||!same(source,keep))acknowledged.push({source,keep})
+ }
+ $('recover').hidden=!heldDrafts.length
+ apply(plan.payload)
+ dirty=!same(plan.payload,base.payload)
+ if(dirty)banner('Saving changes…')
+ if(dirty||acknowledged.length)cache()
 }
 function apply(p){
  if(!valid(p))throw new Error('Invalid catalog')
@@ -168,45 +206,43 @@ function persist(delay=0){
 function queue(delay=0){clearTimeout(timer);timer=setTimeout(sync,delay)}
 async function api(input){
  const r=await fetch('/api/catalog',{method:input?'PUT':'GET',cache:'no-store',redirect:'error',
- headers:{Authorization:'Bearer '+token,...(input?{'Content-Type':'application/json'}:{})},
+ headers:input?{'Content-Type':'application/json'}:{},
  body:input?JSON.stringify(input):undefined,signal:AbortSignal.timeout(15000)})
  if(!r.ok)throw Object.assign(new Error('Load or save failed'),{code:r.status})
  const state=await r.json()
- if(!Number.isSafeInteger(state.revision)||!valid(state.payload))throw Error('Bad result')
+ if(!validRecord(state))throw Error('Invalid catalog response')
  return state
 }
 function conflict(id,a,b,importing=false){
  const display=x=>x?JSON.stringify(x,null,1):'Removed'
  return confirm('Two versions of '+id+' exist.\n\n'+(importing?'Imported':'This device')+'\n'+display(a)+'\n\nExisting version\n'+display(b)+'\n\nOK keeps the '+(importing?'imported':'local')+' version. Cancel keeps the existing version.')
 }
-function dialogOpen(){return $('editor').open||$('confirmRemove').open}
+let composing=false
+document.addEventListener('compositionstart',()=>{composing=true})
+document.addEventListener('compositionend',()=>{composing=false;if(needsRefresh||dirty)queue()})
+function dialogOpen(){return composing||$('editor').open||$('confirmRemove').open}
 function refreshCatalog(payload){
  const active=document.activeElement
- const label=active?.matches('article textarea,article select')&&active.getAttribute('aria-label')
+ const id=active?.matches('article textarea,article select')&&active.closest('article').dataset.entryId
  const selection=active?.tagName==='TEXTAREA'?[active.selectionStart,active.selectionEnd]:null
  apply(payload)
- if(!label)return
- const control=document.querySelector('[aria-label="'+CSS.escape(label)+'"]')
+ if(!id)return
+ const control=document.querySelector('article[data-entry-id="'+CSS.escape(id)+'"] '+active.tagName.toLowerCase())
  if(!control)return
  if(selection){control.closest('details').open=true;control.setSelectionRange(...selection)}
  control.focus({preventScroll:true})
 }
 async function sync(){
  if(busy){again=true;return}
- if(!/^[a-f0-9]{64}$/.test(token||'')){banner('Open your private catalog bookmark to view and edit your Imbuements.','error');return}
  if(!ready)banner('Opening your catalog…')
  busy=true
  try{
   const opening=!ready
   if(opening){
    base=await api()
-   let cached
-   try{cached=JSON.parse(localStorage.getItem(draftKey))}catch{}
-   let start=base.payload
-   if(valid(cached?.base?.payload)&&valid(cached?.local)){
-    start=reconcile(cached.base.payload,cached.local,base.payload,conflict)
-   }
-   apply(start);ready=true;dirty=!same(start,base.payload);cache()
+   let drafts=[]
+   try{drafts=readDrafts(localStorage)}catch{cacheOK=false}
+   recover(drafts);ready=true
    $('content').hidden=$('actions').hidden=false
   }
   if(!dirty&&!opening){
@@ -217,12 +253,16 @@ async function sync(){
     base=incoming;refreshCatalog(base.payload)
    }
    needsRefresh=false
+   if(reviewRequested&&!dirty&&!dialogOpen()){
+    reviewRequested=false
+    recover(heldDrafts,conflict)
+   }
   }else if(dirty){
    const current=snapshot()
    banner('Saving changes…')
    try{
     const updated=await api({revision:base.revision,payload:current})
-    if(!same(updated.payload,current))throw Error('Write verification failed')
+    if(updated.revision!==base.revision+1||!same(updated.payload,current))throw Error('Write verification failed')
     base=updated
     dirty=!same(current,snapshot());cache()
    }catch(err){
@@ -230,13 +270,14 @@ async function sync(){
     const incoming=await api()
     if(dialogOpen()){banner('Another device edited the catalog. Finish editing to merge changes.','error',true);return}
     const combined=reconcile(base.payload,snapshot(),incoming.payload,conflict)
-    apply(combined);base=incoming;dirty=!same(combined,base.payload);cache()
+    refreshCatalog(combined);base=incoming;dirty=!same(combined,base.payload);cache()
    }
   }
-  if(dirty){again=true;return}
+  if(dirty||reviewRequested){again=true;return}
+  if(heldDrafts.length){banner('Pending edits need review.');return}
   banner('Synced · '+(base.revision?'Last change '+new Date(base.updated_at).toLocaleString():'Ready for edits'),'ok')
  }catch(err){
-  let msg=err.code===403?'This private link is invalid or has been replaced.':err.code===503?'The server needs its database settings and setup script.':err.code===413?'Catalog too large. Download a backup.':err.code===400?'Changes could not be validated. Download a backup.':'Cannot reach the database.'
+  let msg=err.code===403?'Open this site directly to save changes.':err.code===503?'The shared catalog is unavailable. Retry to load it.':err.code===413?'Catalog too large. Download a backup.':err.code===400?'Changes could not be validated. Download a backup.':'Cannot reach the database.'
   if(dirty)msg+=cacheOK?' Pending edits are on this device.':' Unsaved edits. Keep this window open and download a backup.'
   banner(msg,'error',true)
  }finally{busy=false;if(again){again=false;queue(150)}}
@@ -259,10 +300,10 @@ $('importer').onchange=async()=>{
   resetFilters();apply(merged);persist()
  }catch{alert('Could not import this file. Choose a valid JSON backup or a reviewed catalog HTML file.')}
 }
-window.addEventListener('hashchange',()=>location.reload())
+$('recover').onclick=()=>{reviewRequested=true;queue()}
 window.addEventListener('online',()=>queue())
 window.addEventListener('focus',()=>{queue(250)})
-window.addEventListener('beforeunload',e=>{if(dirty&&!cacheOK){e.preventDefault();e.returnValue=''}})
+window.addEventListener('beforeunload',e=>{if(dirty&&(!cacheOK||pendingCacheWrites)){e.preventDefault();e.returnValue=''}})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden||dirty)queue()})
 document.addEventListener('close',()=>{if(needsRefresh||dirty)queue()},true)
 setInterval(()=>{if(!document.hidden&&ready&&!busy&&(dirty||!dialogOpen()))queue()},25000)

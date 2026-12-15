@@ -1,16 +1,7 @@
-# Codex task • Standalone Luminancy Imbuements site
+# Luminancy
 
-Use this folder as a standalone web project. Finish setup, connect and verify this site for the owner. The owner will deploy it to Vercel personally. Do not deploy it or change either Minecraft repository. Do not add login, accounts, OAuth, passwords, email or a Supabase Auth flow. This supersedes the previous sign-in prompt.
+Open [Luminancy](https://luminancy-imbuements.vercel.app/) to view or edit the shared Imbuements catalog. Changes are available on other devices after **Synced** appears.
 
-## Intended behavior
+Use **Resonator Simulator** to open the simulator. Layouts save in the current browser. **Save layout** and **Load layout** transfer a layout between devices.
 
-The owner bookmarks a private link and uses the same link on desktop and mobile. Everyone with that link can read and edit the same catalog. The bare domain must never reveal personal decisions or allow writes. The client sends the private key from the URL fragment to its own server. The server checks the configured hash and talks to Supabase. The database credential must remain server-side. Preserve the export, import, custom idea editor, the 123 default proposals across 50 items and the four chosen pickaxe abilities.
-
-## Work to complete
-
-1. Inspect this project, its README, local environment and available Supabase connection. Use the owner's explicitly selected Supabase project. If no destination is configured, obtain the project selection before modifying a remote database. Do not reuse a different app's project on the basis that it happens to be active. Leave unrelated tables, auth settings, data and permissions unchanged.
-2. Check for an existing catalog schema and inspect it before applying supabase/setup.sql. If there is an incompatible table with this name, avoid changing it and resolve the naming conflict first. Verify the singleton row, server grants, RLS and denial of direct anonymous access. Preserve existing data. Do not send credentials to chat, source control or browser code.
-3. Set up the server variables from README.md in an ignored .env.local file using available secure configuration. Generate the private link once if needed, privately on the owner's machine, and retain the matching hash across moves. Do not regenerate it on launch. If configuration is missing, complete all independent work, then identify which settings remain. Do not simulate a successful database connection.
-4. Run npm test, then npm start. Exercise the actual UI with a local browser. Verify custom creation, notes, decisions, deletion, filtering, JSON backup and restoring a reviewed HTML file. Check both a phone layout and a desktop layout. Test failures and two-device concurrency in isolated test data. A second device should see changes on load, focus or refresh. Verify the backend write and readback. Never seed test records into the owner's catalog.
-5. If the owner supplies a reviewed HTML copy or JSON backup, preview the real import, respect conflicting edits, then verify the owner's changes against the live database after saving. The included tests/fixture.json is synthetic. The built-in catalog is not a copy of the owner's browser storage. Never claim existing changes were recovered without a real import or previously saved data.
-6. Fix any problems found, keep this project portable, and provide the tested standalone source and a short Vercel handoff. List the names of variables and the private bookmark procedure without printing their secret values. Report what was verified locally and against Supabase, along with any remaining owner actions. Deployment stays with the owner.
+For local development or deployment, see [README.md](README.md).

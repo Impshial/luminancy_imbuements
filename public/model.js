@@ -64,3 +64,58 @@ export function imported(raw){
  if(!valid(result))throw new Error('Invalid catalog data.')
  return result
 }
+
+export function validRecord(record) {
+  return Number.isSafeInteger(record?.revision) && record.revision >= 0 && valid(record.payload) &&
+    typeof record.updated_at === 'string' && Number.isFinite(Date.parse(record.updated_at))
+}
+
+// Only the delta from each draft's saved base is eligible for recovery.
+export function recoverDrafts(remote, drafts, resolve) {
+  const current = flat(remote)
+  const merged = new Map(current)
+  const proposals = new Map()
+  const disputedIds = new Set()
+  for (const draft of drafts) {
+    const before = flat(draft.base.payload)
+    const after = flat(draft.local)
+    for (const id of new Set([...before.keys(), ...after.keys()])) {
+      const old = before.get(id), value = after.get(id)
+      if (same(old, value) || same(current.get(id), value)) continue
+      if (!proposals.has(id)) proposals.set(id, [])
+      proposals.get(id).push({draft, value, old})
+    }
+  }
+  for (const [id, changes] of proposals) {
+    const existing = current.get(id)
+    let selected = changes[0].value
+    const disputed = changes.some(change => !same(change.old, existing) || !same(change.value, selected))
+    if (disputed) {
+      if (!resolve) {
+        disputedIds.add(id)
+        continue
+      }
+      selected = existing
+      const seen = []
+      for (const {value} of changes) {
+        if (!seen.some(previous => same(previous, value)) && resolve(id, value, selected)) selected = value
+        seen.push(value)
+      }
+    }
+    if (selected) merged.set(id, selected)
+    else merged.delete(id)
+  }
+  // Once the safe changes are acknowledged, retain only the disputed deltas.
+  const leftovers = new Map()
+  for (const draft of drafts) {
+    const before = flat(draft.base.payload), after = flat(draft.local)
+    const old = new Map(), next = new Map()
+    for (const id of disputedIds) {
+      if (same(before.get(id), after.get(id)) || same(after.get(id), current.get(id))) continue
+      if (before.has(id)) old.set(id, before.get(id))
+      if (after.has(id)) next.set(id, after.get(id))
+    }
+    if (old.size || next.size) leftovers.set(draft, {base:{revision:draft.base.revision,payload:unflat(old)},local:unflat(next)})
+  }
+  return {payload:unflat(merged), leftovers}
+}
