@@ -1,9 +1,9 @@
-import {codes,effectiveCost,costText,costEditor} from './cost.js'
+import {codes,names,domains,effectiveCost,costText,costEditor} from './cost.js'
 import {valid,validRecord,same,imported,reconcile,recoverDrafts} from './model.js'
 import {draftKey,readDrafts,writeDraft} from './drafts.js'
 
 const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), choices=Object.create(null)
-const colors={R:['Red','Force','#E53935'],O:['Orange','Heat','#FF8800'],Y:['Yellow','Radiance','#FFE135'],G:['Green','Life','#35D04F'],C:['Cyan','Cohesion','#00E5E5'],B:['Blue','Space','#2855FF'],V:['Violet','Essence','#A020F0']}
+const swatchHues = ['#E53935','#FF8800','#FFE135','#35D04F','#00E5E5','#2855FF','#A020F0']
 const groups=['All',...new Set(data.map(d=>d.g))],states=['Review','Keep','Revise','Later','Cut']
 
 const categories=groups.slice(1), initialCount=data.length
@@ -98,9 +98,9 @@ Utility:'Bind destinations and samples deliberately. An Imbuement can remember a
 Luminancy:'These are future options, including devices still in design. Extraction stays a single shot. Mixed beams cannot fill collectors and vials can never hold partial measures.',
 Automatons:'Optional add-on only. Attach the magic to equipment or a component. Ordinary Automaton jobs remain available without Imbuements.'
 }
-function swatch(c,legend=false){let [name,domain,hex]=colors[c];return '<span class="tag"><i class="dot" style="background:'+hex+'"></i>'+name+(legend?' <small>· '+domain+'</small>':'')+'</span>'}
-$('legend').innerHTML=Object.keys(colors).map(k=>swatch(k,true)).join('')
-for(let [c,[name,domain]] of Object.entries(colors))$('color').add(new Option(name+' · '+domain,c))
+function swatch(c,legend=false){const i=codes.indexOf(c), name=names[i], domain=domains[i], hex=swatchHues[i];return '<span class="tag"><i class="dot" style="background:'+hex+'"></i>'+name+(legend?' <small>· '+domain+'</small>':'')+'</span>'}
+$('legend').innerHTML=codes.map(k=>swatch(k,true)).join('')
+for(const [i,c] of codes.entries())$('color').add(new Option(names[i]+' · '+domains[i],c))
 for(let s of states)$('state').add(new Option(s,s))
 function decisionFor(d){return choices[d.id]?.state||(d.fixed?'Keep':'Review')}
 function note(d){return choices[d.id]?.note||''}

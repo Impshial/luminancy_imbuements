@@ -4,7 +4,10 @@
 <script type="module" src="/spectra.js"></script></head><body><header><a class="logo" aria-label="Luminancy homepage" href="/"><svg width="31" height="38" viewBox="0 0 32 40" aria-hidden="true"><path fill="#ac88ed" d="M16 0 29 12 26 27 16 40 6 27 3 12Z"/><path fill="#eddfff" d="M16 0 10 13 3 12Z"/><path fill="#cfb7ff" d="M16 0 22 13 10 13Z"/><path fill="#8964c4" d="M10 13 16 40 22 13Z"/><path fill="#684293" d="M22 13 29 12 26 27 16 40Z"/></svg>Luminancy</a><nav class="tool-nav" aria-label="Tools"><a href="/imbuements">Imbuements</a><a href="/spectra" aria-current="page">Spectra Catalog</a><a href="/resonator">Resonator Simulator</a></nav></header>
 <div class="syncbar"><div class="syncrow"><span id="sync" role="status">Opening catalog…</span><button id="retry" hidden>Retry / review</button></div></div>
 <main id="catalog" hidden><div class="intro"><div><h1>Spectra Catalog</h1><p>Extraction yield in SU per item.</p></div><button id="pack">Download data pack</button></div>
-<div class="row"><div class="views"><button id="itemsView" aria-pressed="true">Items</button><button id="tagsView" aria-pressed="false">Group by tag</button></div><span id="counts"></span></div>
+<aside class="spectra-guide" aria-label="Spectra color guide">
+  <details id="colorGuide"><summary>Color guide</summary><dl id="meanings"></dl></details>
+</aside>
+<div class="catalog-workspace"><div class="row"><div class="views"><button id="itemsView" aria-pressed="true">Items</button><button id="tagsView" aria-pressed="false">Group by tag</button></div><span id="counts"></span></div>
 <div class="filters"><input type="search" id="search" aria-label="Search materials or tags" placeholder="Search name, registry ID or tag">
 <select id="ns" aria-label="Namespace"><option value="">All namespaces</option></select>
 <select id="kind" aria-label="Profile kind"><option value="">All kinds</option><option value="items">Items</option><option value="blocks">Block fallbacks</option></select>
@@ -16,4 +19,5 @@
 <div class="paging"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
 <details id="transfer"><summary>Backup and tag membership</summary><p id="snapshot"></p><div class="actions"><button id="backup">Back up Spectra</button><button id="restore">Restore backup</button><button id="tags">Import item tags</button><button id="member">Add tag member</button></div>
 <p>Item profiles take priority over block fallbacks. Omitting a profile leaves lower-priority yields active, including built-in Sugar Cane.</p></details>
+</div>
 <input type="file" id="upload" hidden><dialog id="detail"><div class="row"><h2 id="detailTitle"></h2><button id="close" autofocus>Close</button></div><div id="detailBody"></div></dialog></main></body></html>

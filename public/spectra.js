@@ -1,4 +1,4 @@
-import {codes,names,hues,parseAmount} from './cost.js'
+import {codes,names,domains,hues,parseAmount} from './cost.js'
 import {blankItem,cellEdit,linkEdit,enableTag,conflicts,equal,idValid,metadata,splitKey,stats,transaction,values} from './spectra-model.js'
 import {SpectraSession} from './spectra-sync.js'
 import {membershipCSV,membershipPack,packFiles,refreshMembers,restore,zip} from './spectra-transfer.js'
@@ -24,6 +24,27 @@ let view='items',page=0,detailKey='',fileMode='',pendingPaint=false
 const viewMemory={items:{page:0,scroll:0},tags:{page:0,scroll:0}},limit=25
 const namesFor=(p)=>codes.filter(c=>p[c]>0).sort((a,b)=>p[b]-p[a]).map(c=>names[codes.indexOf(c)]+' '+p[c]).join(' → ')
 for(const [i,c] of codes.entries()){$('color').add(new Option(names[i],c));$('sort').add(new Option('Highest '+names[i],c))}
+const descriptions = [
+  'Physical strength and impact, as in stone and anvils.',
+  'Fuel and heat, as in charcoal and lava.',
+  'Light, as in glowstone and glowstone dust.',
+  'Growth and living material, as in wood and sugar cane.',
+  'What holds materials together, as in glass and packed ice.',
+  'Distance and movement through space, as in ender pearls.',
+  'Magic and enchantment, as in Nether stars and bottles of enchanting.'
+]
+for(const [i,name] of names.entries()){
+  const term=el('dt'), dot=el('i',undefined,'dot')
+  dot.style.backgroundColor=hues[i]
+  dot.setAttribute('aria-hidden','true')
+  term.append(dot, name+' · '+domains[i])
+  $('meanings').append(term,el('dd',descriptions[i]))
+}
+const wideGuide=matchMedia('(min-width: 1100px)')
+function setGuideLayout(){ $('colorGuide').open=wideGuide.matches }
+setGuideLayout()
+wideGuide.addEventListener('change',setGuideLayout)
+
 for(const title of ['Material / tag',...names,'Total SU','Status']){
   const i=names.indexOf(title),th=el('th',title,i<0?'':'color-col')
   if(i>=0){const dot=el('i',undefined,'dot');dot.style.backgroundColor=hues[i];th.prepend(dot)}

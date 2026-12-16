@@ -2,6 +2,7 @@ import defaults from './cost-defaults.js'
 
 export const codes = [...'ROYGCBV']
 export const names = ['Red','Orange','Yellow','Green','Cyan','Blue','Violet']
+export const domains = ['Force','Heat','Radiance','Life','Cohesion','Space','Essence']
 export const hues = ['#FF465E','#FF912D','#FFE158','#50F298','#26E8FF','#4084FF','#BF75FF']
 export const validAmount = value => value === null || (Number.isInteger(value) && value >= 0 && value <= 2147483647)
 export function parseAmount(text) {

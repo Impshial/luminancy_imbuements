@@ -2,3 +2,18 @@
 @media(max-width:820px){.color-col{display:none}#tableWrap{max-height:65vh}.filters>*{flex:1 1 8rem}.tool-nav{flex-wrap:wrap}#catalog .row{flex-wrap:wrap}.name-button{text-decoration:underline}#detailBody .su{max-width:none}.paging{justify-content:center}}
 
 #pack,.views button,.paging button,#transfer button{padding:.48rem .8rem;border-radius:.42rem;background:#e9e4f1;color:#342b49}#pack,.views button[aria-pressed=true]{background:#413153;color:white}.paging button:disabled,.filters button:disabled{opacity:.5}#detailBody .fields>div{min-width:0}#detailBody small{display:block}#detailBody label input{margin-top:.22rem}#catalog th,#catalog td{border-bottom-color:#dcd6e2}#sync[data-state=ok]::before{background:#2b8b51}
+
+.catalog-workspace { min-width: 0 }
+.spectra-guide { margin: 14px 0; color: #272335 }
+.spectra-guide details { border: 1px solid #d8d2df; background: #f1edf5; border-radius: 8px; padding: 12px 15px }
+.spectra-guide summary { cursor: pointer; font-size: 16px; font-weight: 650; color: #352b43 }
+.spectra-guide dl { margin: 13px 0 0 }
+.spectra-guide dt { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: #302839 }
+.spectra-guide dd { margin: 3px 0 14px 20px; font-size: 13px; line-height: 1.45; color: #534b60 }
+.spectra-guide dd:last-child { margin-bottom: 0 }
+@media (min-width: 1100px) {
+  #catalog { max-width: 1920px; display: grid; grid-template-columns: clamp(190px,13vw,248px) minmax(0,1328px); column-gap: 18px; padding-inline: clamp(16px,1.3vw,26px) }
+  #catalog > .intro { grid-column: 2; grid-row: 1 }
+  .catalog-workspace { grid-column: 2; grid-row: 2 }
+  .spectra-guide { grid-column: 1; grid-row: 2; align-self: start; margin: 0; position: sticky; top: 52px }
+}
