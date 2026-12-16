@@ -7,7 +7,7 @@ const raw=readFileSync(new URL('./fixture.json',import.meta.url),'utf8')
 const fixture=imported(raw)
 const empty={ideas:[],choices:{}}
 test('123 built-in entries with stable IDs across 50 targets',()=>{
- const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8')
+ const html=readFileSync(new URL('../public/imbuements.html',import.meta.url),'utf8')
  const items=JSON.parse(html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1])
  assert.deepEqual(items.filter(item=>item.fixed&&item.t==='Pickaxe').map(item=>item.n),['Excavation','AutoSmelt','Vein Mining','Magnetism'])
  assert.equal(items.length,123);assert.equal(new Set(items.map(x=>x.id)).size,123);assert.equal(new Set(items.map(x=>x.t)).size,50)

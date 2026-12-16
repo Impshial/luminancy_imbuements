@@ -4,17 +4,21 @@ import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
 const read=name=>readFileSync(new URL('../public/'+name,import.meta.url),'utf8')
 
-test('the homepage contains the editable catalog and same-tab tool navigation',()=>{
+test('the homepage links to three separate tools and the Imbuements catalog remains shared',()=>{
   const home=read('index.html')
-  assert.match(home,/id="cards"/)
-  assert.match(home,/href="\/resonator"/)
-  assert.match(home,/Shared catalog · Anyone with the link can edit\./)
-  assert.doesNotMatch(home,/target="_blank"|data-catalog/)
-  assert.match(read('resonator.html'),/href="\/"/)
+  const links=[...home.matchAll(/<a href="([^"]+)">[\s\S]*?<h2>([^<]+)<\/h2><\/a>/g)]
+  assert.deepEqual(links.map(m=>[m[1],m[2]]),[
+    ['/imbuements','Imbuements'],['/resonator','Resonator Simulator'],['/spectra','Spectra Catalog']
+  ])
+  assert.doesNotMatch(home,/src="\/app.js"|id="cards"/)
   const vercel=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'))
-  for(const source of ['/imbuements','/imbuements.html']){
-    assert(vercel.rewrites.some(rule=>rule.source===source&&rule.destination==='/index.html'))
+  for(const [,route] of links){
+    const file=route.slice(1)+'.html'
+    assert(vercel.rewrites.some(rule=>rule.source===route&&rule.destination==='/'+file))
+    assert.match(read(file),/href="\/"/)
   }
+  assert.match(read('imbuements.html'),/id="cards"/)
+  assert.match(read('imbuements.html'),/Shared catalog · Anyone with the link can edit\./)
 })
 
 test('legacy keys are stripped without reloading, preserving queries and unrelated anchors',()=>{

@@ -21,7 +21,14 @@ try{
     try{await p.waitForFunction(()=>document.querySelector('#sync')?.textContent.startsWith('Synced'))}
     catch(err){throw Error(p.url()+' '+await p.locator('#sync').textContent()+' '+errors.join(' / '),{cause:err})}
   }
-  await Promise.all([a.goto(url),b.goto(url+'/spectra.html')]);await Promise.all([synced(a),synced(b)])
+  await Promise.all([a.goto(url),b.goto(url)])
+  for(const page of [a,b]){
+    assert.deepEqual(await page.locator('main nav a h2').allTextContents(),['Imbuements','Resonator Simulator','Spectra Catalog'])
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  }
+  await shot(a,'home-desktop');await shot(b,'home-mobile')
+  await Promise.all([a.getByRole('link',{name:'Imbuements',exact:true}).click(),b.getByRole('link',{name:'Spectra Catalog',exact:true}).click()])
+  await Promise.all([synced(a),synced(b)])
   const fresh=await(await fetch(url+'/api/spectra')).json();assert.equal(Object.keys(fresh.rows).length,1351)
   assert.equal(fresh.revision,1)
   assert.equal((await(await fetch(url+'/api/catalog')).json()).revision,0)
@@ -33,7 +40,7 @@ try{
   assert.equal(await card.locator('textarea').inputValue(),'Existing test note')
   await card.getByLabel('Green SU',{exact:true}).fill('');await card.getByLabel('Green SU',{exact:true}).press('Tab');await synced(a)
   await shot(a,'imbuement-cost')
-  await b.goto(url+'/');await synced(b);await b.getByLabel('Search the entire catalog').fill('Sowing')
+  await b.goto(url+'/imbuements.html');await synced(b);await b.getByLabel('Search the entire catalog').fill('Sowing')
   assert.match(await b.locator('article[data-entry-id="Hoe-Sowing"] .cost-summary').innerText(),/SU unset.*Subtotal 16 SU/s)
   await a.getByLabel('Search the entire catalog').fill('Fixture 0')
   const custom=a.locator('article').first(),stable=await custom.getAttribute('data-entry-id')

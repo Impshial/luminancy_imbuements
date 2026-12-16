@@ -1,10 +1,11 @@
 # Luminancy design tools
 
-The homepage opens one shared Imbuements catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
+The homepage links to Imbuements, Resonator Simulator and Spectra Catalog. Imbuements opens one shared catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
 
 | Tool | Routes | Storage |
 | --- | --- | --- |
-| Imbuements | `/`, `/index.html`, `/imbuements`, `/imbuements.html` | Existing Supabase catalog |
+| Home | `/`, `/index.html` | Tool navigation |
+| Imbuements | `/imbuements`, `/imbuements.html` | Existing Supabase catalog |
 | Spectra Catalog | `/spectra`, `/spectra.html` | Separate shared Supabase material catalog |
 | Resonator Simulator | `/resonator`, `/resonator.html` | Browser storage and JSON layout files |
 
@@ -42,14 +43,14 @@ The production table is already provisioned. The SQL in `supabase/setup.sql` is 
 
 ## Spectra costs and material yields
 
-Open a card's **Spectra cost** on the homepage to price one application. Zero removes a color. A selected blank stays unpriced. The 123 built-in profiles and seven matching custom IDs use versioned defaults. Explicit changes, decisions and notes stay in the existing Imbuements record. The Markdown export includes totals or subtotals.
+Open a card's **Spectra cost** in Imbuements to price one application. Zero removes a color. A selected blank stays unpriced. The 123 built-in profiles and seven matching custom IDs use versioned defaults. Explicit changes, decisions and notes stay in the existing Imbuements record. The Markdown export includes totals or subtotals.
 
 The **Spectra Catalog** stores extraction yields independently. **Items** changes one material. **Group by tag** changes the selected colors across every linked member, including individual exceptions on those colors. Undo restores the previous defaults and exceptions. Open a material or tag name to inspect membership, reset an exception, reapply a default or change export eligibility. Membership imports accept resolved CSV or Java data-pack ZIPs containing item tags. Review the proposed differences before applying them.
 
 ### Provision the catalog
 
 1. Apply `supabase/spectra.sql` in the site's existing Supabase project. It creates the material records, revision and deletion tracking, and the transactional service-role function. Reapplying the migration preserves saved records.
-2. Keep `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the existing server environment. The browser uses the same-origin endpoints. Deploy the website when the migration is ready. The handoff commit carries a one-commit Vercel build hold.
+2. Keep `SUPABASE_URL` and `SUPABASE_SECRET_KEY` in the existing server environment. The browser uses the same-origin endpoints. Deploy the website when the migration is ready.
 3. Open `/spectra`. Its first API read initializes the versioned seed transactionally. A fresh store has 1,297 materials, 1,182 assigned and 115 excluded. Later opens read saved values. To check synchronization, edit a cell in a disposable project, wait for **Synced**, then open it in a second browser.
 4. **Back up Spectra** includes all candidates, exclusions, tag membership, defaults, individual exceptions and custom IDs. Restore previews changes before saving. Browser drafts use a separate local-storage prefix.
 

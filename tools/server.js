@@ -4,7 +4,7 @@ import spectra from '../api/spectra.js'
 import handler from '../api/catalog.js'
 import config from '../vercel.json' with {type:'json'}
 const assets = [
-  "index.html",
+  "index.html", "imbuements.html", "home.css", "book.png", "optics.png", "transference_vial.png", "transference_vial_fill.png",
   "app.js", "cost.js", "cost-defaults.js", "spectra.html", "spectra.js", "spectra-model.js", "spectra-sync.js", "spectra-transfer.js", "spectra.css",
   "model.js",
   "style.css",
@@ -20,7 +20,7 @@ const assets = [
 ]
 const files = Object.fromEntries(assets.map(name=>['/'+name,name]))
 files['/']='index.html'
-files['/imbuements']=files['/imbuements.html']='index.html'
+files['/imbuements']='imbuements.html'
 files['/spectra']='spectra.html'
 files['/resonator']='resonator.html'
 const mime={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',svg:'image/svg+xml'}

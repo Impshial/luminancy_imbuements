@@ -27,11 +27,7 @@
   "rewrites": [
     {
       "source": "/imbuements",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/imbuements.html",
-      "destination": "/index.html"
+      "destination": "/imbuements.html"
     },
     {
       "source": "/resonator",
@@ -46,6 +42,5 @@
     "api/spectra.js": {
       "includeFiles": "seed/*.csv"
     }
-  },
-  "ignoreCommand": "git log -1 --format=%B | grep -Fxq \"Hold deployment for Spectra database setup.\""
+  }
 }

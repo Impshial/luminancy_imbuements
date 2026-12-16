@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs'
 import defaults from '../public/cost-defaults.js'
 import {codes,costText,effectiveCost,parseAmount} from '../public/cost.js'
 import {imported,reconcile,recoverDrafts,valid} from '../public/model.js'
-const html=readFileSync(new URL('../public/index.html',import.meta.url),'utf8')
+const html=readFileSync(new URL('../public/imbuements.html',import.meta.url),'utf8')
 const ideas=JSON.parse(html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1])
 test('versioned prices join only on stable IDs, including seven existing custom IDs',()=>{
   assert.equal(Object.keys(defaults).length,130);assert(ideas.every(d=>Object.hasOwn(defaults,d.id)))

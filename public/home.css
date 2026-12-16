@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+:root { color-scheme: dark; font: 16px/1.45 system-ui,sans-serif; color: #f3eefb; background: #14121c }
+body { margin: 0 }
+header { border-bottom: 1px solid #3b354b; background: #1b1824 }
+.brand,main { max-width: 1250px; margin: 0 auto; padding-inline: clamp(20px,5vw,60px) }
+.brand { display: flex; gap: 12px; align-items: center; min-height: 76px; font: 26px Georgia,serif }
+main { padding-block: clamp(32px,6vw,78px) }
+h1 { margin: 0 0 28px; font: normal clamp(36px,5vw,54px)/1.1 Georgia,serif; letter-spacing: -.025em }
+nav { display: grid; gap: clamp(14px,2vw,24px); grid-template-columns: repeat(3,minmax(0,1fr)) }
+nav a { overflow: hidden; color: inherit; background: #211d2b; border: 1px solid #474051; border-radius: 12px; text-decoration: none }
+nav a:hover,nav a:focus-visible { border-color: #c5a2f3; background: #2c2539 }
+nav a:focus-visible { outline: 3px solid #e6be81; outline-offset: 4px }
+nav img,.vials { width: 100%; display: block; aspect-ratio: 1040/442; height: auto; border-bottom: 1px solid #474051 }
+h2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; padding: 18px; font-size: clamp(18px,1.7vw,24px); line-height: 1.22 }
+h2::after { content: ''; flex: none; width: 8px; height: 8px; border: solid #ccb7e7; border-width: 2px 2px 0 0; transform: rotate(45deg) }
+.vials { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 60%,#422f5a 0,transparent 69%),repeating-linear-gradient(30deg,transparent 0 22px,#ffffff05 22px 23px),repeating-linear-gradient(-30deg,transparent 0 22px,#ffffff06 22px 23px),#21192e }
+.vials i { display: block; width: 12%; aspect-ratio: 1; background: url(/transference_vial.png) center/contain no-repeat; image-rendering: pixelated; position: relative; filter: drop-shadow(0 4px 3px #090610) }
+.vials i::after { content: ''; position: absolute; inset: 0; background: var(--tint); mask: url(/transference_vial_fill.png) center/contain no-repeat }
+.red { --tint: #ff465e } .orange { --tint: #ff912d } .yellow { --tint: #ffe158 } .green { --tint: #50f298 } .cyan { --tint: #26e8ff } .blue { --tint: #4284ff } .violet { --tint: #bf75ff }
+.vials i:nth-child(2),.vials i:nth-child(6) { transform: translateY(-12%) } .vials i:nth-child(3),.vials i:nth-child(5) { transform: translateY(-20%) } .vials i:nth-child(4) { transform: translateY(-25%) }
+@media (max-width: 760px) { nav { grid-template-columns: 1fr } nav a { display: grid; grid-template-columns: minmax(96px,36%) 1fr; align-items: stretch } nav img,.vials { height: 100%; min-height: 90px; object-fit: cover; border: 0; border-right: 1px solid #474051 } h2 { padding: 14px } }
