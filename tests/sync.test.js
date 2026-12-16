@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import * as model from '../public/model.js'
+import * as cost from '../public/cost.js'
 import * as drafts from '../public/drafts.js'
 import {webcrypto} from 'node:crypto'
 const src=readFileSync(new URL('../public/app.js',import.meta.url),'utf8').replace(/^(?:import[^\n]*\n)+/,'').replace(/\nsync\(\)\s*$/,'')
@@ -24,7 +25,7 @@ function device(db,storage=new Map(),confirm=()=>{throw Error('unexpected confli
  for(const x of html.matchAll(/ id="([^"]+)"/g))all[x[1]]=new El()
  for(const c of 'ROY GCBV'.replace(' ',''))all['pick'+c]=new El()
  all.data.textContent=html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1]
- const ctx=vm.createContext({...model,...drafts,crypto:webcrypto,console,AbortSignal,structuredClone,URLSearchParams,location:{hash:''},
+ const ctx=vm.createContext({...model,...drafts,...cost,costEditor:()=>new El(),crypto:webcrypto,console,AbortSignal,structuredClone,URLSearchParams,location:{hash:''},
  window:{addEventListener(){}},document:{addEventListener(){},getElementById:id=>all[id],createElement:()=>new El()},
  Option:class{constructor(n,v){this.value=v}},localStorage:{get length(){return storage.size},key:i=>[...storage.keys()][i],getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
  setTimeout(){},clearTimeout(){},setInterval(){},confirm,

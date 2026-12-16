@@ -1,3 +1,4 @@
+import {codes, validAmount} from './cost.js'
 const states=['Review','Keep','Revise','Later','Cut']
 const groups=['Tools','Adventuring','Utility','Functional blocks','Luminancy','Automatons']
 const str=(s,max,min=0)=>typeof s==='string'&&s.length<=max&&s.trim().length>=min&&!s.includes('\0')
@@ -10,7 +11,7 @@ export function valid(p){
   if(!obj(d)||!only(d,['id','mine','t','n','g','c','effect','limit'])||d.mine!==true||!groups.includes(d.g)||!str(d.id,100)||!/^personal-[a-z0-9-]+$/.test(d.id)||ids.has(d.id)||!str(d.n,70,1)||!str(d.t,70,1)||!str(d.effect,1600,1)||!str(d.limit,1600)||!str(d.c,7)||!/^[ROYGCBV]*$/.test(d.c))return false
   ids.add(d.id)
  }
- return Object.entries(p.choices).every(([k,v])=>str(k,180,1)&&!Object.hasOwn(Object.prototype,k)&&obj(v)&&only(v,['state','note'])&&states.includes(v.state)&&str(v.note,30000))
+ return Object.entries(p.choices).every(([k,v])=>str(k,180,1)&&!Object.hasOwn(Object.prototype,k)&&obj(v)&&only(v,['state','note','cost'])&&(!('cost' in v)||(obj(v.cost)&&only(v.cost,codes)&&Object.values(v.cost).every(validAmount)))&&states.includes(v.state)&&str(v.note,30000))
 }
 function flat(p){
  const m=new Map(p.ideas.map(d=>[d.id,{idea:d}]))
@@ -33,14 +34,31 @@ export function reconcile(base,local,remote,resolve,importing=false){
  const b=flat(base),l=flat(local),r=flat(remote),out=new Map(r)
  for(const id of new Set([...b.keys(),...l.keys()])){
   const old=b.get(id),left=l.get(id),right=r.get(id)
-  if(importing&&left&&right){
-   // Reviewed HTML can carry a decision without the matching idea definition.
-   const merged={...right,...left}
-   const conflicts=Object.keys(left).some(key=>key in right&&!same(left[key],right[key]))
-   if(!conflicts||resolve(id,merged,right,true))out.set(id,merged)
+  if(same(old,left)||same(left,right))continue
+  if(left && right && (importing || !old?.idea || (left.idea && right.idea))){
+   const decision = ['Pickaxe-Excavation','Pickaxe-AutoSmelt','Pickaxe-Vein Mining','Pickaxe-Magnetism'].includes(id)?'Keep':'Review'
+   const merge=(before,local,remote,path)=>{
+    if(local===undefined || same(local,remote))return remote
+    if(!importing && same(before,local))return remote
+    if(remote===undefined || (!importing && same(before,remote)))return local
+    return resolve(id+' / '+path,left,right,importing)?local:remote
+   }
+   const entry={...right}
+   if(left.idea)entry.idea=merge(old?.idea,left.idea,right.idea,'idea')
+   if(left.choice && !right.choice){
+    if(!old?.choice||importing||resolve(id+' / review',left,right,false))entry.choice=left.choice
+   }else if(left.choice){
+    const choice={...right.choice}
+    for(const field of ['note','state'])choice[field]=merge(old?.choice?.[field]??(field==='note'?'':decision),left.choice[field],right.choice?.[field],field)
+    if(left.choice.cost || right.choice?.cost){
+     choice.cost={...right.choice?.cost}
+     for(const c of Object.keys(left.choice.cost||{}))choice.cost[c]=merge(old?.choice?.cost?.[c],left.choice.cost[c],right.choice?.cost?.[c],c+' SU')
+    }
+    entry.choice=choice
+   }
+   out.set(id,entry)
    continue
   }
-  if(same(old,left)||same(left,right))continue
   if(!same(old,right)&&!resolve(id,left,right,importing))continue
   if(left)out.set(id,left);else out.delete(id)
  }
@@ -90,6 +108,21 @@ export function recoverDrafts(remote, drafts, resolve) {
     const existing = current.get(id)
     let selected = changes[0].value
     const disputed = changes.some(change => !same(change.old, existing) || !same(change.value, selected))
+    if (disputed && (changes.some(c=>c.value?.choice?.cost || c.old?.choice?.cost) || existing?.choice?.cost)) {
+      let tentative = unflat(new Map([[id,existing]])), conflict = false
+      for (const {old,value} of changes) {
+        const single = entry => unflat(new Map([[id,entry]]))
+        tentative = reconcile(single(old),single(value),tentative,(...args)=>{
+          if(resolve)return resolve(...args)
+          conflict=true
+          return false
+        })
+      }
+      if(conflict){disputedIds.add(id);continue}
+      const entry=flat(tentative).get(id)
+      if(entry)merged.set(id,entry);else merged.delete(id)
+      continue
+    }
     if (disputed) {
       if (!resolve) {
         disputedIds.add(id)

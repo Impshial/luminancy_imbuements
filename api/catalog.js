@@ -1,6 +1,6 @@
 import {valid, validRecord} from '../public/model.js'
 
-function allowsWrite(req) {
+export function allowsWrite(req) {
   const site = req.headers['sec-fetch-site']
   if (site && site !== 'same-origin' && site !== 'none') return false
   const origin = req.headers.origin
@@ -42,6 +42,21 @@ export default async function handler(req, res) {
       return reply(400, {error: 'Invalid revision or edits'})
     }
     if (Buffer.byteLength(JSON.stringify(input.payload)) > 2000000) return reply(413, {error: 'Catalog size limit'})
+    // Older open tabs send legacy choices without prices. Keep saved overrides for
+    // surviving entries, including choices absent from a legacy backup.
+    try {
+      const read = await fetch(path,options)
+      if (!read.ok) return reply(502,{error:'Storage request failed'})
+      const [current] = await read.json()
+      if (!validRecord(current) || current.revision !== input.revision) return reply(409,{error:'Revision changed'})
+      const retained = new Set(input.payload.ideas.map(idea=>idea.id))
+      for (const [id,choice] of Object.entries(current.payload.choices)) {
+        if (!choice.cost || (id.startsWith('personal-') && !retained.has(id))) continue
+        const next = input.payload.choices[id] ?? choice
+        input.payload.choices[id] = {...next,cost:{...choice.cost,...next.cost}}
+      }
+      if (!valid(input.payload) || Buffer.byteLength(JSON.stringify(input.payload)) > 2000000) return reply(413,{error:'Catalog size limit'})
+    } catch { return reply(502,{error:'Database unavailable'}) }
     path.searchParams.set('revision', 'eq.' + input.revision)
     options.method = 'PATCH'
     options.headers['Content-Type'] = 'application/json'

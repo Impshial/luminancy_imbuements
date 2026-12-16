@@ -36,6 +36,16 @@
     {
       "source": "/resonator",
       "destination": "/resonator.html"
+    },
+    {
+      "source": "/spectra",
+      "destination": "/spectra.html"
     }
-  ]
+  ],
+  "functions": {
+    "api/spectra.js": {
+      "includeFiles": "seed/*.csv"
+    }
+  },
+  "ignoreCommand": "git log -1 --format=%B | grep -Fxq \"Hold deployment for Spectra database setup.\""
 }

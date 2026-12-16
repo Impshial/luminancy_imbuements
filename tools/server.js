@@ -1,10 +1,11 @@
 import {createServer} from 'node:http'
 import {readFile} from 'node:fs/promises'
+import spectra from '../api/spectra.js'
 import handler from '../api/catalog.js'
 import config from '../vercel.json' with {type:'json'}
 const assets = [
   "index.html",
-  "app.js",
+  "app.js", "cost.js", "cost-defaults.js", "spectra.html", "spectra.js", "spectra-model.js", "spectra-sync.js", "spectra-transfer.js", "spectra.css",
   "model.js",
   "style.css",
   "bookmark.js",
@@ -20,17 +21,18 @@ const assets = [
 const files = Object.fromEntries(assets.map(name=>['/'+name,name]))
 files['/']='index.html'
 files['/imbuements']=files['/imbuements.html']='index.html'
+files['/spectra']='spectra.html'
 files['/resonator']='resonator.html'
 const mime={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',svg:'image/svg+xml'}
 createServer(async (req,res)=>{
  try{
  for(const h of config.headers[0].headers)res.setHeader(h.key,h.value)
  const path=req.url.split('?')[0]
- if(path==='/api/catalog'){
+ if(path==='/api/catalog'||path==='/api/spectra'){
   const parts=[];let n=0
   for await(const chunk of req){n+=chunk.length;if(n>2100000){res.writeHead(413).end();return}parts.push(chunk)}
   req.body=Buffer.concat(parts).toString()
-  return await handler(req,res)
+  return await (path==='/api/spectra'?spectra:handler)(req,res)
  }
  if(!Object.hasOwn(files,path)){res.writeHead(404).end();return}
  const file=files[path]

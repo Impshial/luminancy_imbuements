@@ -1,0 +1,1298 @@
+kind,id,name,red,orange,yellow,green,cyan,blue,violet
+items,minecraft:acacia_boat,"Acacia Boat",0,0,0,10,0,0,0
+items,minecraft:acacia_button,"Acacia Button",0,0,0,1,0,0,0
+items,minecraft:acacia_chest_boat,"Acacia Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:acacia_door,"Acacia Door",0,0,0,4,0,0,0
+items,minecraft:acacia_fence,"Acacia Fence",0,0,0,2,0,0,0
+items,minecraft:acacia_fence_gate,"Acacia Fence Gate",0,0,0,6,0,0,0
+items,minecraft:acacia_hanging_sign,"Acacia Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:acacia_leaves,"Acacia Leaves",0,0,0,1,0,0,0
+items,minecraft:acacia_log,"Acacia Log",2,2,0,8,0,0,0
+items,minecraft:acacia_planks,"Acacia Planks",0,0,0,2,0,0,0
+items,minecraft:acacia_pressure_plate,"Acacia Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:acacia_sapling,"Acacia Sapling",0,0,0,6,0,0,0
+items,minecraft:acacia_sign,"Acacia Sign",0,0,0,4,0,0,0
+items,minecraft:acacia_slab,"Acacia Slab",0,0,0,1,0,0,0
+items,minecraft:acacia_stairs,"Acacia Stairs",0,0,0,2,0,0,0
+items,minecraft:acacia_trapdoor,"Acacia Trapdoor",0,0,0,6,0,0,0
+items,minecraft:acacia_wood,"Acacia Wood",2,2,0,8,0,0,0
+items,minecraft:activator_rail,"Activator Rail",8,2,0,0,0,0,0
+items,minecraft:allay_spawn_egg,"Allay Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:allium,"Allium",0,0,0,4,0,0,0
+items,minecraft:amethyst_block,"Block of Amethyst",0,0,16,0,48,0,32
+items,minecraft:amethyst_cluster,"Amethyst Cluster",0,0,16,0,48,0,32
+items,minecraft:amethyst_shard,"Amethyst Shard",0,0,4,0,12,0,8
+items,minecraft:ancient_debris,"Ancient Debris",80,64,0,0,80,0,32
+items,minecraft:andesite,"Andesite",2,0,0,0,1,0,0
+items,minecraft:andesite_slab,"Andesite Slab",1,0,0,0,0,0,0
+items,minecraft:andesite_stairs,"Andesite Stairs",2,0,0,0,1,0,0
+items,minecraft:andesite_wall,"Andesite Wall",2,0,0,0,1,0,0
+items,minecraft:angler_pottery_sherd,"Angler Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:anvil,"Anvil",384,0,0,0,192,0,0
+items,minecraft:apple,"Apple",0,0,0,3,0,0,0
+items,minecraft:archer_pottery_sherd,"Archer Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:armor_stand,"Armor Stand",0,0,0,4,1,0,0
+items,minecraft:arms_up_pottery_sherd,"Arms Up Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:arrow,"Arrow",1,0,0,0,0,0,0
+items,minecraft:axolotl_bucket,"Bucket of Axolotl",36,0,0,8,18,0,0
+items,minecraft:axolotl_spawn_egg,"Axolotl Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:azalea,"Azalea",0,0,0,6,0,0,0
+items,minecraft:azalea_leaves,"Azalea Leaves",0,0,0,1,0,0,0
+items,minecraft:azure_bluet,"Azure Bluet",0,0,0,4,0,0,0
+items,minecraft:baked_potato,"Baked Potato",0,0,0,2,0,0,0
+items,minecraft:bamboo,"Bamboo",0,0,0,1,0,0,0
+items,minecraft:bamboo_block,"Block of Bamboo",0,0,0,6,0,0,0
+items,minecraft:bamboo_button,"Bamboo Button",0,0,0,1,0,0,0
+items,minecraft:bamboo_chest_raft,"Bamboo Raft with Chest",0,0,0,24,0,0,0
+items,minecraft:bamboo_door,"Bamboo Door",0,0,0,4,0,0,0
+items,minecraft:bamboo_fence,"Bamboo Fence",0,0,0,2,0,0,0
+items,minecraft:bamboo_fence_gate,"Bamboo Fence Gate",0,0,0,6,0,0,0
+items,minecraft:bamboo_hanging_sign,"Bamboo Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:bamboo_mosaic,"Bamboo Mosaic",0,0,0,2,0,0,0
+items,minecraft:bamboo_mosaic_slab,"Bamboo Mosaic Slab",0,0,0,1,0,0,0
+items,minecraft:bamboo_mosaic_stairs,"Bamboo Mosaic Stairs",0,0,0,2,0,0,0
+items,minecraft:bamboo_planks,"Bamboo Planks",0,0,0,2,0,0,0
+items,minecraft:bamboo_pressure_plate,"Bamboo Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:bamboo_raft,"Bamboo Raft",0,0,0,10,0,0,0
+items,minecraft:bamboo_sign,"Bamboo Sign",0,0,0,4,0,0,0
+items,minecraft:bamboo_slab,"Bamboo Slab",0,0,0,1,0,0,0
+items,minecraft:bamboo_stairs,"Bamboo Stairs",0,0,0,2,0,0,0
+items,minecraft:bamboo_trapdoor,"Bamboo Trapdoor",0,0,0,6,0,0,0
+items,minecraft:barrel,"Barrel",0,0,0,12,0,0,0
+items,minecraft:barrier,"Barrier",12,0,0,0,12,12,0
+items,minecraft:basalt,"Basalt",2,3,0,0,2,0,0
+items,minecraft:bat_spawn_egg,"Bat Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:beacon,"Beacon",128,64,192,32,96,64,456
+items,minecraft:bedrock,"Bedrock",64,0,0,0,64,0,0
+items,minecraft:bee_nest,"Bee Nest",0,0,0,6,4,0,0
+items,minecraft:bee_spawn_egg,"Bee Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:beef,"Raw Beef",0,0,0,6,0,0,0
+items,minecraft:beehive,"Beehive",0,0,0,6,4,0,0
+items,minecraft:beetroot,"Beetroot",0,0,0,3,0,0,0
+items,minecraft:beetroot_seeds,"Beetroot Seeds",0,0,0,1,0,0,0
+items,minecraft:beetroot_soup,"Beetroot Soup",0,0,0,6,0,0,0
+items,minecraft:bell,"Bell",24,0,24,0,0,0,0
+items,minecraft:big_dripleaf,"Big Dripleaf",0,0,0,2,0,0,0
+items,minecraft:birch_boat,"Birch Boat",0,0,0,10,0,0,0
+items,minecraft:birch_button,"Birch Button",0,0,0,1,0,0,0
+items,minecraft:birch_chest_boat,"Birch Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:birch_door,"Birch Door",0,0,0,4,0,0,0
+items,minecraft:birch_fence,"Birch Fence",0,0,0,2,0,0,0
+items,minecraft:birch_fence_gate,"Birch Fence Gate",0,0,0,6,0,0,0
+items,minecraft:birch_hanging_sign,"Birch Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:birch_leaves,"Birch Leaves",0,0,0,1,0,0,0
+items,minecraft:birch_log,"Birch Log",2,2,0,8,0,0,0
+items,minecraft:birch_planks,"Birch Planks",0,0,0,2,0,0,0
+items,minecraft:birch_pressure_plate,"Birch Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:birch_sapling,"Birch Sapling",0,0,0,6,0,0,0
+items,minecraft:birch_sign,"Birch Sign",0,0,0,4,0,0,0
+items,minecraft:birch_slab,"Birch Slab",0,0,0,1,0,0,0
+items,minecraft:birch_stairs,"Birch Stairs",0,0,0,2,0,0,0
+items,minecraft:birch_trapdoor,"Birch Trapdoor",0,0,0,6,0,0,0
+items,minecraft:birch_wood,"Birch Wood",2,2,0,8,0,0,0
+items,minecraft:black_banner,"Black Banner",0,0,0,12,12,0,0
+items,minecraft:black_bed,"Black Bed",0,0,0,12,8,0,0
+items,minecraft:black_candle,"Black Candle",0,1,1,0,1,0,0
+items,minecraft:black_carpet,"Black Carpet",0,0,0,2,2,0,0
+items,minecraft:black_concrete,"Black Concrete",1,0,0,0,1,0,0
+items,minecraft:black_concrete_powder,"Black Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:black_dye,"Black Dye",0,0,0,1,0,0,0
+items,minecraft:black_glazed_terracotta,"Black Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:black_shulker_box,"Black Shulker Box",0,0,0,8,64,128,32
+items,minecraft:black_stained_glass,"Black Stained Glass",0,0,0,0,3,0,0
+items,minecraft:black_stained_glass_pane,"Black Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:black_terracotta,"Black Terracotta",2,0,0,0,6,0,0
+items,minecraft:black_wool,"Black Wool",0,0,0,4,4,0,0
+items,minecraft:blackstone,"Blackstone",2,3,0,0,2,0,0
+items,minecraft:blackstone_slab,"Blackstone Slab",1,1,0,0,1,0,0
+items,minecraft:blackstone_stairs,"Blackstone Stairs",2,3,0,0,2,0,0
+items,minecraft:blackstone_wall,"Blackstone Wall",2,3,0,0,2,0,0
+items,minecraft:blade_pottery_sherd,"Blade Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:blast_furnace,"Blast Furnace",80,8,0,0,48,0,0
+items,minecraft:blaze_powder,"Blaze Powder",0,24,8,0,0,0,0
+items,minecraft:blaze_rod,"Blaze Rod",0,48,16,0,0,0,0
+items,minecraft:blaze_spawn_egg,"Blaze Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:blue_banner,"Blue Banner",0,0,0,12,12,0,0
+items,minecraft:blue_bed,"Blue Bed",0,0,0,12,8,0,0
+items,minecraft:blue_candle,"Blue Candle",0,1,1,0,1,0,0
+items,minecraft:blue_carpet,"Blue Carpet",0,0,0,2,2,0,0
+items,minecraft:blue_concrete,"Blue Concrete",1,0,0,0,1,0,0
+items,minecraft:blue_concrete_powder,"Blue Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:blue_dye,"Blue Dye",0,0,0,1,0,0,0
+items,minecraft:blue_glazed_terracotta,"Blue Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:blue_ice,"Blue Ice",0,0,0,0,126,36,0
+items,minecraft:blue_orchid,"Blue Orchid",0,0,0,4,0,0,0
+items,minecraft:blue_shulker_box,"Blue Shulker Box",0,0,0,8,64,128,32
+items,minecraft:blue_stained_glass,"Blue Stained Glass",0,0,0,0,3,0,0
+items,minecraft:blue_stained_glass_pane,"Blue Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:blue_terracotta,"Blue Terracotta",2,0,0,0,6,0,0
+items,minecraft:blue_wool,"Blue Wool",0,0,0,4,4,0,0
+items,minecraft:bone,"Bone",0,0,0,6,3,0,0
+items,minecraft:bone_block,"Bone Block",0,0,0,18,9,0,0
+items,minecraft:bone_meal,"Bone Meal",0,0,0,2,1,0,0
+items,minecraft:book,"Book",0,0,0,8,6,0,0
+items,minecraft:bookshelf,"Bookshelf",0,0,0,24,16,0,0
+items,minecraft:bow,"Bow",4,0,0,4,2,0,0
+items,minecraft:bowl,"Bowl",0,0,0,1,0,0,0
+items,minecraft:brain_coral,"Brain Coral",0,0,0,2,2,0,0
+items,minecraft:brain_coral_block,"Brain Coral Block",0,0,0,8,8,0,0
+items,minecraft:brain_coral_fan,"Brain Coral Fan",0,0,0,2,2,0,0
+items,minecraft:bread,"Bread",0,0,0,6,0,0,0
+items,minecraft:brewer_pottery_sherd,"Brewer Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:brewing_stand,"Brewing Stand",4,32,12,0,0,0,0
+items,minecraft:brick,"Brick",0,0,0,0,2,0,0
+items,minecraft:brick_slab,"Brick Slab",1,0,0,0,3,0,0
+items,minecraft:brick_stairs,"Brick Stairs",2,0,0,0,6,0,0
+items,minecraft:brick_wall,"Brick Wall",2,0,0,0,6,0,0
+items,minecraft:bricks,"Bricks",2,0,0,0,6,0,0
+items,minecraft:brown_banner,"Brown Banner",0,0,0,12,12,0,0
+items,minecraft:brown_bed,"Brown Bed",0,0,0,12,8,0,0
+items,minecraft:brown_candle,"Brown Candle",0,1,1,0,1,0,0
+items,minecraft:brown_carpet,"Brown Carpet",0,0,0,2,2,0,0
+items,minecraft:brown_concrete,"Brown Concrete",1,0,0,0,1,0,0
+items,minecraft:brown_concrete_powder,"Brown Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:brown_dye,"Brown Dye",0,0,0,1,0,0,0
+items,minecraft:brown_glazed_terracotta,"Brown Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:brown_mushroom,"Brown Mushroom",0,0,0,3,0,0,0
+items,minecraft:brown_mushroom_block,"Brown Mushroom Block",0,0,0,6,0,0,0
+items,minecraft:brown_shulker_box,"Brown Shulker Box",0,0,0,8,64,128,32
+items,minecraft:brown_stained_glass,"Brown Stained Glass",0,0,0,0,3,0,0
+items,minecraft:brown_stained_glass_pane,"Brown Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:brown_terracotta,"Brown Terracotta",2,0,0,0,6,0,0
+items,minecraft:brown_wool,"Brown Wool",0,0,0,4,4,0,0
+items,minecraft:brush,"Brush",6,0,0,2,6,0,0
+items,minecraft:bubble_coral,"Bubble Coral",0,0,0,2,2,0,0
+items,minecraft:bubble_coral_block,"Bubble Coral Block",0,0,0,8,8,0,0
+items,minecraft:bubble_coral_fan,"Bubble Coral Fan",0,0,0,2,2,0,0
+items,minecraft:bucket,"Bucket",36,0,0,0,18,0,0
+items,minecraft:budding_amethyst,"Budding Amethyst",0,0,16,0,48,0,32
+items,minecraft:bundle,"Bundle",0,0,0,8,8,0,0
+items,minecraft:burn_pottery_sherd,"Burn Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:cactus,"Cactus",0,0,0,4,0,0,0
+items,minecraft:cake,"Cake",0,0,0,10,0,0,0
+items,minecraft:calcite,"Calcite",1,0,0,0,1,0,0
+items,minecraft:calibrated_sculk_sensor,"Calibrated Sculk Sensor",0,0,0,0,24,12,40
+items,minecraft:camel_spawn_egg,"Camel Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:campfire,"Campfire",0,12,0,8,0,0,0
+items,minecraft:candle,"Candle",0,1,1,0,1,0,0
+items,minecraft:carrot,"Carrot",0,0,0,3,0,0,0
+items,minecraft:carrot_on_a_stick,"Carrot on a Stick",0,0,0,4,4,0,0
+items,minecraft:cartography_table,"Cartography Table",0,0,0,8,4,0,0
+items,minecraft:carved_pumpkin,"Carved Pumpkin",0,0,0,4,0,0,0
+items,minecraft:cat_spawn_egg,"Cat Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:cauldron,"Cauldron",96,0,0,0,48,0,0
+items,minecraft:cave_spider_spawn_egg,"Cave Spider Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:chain,"Chain",16,0,0,0,8,0,0
+items,minecraft:chain_command_block,"Chain Command Block",32,0,0,0,0,64,64
+items,minecraft:chainmail_boots,"Chainmail Boots",32,0,0,0,16,0,0
+items,minecraft:chainmail_chestplate,"Chainmail Chestplate",64,0,0,0,32,0,0
+items,minecraft:chainmail_helmet,"Chainmail Helmet",40,0,0,0,20,0,0
+items,minecraft:chainmail_leggings,"Chainmail Leggings",56,0,0,0,28,0,0
+items,minecraft:charcoal,"Charcoal",0,8,0,0,0,0,0
+items,minecraft:cherry_boat,"Cherry Boat",0,0,0,10,0,0,0
+items,minecraft:cherry_button,"Cherry Button",0,0,0,1,0,0,0
+items,minecraft:cherry_chest_boat,"Cherry Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:cherry_door,"Cherry Door",0,0,0,4,0,0,0
+items,minecraft:cherry_fence,"Cherry Fence",0,0,0,2,0,0,0
+items,minecraft:cherry_fence_gate,"Cherry Fence Gate",0,0,0,6,0,0,0
+items,minecraft:cherry_hanging_sign,"Cherry Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:cherry_leaves,"Cherry Leaves",0,0,0,1,0,0,0
+items,minecraft:cherry_log,"Cherry Log",2,2,0,8,0,0,0
+items,minecraft:cherry_planks,"Cherry Planks",0,0,0,2,0,0,0
+items,minecraft:cherry_pressure_plate,"Cherry Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:cherry_sapling,"Cherry Sapling",0,0,0,6,0,0,0
+items,minecraft:cherry_sign,"Cherry Sign",0,0,0,4,0,0,0
+items,minecraft:cherry_slab,"Cherry Slab",0,0,0,1,0,0,0
+items,minecraft:cherry_stairs,"Cherry Stairs",0,0,0,2,0,0,0
+items,minecraft:cherry_trapdoor,"Cherry Trapdoor",0,0,0,6,0,0,0
+items,minecraft:cherry_wood,"Cherry Wood",2,2,0,8,0,0,0
+items,minecraft:chest,"Chest",0,0,0,16,0,0,0
+items,minecraft:chest_minecart,"Minecart with Chest",80,0,0,16,40,0,0
+items,minecraft:chicken,"Raw Chicken",0,0,0,4,0,0,0
+items,minecraft:chicken_spawn_egg,"Chicken Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:chipped_anvil,"Chipped Anvil",256,0,0,0,128,0,0
+items,minecraft:chiseled_bookshelf,"Chiseled Bookshelf",0,0,0,12,2,0,0
+items,minecraft:chiseled_deepslate,"Chiseled Deepslate",2,0,0,0,2,0,0
+items,minecraft:chiseled_nether_bricks,"Chiseled Nether Bricks",4,4,0,0,0,0,0
+items,minecraft:chiseled_polished_blackstone,"Chiseled Polished Blackstone",2,2,0,0,2,0,0
+items,minecraft:chiseled_quartz_block,"Chiseled Quartz Block",0,0,32,0,80,0,0
+items,minecraft:chiseled_red_sandstone,"Chiseled Red Sandstone",2,0,0,0,4,0,0
+items,minecraft:chiseled_sandstone,"Chiseled Sandstone",2,0,0,0,4,0,0
+items,minecraft:chiseled_stone_bricks,"Chiseled Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:chorus_flower,"Chorus Flower",0,0,0,6,0,10,0
+items,minecraft:chorus_fruit,"Chorus Fruit",0,0,0,6,0,10,0
+items,minecraft:chorus_plant,"Chorus Plant",0,0,0,6,0,10,0
+items,minecraft:clay,"Clay",2,0,0,0,6,0,0
+items,minecraft:clay_ball,"Clay Ball",0,0,0,0,2,0,0
+items,minecraft:clock,"Clock",0,0,72,0,24,0,8
+items,minecraft:coal,"Coal",0,18,0,2,0,0,0
+items,minecraft:coal_block,"Block of Coal",0,162,0,18,0,0,0
+items,minecraft:coal_ore,"Coal Ore",3,18,0,2,0,0,0
+items,minecraft:coarse_dirt,"Coarse Dirt",0,0,0,1,0,0,0
+items,minecraft:coast_armor_trim_smithing_template,"Coast Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:cobbled_deepslate,"Cobbled Deepslate",3,0,0,0,2,0,0
+items,minecraft:cobbled_deepslate_slab,"Cobbled Deepslate Slab",1,0,0,0,1,0,0
+items,minecraft:cobbled_deepslate_stairs,"Cobbled Deepslate Stairs",3,0,0,0,2,0,0
+items,minecraft:cobbled_deepslate_wall,"Cobbled Deepslate Wall",3,0,0,0,2,0,0
+items,minecraft:cobblestone,"Cobblestone",2,0,0,0,1,0,0
+items,minecraft:cobblestone_slab,"Cobblestone Slab",1,0,0,0,0,0,0
+items,minecraft:cobblestone_stairs,"Cobblestone Stairs",2,0,0,0,1,0,0
+items,minecraft:cobblestone_wall,"Cobblestone Wall",2,0,0,0,1,0,0
+items,minecraft:cobweb,"Cobweb",0,0,0,2,4,0,0
+items,minecraft:cocoa_beans,"Cocoa Beans",0,0,0,3,0,0,0
+items,minecraft:cod,"Raw Cod",0,0,0,4,0,0,0
+items,minecraft:cod_bucket,"Bucket of Cod",36,0,0,4,18,0,0
+items,minecraft:cod_spawn_egg,"Cod Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:command_block,"Command Block",32,0,0,0,0,64,64
+items,minecraft:command_block_minecart,"Minecart with Command Block",32,0,0,0,0,64,64
+items,minecraft:comparator,"Redstone Comparator",16,0,8,0,12,0,0
+items,minecraft:compass,"Compass",48,0,0,0,24,8,0
+items,minecraft:composter,"Composter",0,0,0,6,0,0,0
+items,minecraft:conduit,"Conduit",0,0,0,32,128,128,64
+items,minecraft:cooked_beef,"Steak",0,0,0,4,0,0,0
+items,minecraft:cooked_chicken,"Cooked Chicken",0,0,0,3,0,0,0
+items,minecraft:cooked_cod,"Cooked Cod",0,0,0,3,0,0,0
+items,minecraft:cooked_mutton,"Cooked Mutton",0,0,0,4,0,0,0
+items,minecraft:cooked_porkchop,"Cooked Porkchop",0,0,0,4,0,0,0
+items,minecraft:cooked_rabbit,"Cooked Rabbit",0,0,0,3,0,0,0
+items,minecraft:cooked_salmon,"Cooked Salmon",0,0,0,3,0,0,0
+items,minecraft:cookie,"Cookie",0,0,0,1,0,0,0
+items,minecraft:copper_block,"Block of Copper",72,36,0,0,36,0,0
+items,minecraft:copper_ingot,"Copper Ingot",8,4,0,0,4,0,0
+items,minecraft:copper_ore,"Copper Ore",10,4,0,0,6,0,0
+items,minecraft:cornflower,"Cornflower",0,0,0,4,0,0,0
+items,minecraft:cow_spawn_egg,"Cow Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:cracked_deepslate_bricks,"Cracked Deepslate Bricks",3,0,0,0,2,0,0
+items,minecraft:cracked_deepslate_tiles,"Cracked Deepslate Tiles",3,0,0,0,2,0,0
+items,minecraft:cracked_nether_bricks,"Cracked Nether Bricks",4,4,0,0,0,0,0
+items,minecraft:cracked_polished_blackstone_bricks,"Cracked Polished Blackstone Bricks",2,3,0,0,2,0,0
+items,minecraft:cracked_stone_bricks,"Cracked Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:crafting_table,"Crafting Table",0,0,0,8,0,0,0
+items,minecraft:creeper_banner_pattern,"Banner Pattern",0,0,0,0,4,0,4
+items,minecraft:creeper_head,"Creeper Head",0,0,0,8,0,0,32
+items,minecraft:creeper_spawn_egg,"Creeper Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:crimson_button,"Crimson Button",0,0,0,1,0,0,0
+items,minecraft:crimson_door,"Crimson Door",0,0,0,4,0,0,0
+items,minecraft:crimson_fence,"Crimson Fence",0,0,0,2,0,0,0
+items,minecraft:crimson_fence_gate,"Crimson Fence Gate",0,0,0,6,0,0,0
+items,minecraft:crimson_fungus,"Crimson Fungus",0,0,0,3,0,0,0
+items,minecraft:crimson_hanging_sign,"Crimson Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:crimson_hyphae,"Crimson Hyphae",2,2,0,8,0,0,0
+items,minecraft:crimson_nylium,"Crimson Nylium",0,2,0,2,0,0,0
+items,minecraft:crimson_planks,"Crimson Planks",0,0,0,2,0,0,0
+items,minecraft:crimson_pressure_plate,"Crimson Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:crimson_roots,"Crimson Roots",0,0,0,1,0,0,0
+items,minecraft:crimson_sign,"Crimson Sign",0,0,0,4,0,0,0
+items,minecraft:crimson_slab,"Crimson Slab",0,0,0,1,0,0,0
+items,minecraft:crimson_stairs,"Crimson Stairs",0,0,0,2,0,0,0
+items,minecraft:crimson_stem,"Crimson Stem",2,2,0,8,0,0,0
+items,minecraft:crimson_trapdoor,"Crimson Trapdoor",0,0,0,6,0,0,0
+items,minecraft:crossbow,"Crossbow",20,0,0,6,8,0,0
+items,minecraft:crying_obsidian,"Crying Obsidian",12,0,0,0,24,4,8
+items,minecraft:cut_copper,"Cut Copper",18,9,0,0,9,0,0
+items,minecraft:cut_copper_slab,"Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:cut_copper_stairs,"Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:cut_red_sandstone,"Cut Red Sandstone",3,0,0,0,5,0,0
+items,minecraft:cut_red_sandstone_slab,"Cut Red Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:cut_sandstone,"Cut Sandstone",3,0,0,0,5,0,0
+items,minecraft:cut_sandstone_slab,"Cut Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:cyan_banner,"Cyan Banner",0,0,0,12,12,0,0
+items,minecraft:cyan_bed,"Cyan Bed",0,0,0,12,8,0,0
+items,minecraft:cyan_candle,"Cyan Candle",0,1,1,0,1,0,0
+items,minecraft:cyan_carpet,"Cyan Carpet",0,0,0,2,2,0,0
+items,minecraft:cyan_concrete,"Cyan Concrete",1,0,0,0,1,0,0
+items,minecraft:cyan_concrete_powder,"Cyan Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:cyan_dye,"Cyan Dye",0,0,0,1,0,0,0
+items,minecraft:cyan_glazed_terracotta,"Cyan Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:cyan_shulker_box,"Cyan Shulker Box",0,0,0,8,64,128,32
+items,minecraft:cyan_stained_glass,"Cyan Stained Glass",0,0,0,0,3,0,0
+items,minecraft:cyan_stained_glass_pane,"Cyan Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:cyan_terracotta,"Cyan Terracotta",2,0,0,0,6,0,0
+items,minecraft:cyan_wool,"Cyan Wool",0,0,0,4,4,0,0
+items,minecraft:damaged_anvil,"Damaged Anvil",128,0,0,0,64,0,0
+items,minecraft:dandelion,"Dandelion",0,0,0,4,0,0,0
+items,minecraft:danger_pottery_sherd,"Danger Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:dark_oak_boat,"Dark Oak Boat",0,0,0,10,0,0,0
+items,minecraft:dark_oak_button,"Dark Oak Button",0,0,0,1,0,0,0
+items,minecraft:dark_oak_chest_boat,"Dark Oak Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:dark_oak_door,"Dark Oak Door",0,0,0,4,0,0,0
+items,minecraft:dark_oak_fence,"Dark Oak Fence",0,0,0,2,0,0,0
+items,minecraft:dark_oak_fence_gate,"Dark Oak Fence Gate",0,0,0,6,0,0,0
+items,minecraft:dark_oak_hanging_sign,"Dark Oak Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:dark_oak_leaves,"Dark Oak Leaves",0,0,0,1,0,0,0
+items,minecraft:dark_oak_log,"Dark Oak Log",2,2,0,8,0,0,0
+items,minecraft:dark_oak_planks,"Dark Oak Planks",0,0,0,2,0,0,0
+items,minecraft:dark_oak_pressure_plate,"Dark Oak Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:dark_oak_sapling,"Dark Oak Sapling",0,0,0,6,0,0,0
+items,minecraft:dark_oak_sign,"Dark Oak Sign",0,0,0,4,0,0,0
+items,minecraft:dark_oak_slab,"Dark Oak Slab",0,0,0,1,0,0,0
+items,minecraft:dark_oak_stairs,"Dark Oak Stairs",0,0,0,2,0,0,0
+items,minecraft:dark_oak_trapdoor,"Dark Oak Trapdoor",0,0,0,6,0,0,0
+items,minecraft:dark_oak_wood,"Dark Oak Wood",2,2,0,8,0,0,0
+items,minecraft:dark_prismarine,"Dark Prismarine",0,0,0,0,32,16,0
+items,minecraft:dark_prismarine_slab,"Dark Prismarine Slab",0,0,0,0,16,8,0
+items,minecraft:dark_prismarine_stairs,"Dark Prismarine Stairs",0,0,0,0,32,16,0
+items,minecraft:daylight_detector,"Daylight Detector",6,0,12,0,8,0,0
+items,minecraft:dead_brain_coral,"Dead Brain Coral",0,0,0,0,1,0,0
+items,minecraft:dead_brain_coral_block,"Dead Brain Coral Block",0,0,0,0,4,0,0
+items,minecraft:dead_brain_coral_fan,"Dead Brain Coral Fan",0,0,0,0,1,0,0
+items,minecraft:dead_bubble_coral,"Dead Bubble Coral",0,0,0,0,1,0,0
+items,minecraft:dead_bubble_coral_block,"Dead Bubble Coral Block",0,0,0,0,4,0,0
+items,minecraft:dead_bubble_coral_fan,"Dead Bubble Coral Fan",0,0,0,0,1,0,0
+items,minecraft:dead_bush,"Dead Bush",0,1,0,1,0,0,0
+items,minecraft:dead_fire_coral,"Dead Fire Coral",0,0,0,0,1,0,0
+items,minecraft:dead_fire_coral_block,"Dead Fire Coral Block",0,0,0,0,4,0,0
+items,minecraft:dead_fire_coral_fan,"Dead Fire Coral Fan",0,0,0,0,1,0,0
+items,minecraft:dead_horn_coral,"Dead Horn Coral",0,0,0,0,1,0,0
+items,minecraft:dead_horn_coral_block,"Dead Horn Coral Block",0,0,0,0,4,0,0
+items,minecraft:dead_horn_coral_fan,"Dead Horn Coral Fan",0,0,0,0,1,0,0
+items,minecraft:dead_tube_coral,"Dead Tube Coral",0,0,0,0,1,0,0
+items,minecraft:dead_tube_coral_block,"Dead Tube Coral Block",0,0,0,0,4,0,0
+items,minecraft:dead_tube_coral_fan,"Dead Tube Coral Fan",0,0,0,0,1,0,0
+items,minecraft:debug_stick,"Debug Stick",0,0,0,0,0,16,16
+items,minecraft:decorated_pot,"Decorated Pot",2,0,0,0,6,0,0
+items,minecraft:deepslate,"Deepslate",3,0,0,0,2,0,0
+items,minecraft:deepslate_brick_slab,"Deepslate Brick Slab",1,0,0,0,1,0,0
+items,minecraft:deepslate_brick_stairs,"Deepslate Brick Stairs",3,0,0,0,2,0,0
+items,minecraft:deepslate_brick_wall,"Deepslate Brick Wall",3,0,0,0,2,0,0
+items,minecraft:deepslate_bricks,"Deepslate Bricks",3,0,0,0,2,0,0
+items,minecraft:deepslate_coal_ore,"Deepslate Coal Ore",3,18,0,2,0,0,0
+items,minecraft:deepslate_copper_ore,"Deepslate Copper Ore",10,4,0,0,6,0,0
+items,minecraft:deepslate_diamond_ore,"Deepslate Diamond Ore",40,0,0,0,50,0,10
+items,minecraft:deepslate_emerald_ore,"Deepslate Emerald Ore",0,0,0,30,30,0,20
+items,minecraft:deepslate_gold_ore,"Deepslate Gold Ore",12,0,30,0,10,0,0
+items,minecraft:deepslate_iron_ore,"Deepslate Iron Ore",22,0,0,0,10,0,0
+items,minecraft:deepslate_lapis_ore,"Deepslate Lapis Lazuli Ore",0,0,0,0,8,32,8
+items,minecraft:deepslate_redstone_ore,"Deepslate Redstone Ore",24,0,8,0,4,0,0
+items,minecraft:deepslate_tile_slab,"Deepslate Tile Slab",1,0,0,0,1,0,0
+items,minecraft:deepslate_tile_stairs,"Deepslate Tile Stairs",3,0,0,0,2,0,0
+items,minecraft:deepslate_tile_wall,"Deepslate Tile Wall",3,0,0,0,2,0,0
+items,minecraft:deepslate_tiles,"Deepslate Tiles",3,0,0,0,2,0,0
+items,minecraft:detector_rail,"Detector Rail",20,0,0,0,6,0,0
+items,minecraft:diamond,"Diamond",40,0,0,0,50,0,10
+items,minecraft:diamond_axe,"Diamond Axe",90,0,0,0,112,0,22
+items,minecraft:diamond_block,"Block of Diamond",360,0,0,0,450,0,90
+items,minecraft:diamond_boots,"Diamond Boots",120,0,0,0,150,0,30
+items,minecraft:diamond_chestplate,"Diamond Chestplate",240,0,0,0,300,0,60
+items,minecraft:diamond_helmet,"Diamond Helmet",150,0,0,0,187,0,37
+items,minecraft:diamond_hoe,"Diamond Hoe",60,0,0,0,75,0,15
+items,minecraft:diamond_horse_armor,"Diamond Horse Armor",150,0,0,0,187,0,37
+items,minecraft:diamond_leggings,"Diamond Leggings",210,0,0,0,262,0,52
+items,minecraft:diamond_ore,"Diamond Ore",40,0,0,0,50,0,10
+items,minecraft:diamond_pickaxe,"Diamond Pickaxe",90,0,0,0,112,0,22
+items,minecraft:diamond_shovel,"Diamond Shovel",30,0,0,0,37,0,7
+items,minecraft:diamond_sword,"Diamond Sword",60,0,0,0,75,0,15
+items,minecraft:diorite,"Diorite",2,0,0,0,1,0,0
+items,minecraft:diorite_slab,"Diorite Slab",1,0,0,0,0,0,0
+items,minecraft:diorite_stairs,"Diorite Stairs",2,0,0,0,1,0,0
+items,minecraft:diorite_wall,"Diorite Wall",2,0,0,0,1,0,0
+items,minecraft:dirt,"Dirt",0,0,0,1,0,0,0
+items,minecraft:dirt_path,"Dirt Path",0,0,0,1,0,0,0
+items,minecraft:disc_fragment_5,"Disc Fragment",0,0,0,0,0,0,4
+items,minecraft:dispenser,"Dispenser",16,0,0,4,8,0,0
+items,minecraft:dolphin_spawn_egg,"Dolphin Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:donkey_spawn_egg,"Donkey Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:dragon_breath,"Dragon's Breath",0,0,0,24,0,8,24
+items,minecraft:dragon_egg,"Dragon Egg",128,128,192,256,128,384,512
+items,minecraft:dragon_head,"Dragon Head",32,32,0,0,0,32,96
+items,minecraft:dried_kelp,"Dried Kelp",0,0,0,1,0,0,0
+items,minecraft:dried_kelp_block,"Dried Kelp Block",0,0,0,9,0,0,0
+items,minecraft:dripstone_block,"Dripstone Block",3,0,0,0,1,0,0
+items,minecraft:dropper,"Dropper",16,0,0,0,8,0,0
+items,minecraft:drowned_spawn_egg,"Drowned Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:dune_armor_trim_smithing_template,"Dune Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:echo_shard,"Echo Shard",0,0,0,0,0,32,64
+items,minecraft:egg,"Egg",0,0,0,2,0,0,0
+items,minecraft:elder_guardian_spawn_egg,"Elder Guardian Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:elytra,"Elytra",0,0,0,0,96,192,64
+items,minecraft:emerald,"Emerald",0,0,0,30,30,0,20
+items,minecraft:emerald_block,"Block of Emerald",0,0,0,270,270,0,180
+items,minecraft:emerald_ore,"Emerald Ore",0,0,0,30,30,0,20
+items,minecraft:enchanted_book,"Enchanted Book",0,0,16,0,0,0,16
+items,minecraft:enchanted_golden_apple,"Enchanted Golden Apple",0,0,192,64,0,0,128
+items,minecraft:enchanting_table,"Enchanting Table",64,0,0,0,96,16,24
+items,minecraft:end_crystal,"End Crystal",0,0,16,0,0,32,32
+items,minecraft:end_portal_frame,"End Portal Frame",0,0,0,0,48,96,64
+items,minecraft:end_rod,"End Rod",2,0,8,0,0,0,0
+items,minecraft:end_stone,"End Stone",0,0,0,0,2,4,0
+items,minecraft:end_stone_brick_slab,"End Stone Brick Slab",0,0,0,0,1,2,0
+items,minecraft:end_stone_brick_stairs,"End Stone Brick Stairs",0,0,0,0,2,4,0
+items,minecraft:end_stone_brick_wall,"End Stone Brick Wall",0,0,0,0,2,4,0
+items,minecraft:end_stone_bricks,"End Stone Bricks",0,0,0,0,2,4,0
+items,minecraft:ender_chest,"Ender Chest",96,0,0,0,192,80,10
+items,minecraft:ender_dragon_spawn_egg,"Ender Dragon Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:ender_eye,"Eye of Ender",0,16,8,0,0,60,10
+items,minecraft:ender_pearl,"Ender Pearl",0,0,0,0,0,60,10
+items,minecraft:enderman_spawn_egg,"Enderman Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:endermite_spawn_egg,"Endermite Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:evoker_spawn_egg,"Evoker Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:experience_bottle,"Bottle o' Enchanting",0,0,0,0,0,0,8
+items,minecraft:explorer_pottery_sherd,"Explorer Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:exposed_copper,"Exposed Copper",72,36,0,0,36,0,0
+items,minecraft:exposed_cut_copper,"Exposed Cut Copper",18,9,0,0,9,0,0
+items,minecraft:exposed_cut_copper_slab,"Exposed Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:exposed_cut_copper_stairs,"Exposed Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:eye_armor_trim_smithing_template,"Eye Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:farmland,"Farmland",0,0,0,1,0,0,0
+items,minecraft:feather,"Feather",0,0,0,2,0,0,0
+items,minecraft:fermented_spider_eye,"Fermented Spider Eye",0,0,0,6,0,0,4
+items,minecraft:fern,"Fern",0,0,0,2,0,0,0
+items,minecraft:filled_map,"Map",0,0,0,10,8,8,0
+items,minecraft:fire_charge,"Fire Charge",4,8,0,0,0,0,0
+items,minecraft:fire_coral,"Fire Coral",0,0,0,2,2,0,0
+items,minecraft:fire_coral_block,"Fire Coral Block",0,0,0,8,8,0,0
+items,minecraft:fire_coral_fan,"Fire Coral Fan",0,0,0,2,2,0,0
+items,minecraft:firework_rocket,"Firework Rocket",4,2,0,0,0,0,0
+items,minecraft:firework_star,"Firework Star",8,4,0,0,0,0,0
+items,minecraft:fishing_rod,"Fishing Rod",0,0,0,4,4,0,0
+items,minecraft:fletching_table,"Fletching Table",0,0,0,8,0,0,0
+items,minecraft:flint,"Flint",1,0,0,0,0,0,0
+items,minecraft:flint_and_steel,"Flint and Steel",12,4,0,0,4,0,0
+items,minecraft:flower_banner_pattern,"Banner Pattern",0,0,0,2,2,0,0
+items,minecraft:flower_pot,"Flower Pot",0,0,0,0,4,0,0
+items,minecraft:flowering_azalea,"Flowering Azalea",0,0,0,6,0,0,0
+items,minecraft:flowering_azalea_leaves,"Flowering Azalea Leaves",0,0,0,1,0,0,0
+items,minecraft:fox_spawn_egg,"Fox Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:friend_pottery_sherd,"Friend Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:frog_spawn_egg,"Frog Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:frogspawn,"Frogspawn",0,0,0,8,4,0,0
+items,minecraft:furnace,"Furnace",12,0,0,0,4,0,0
+items,minecraft:furnace_minecart,"Minecart with Furnace",88,0,0,0,44,0,0
+items,minecraft:ghast_spawn_egg,"Ghast Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:ghast_tear,"Ghast Tear",0,0,0,16,0,0,48
+items,minecraft:gilded_blackstone,"Gilded Blackstone",4,4,10,0,3,0,0
+items,minecraft:glass,"Glass",0,0,0,0,3,0,0
+items,minecraft:glass_bottle,"Glass Bottle",0,0,0,0,3,0,0
+items,minecraft:glass_pane,"Glass Pane",0,0,0,0,1,0,0
+items,minecraft:glistering_melon_slice,"Glistering Melon Slice",0,0,16,4,4,0,0
+items,minecraft:globe_banner_pattern,"Banner Pattern",0,0,0,0,4,0,4
+items,minecraft:glow_berries,"Glow Berries",0,0,2,2,0,0,0
+items,minecraft:glow_ink_sac,"Glow Ink Sac",0,0,8,2,0,0,0
+items,minecraft:glow_item_frame,"Glow Item Frame",0,0,6,8,4,0,0
+items,minecraft:glow_lichen,"Glow Lichen",0,0,2,2,0,0,0
+items,minecraft:glow_squid_spawn_egg,"Glow Squid Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:glowstone,"Glowstone",0,0,64,0,0,0,0
+items,minecraft:glowstone_dust,"Glowstone Dust",0,0,16,0,0,0,0
+items,minecraft:goat_horn,"Goat Horn",0,0,0,4,4,2,0
+items,minecraft:goat_spawn_egg,"Goat Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:gold_block,"Block of Gold",81,0,243,0,81,0,0
+items,minecraft:gold_ingot,"Gold Ingot",9,0,27,0,9,0,0
+items,minecraft:gold_nugget,"Gold Nugget",1,0,3,0,1,0,0
+items,minecraft:gold_ore,"Gold Ore",12,0,30,0,10,0,0
+items,minecraft:golden_apple,"Golden Apple",48,0,128,8,48,0,0
+items,minecraft:golden_axe,"Golden Axe",20,0,60,0,20,0,0
+items,minecraft:golden_boots,"Golden Boots",27,0,81,0,27,0,0
+items,minecraft:golden_carrot,"Golden Carrot",0,0,16,4,4,0,0
+items,minecraft:golden_chestplate,"Golden Chestplate",54,0,162,0,54,0,0
+items,minecraft:golden_helmet,"Golden Helmet",33,0,101,0,33,0,0
+items,minecraft:golden_hoe,"Golden Hoe",13,0,40,0,13,0,0
+items,minecraft:golden_horse_armor,"Golden Horse Armor",33,0,101,0,33,0,0
+items,minecraft:golden_leggings,"Golden Leggings",47,0,141,0,47,0,0
+items,minecraft:golden_pickaxe,"Golden Pickaxe",20,0,60,0,20,0,0
+items,minecraft:golden_shovel,"Golden Shovel",6,0,20,0,6,0,0
+items,minecraft:golden_sword,"Golden Sword",13,0,40,0,13,0,0
+items,minecraft:granite,"Granite",2,0,0,0,1,0,0
+items,minecraft:granite_slab,"Granite Slab",1,0,0,0,0,0,0
+items,minecraft:granite_stairs,"Granite Stairs",2,0,0,0,1,0,0
+items,minecraft:granite_wall,"Granite Wall",2,0,0,0,1,0,0
+items,minecraft:grass,"Grass",0,0,0,1,0,0,0
+items,minecraft:grass_block,"Grass Block",0,0,0,1,0,0,0
+items,minecraft:gravel,"Gravel",1,0,0,0,1,0,0
+items,minecraft:gray_banner,"Gray Banner",0,0,0,12,12,0,0
+items,minecraft:gray_bed,"Gray Bed",0,0,0,12,8,0,0
+items,minecraft:gray_candle,"Gray Candle",0,1,1,0,1,0,0
+items,minecraft:gray_carpet,"Gray Carpet",0,0,0,2,2,0,0
+items,minecraft:gray_concrete,"Gray Concrete",1,0,0,0,1,0,0
+items,minecraft:gray_concrete_powder,"Gray Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:gray_dye,"Gray Dye",0,0,0,1,0,0,0
+items,minecraft:gray_glazed_terracotta,"Gray Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:gray_shulker_box,"Gray Shulker Box",0,0,0,8,64,128,32
+items,minecraft:gray_stained_glass,"Gray Stained Glass",0,0,0,0,3,0,0
+items,minecraft:gray_stained_glass_pane,"Gray Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:gray_terracotta,"Gray Terracotta",2,0,0,0,6,0,0
+items,minecraft:gray_wool,"Gray Wool",0,0,0,4,4,0,0
+items,minecraft:green_banner,"Green Banner",0,0,0,12,12,0,0
+items,minecraft:green_bed,"Green Bed",0,0,0,12,8,0,0
+items,minecraft:green_candle,"Green Candle",0,1,1,0,1,0,0
+items,minecraft:green_carpet,"Green Carpet",0,0,0,2,2,0,0
+items,minecraft:green_concrete,"Green Concrete",1,0,0,0,1,0,0
+items,minecraft:green_concrete_powder,"Green Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:green_dye,"Green Dye",0,0,0,1,0,0,0
+items,minecraft:green_glazed_terracotta,"Green Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:green_shulker_box,"Green Shulker Box",0,0,0,8,64,128,32
+items,minecraft:green_stained_glass,"Green Stained Glass",0,0,0,0,3,0,0
+items,minecraft:green_stained_glass_pane,"Green Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:green_terracotta,"Green Terracotta",2,0,0,0,6,0,0
+items,minecraft:green_wool,"Green Wool",0,0,0,4,4,0,0
+items,minecraft:grindstone,"Grindstone",2,0,0,2,2,0,0
+items,minecraft:guardian_spawn_egg,"Guardian Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:gunpowder,"Gunpowder",12,6,0,0,0,0,0
+items,minecraft:hanging_roots,"Hanging Roots",0,0,0,1,0,0,0
+items,minecraft:hay_block,"Hay Bale",0,0,0,27,0,0,0
+items,minecraft:heart_of_the_sea,"Heart of the Sea",0,0,0,0,64,128,64
+items,minecraft:heart_pottery_sherd,"Heart Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:heartbreak_pottery_sherd,"Heartbreak Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:heavy_weighted_pressure_plate,"Heavy Weighted Pressure Plate",24,0,0,0,12,0,0
+items,minecraft:hoglin_spawn_egg,"Hoglin Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:honey_block,"Honey Block",0,0,0,16,12,0,0
+items,minecraft:honey_bottle,"Honey Bottle",0,0,0,4,6,0,0
+items,minecraft:honeycomb,"Honeycomb",0,0,0,4,2,0,0
+items,minecraft:honeycomb_block,"Honeycomb Block",0,0,0,16,8,0,0
+items,minecraft:hopper,"Hopper",80,0,0,8,40,0,0
+items,minecraft:hopper_minecart,"Minecart with Hopper",160,0,0,8,80,0,0
+items,minecraft:horn_coral,"Horn Coral",0,0,0,2,2,0,0
+items,minecraft:horn_coral_block,"Horn Coral Block",0,0,0,8,8,0,0
+items,minecraft:horn_coral_fan,"Horn Coral Fan",0,0,0,2,2,0,0
+items,minecraft:horse_spawn_egg,"Horse Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:host_armor_trim_smithing_template,"Host Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:howl_pottery_sherd,"Howl Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:husk_spawn_egg,"Husk Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:ice,"Ice",0,0,0,0,2,0,0
+items,minecraft:infested_chiseled_stone_bricks,"Infested Chiseled Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:infested_cobblestone,"Infested Cobblestone",2,0,0,0,1,0,0
+items,minecraft:infested_cracked_stone_bricks,"Infested Cracked Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:infested_deepslate,"Infested Deepslate",3,0,0,0,2,0,0
+items,minecraft:infested_mossy_stone_bricks,"Infested Mossy Stone Bricks",1,0,0,1,1,0,0
+items,minecraft:infested_stone,"Infested Stone",1,0,0,0,1,0,0
+items,minecraft:infested_stone_bricks,"Infested Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:ink_sac,"Ink Sac",0,0,0,2,1,0,0
+items,minecraft:iron_axe,"Iron Axe",40,0,0,0,20,0,0
+items,minecraft:iron_bars,"Iron Bars",6,0,0,0,3,0,0
+items,minecraft:iron_block,"Block of Iron",162,0,0,0,81,0,0
+items,minecraft:iron_boots,"Iron Boots",54,0,0,0,27,0,0
+items,minecraft:iron_chestplate,"Iron Chestplate",108,0,0,0,54,0,0
+items,minecraft:iron_door,"Iron Door",24,0,0,0,12,0,0
+items,minecraft:iron_golem_spawn_egg,"Iron Golem Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:iron_helmet,"Iron Helmet",67,0,0,0,33,0,0
+items,minecraft:iron_hoe,"Iron Hoe",27,0,0,0,13,0,0
+items,minecraft:iron_horse_armor,"Iron Horse Armor",67,0,0,0,33,0,0
+items,minecraft:iron_ingot,"Iron Ingot",18,0,0,0,9,0,0
+items,minecraft:iron_leggings,"Iron Leggings",94,0,0,0,47,0,0
+items,minecraft:iron_nugget,"Iron Nugget",2,0,0,0,1,0,0
+items,minecraft:iron_ore,"Iron Ore",22,0,0,0,10,0,0
+items,minecraft:iron_pickaxe,"Iron Pickaxe",40,0,0,0,20,0,0
+items,minecraft:iron_shovel,"Iron Shovel",13,0,0,0,6,0,0
+items,minecraft:iron_sword,"Iron Sword",27,0,0,0,13,0,0
+items,minecraft:iron_trapdoor,"Iron Trapdoor",48,0,0,0,24,0,0
+items,minecraft:item_frame,"Item Frame",0,0,0,8,4,0,0
+items,minecraft:jack_o_lantern,"Jack o'Lantern",0,0,2,4,0,0,0
+items,minecraft:jigsaw,"Jigsaw Block",0,0,0,0,0,32,16
+items,minecraft:jukebox,"Jukebox",32,0,0,8,40,0,8
+items,minecraft:jungle_boat,"Jungle Boat",0,0,0,10,0,0,0
+items,minecraft:jungle_button,"Jungle Button",0,0,0,1,0,0,0
+items,minecraft:jungle_chest_boat,"Jungle Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:jungle_door,"Jungle Door",0,0,0,4,0,0,0
+items,minecraft:jungle_fence,"Jungle Fence",0,0,0,2,0,0,0
+items,minecraft:jungle_fence_gate,"Jungle Fence Gate",0,0,0,6,0,0,0
+items,minecraft:jungle_hanging_sign,"Jungle Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:jungle_leaves,"Jungle Leaves",0,0,0,1,0,0,0
+items,minecraft:jungle_log,"Jungle Log",2,2,0,8,0,0,0
+items,minecraft:jungle_planks,"Jungle Planks",0,0,0,2,0,0,0
+items,minecraft:jungle_pressure_plate,"Jungle Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:jungle_sapling,"Jungle Sapling",0,0,0,6,0,0,0
+items,minecraft:jungle_sign,"Jungle Sign",0,0,0,4,0,0,0
+items,minecraft:jungle_slab,"Jungle Slab",0,0,0,1,0,0,0
+items,minecraft:jungle_stairs,"Jungle Stairs",0,0,0,2,0,0,0
+items,minecraft:jungle_trapdoor,"Jungle Trapdoor",0,0,0,6,0,0,0
+items,minecraft:jungle_wood,"Jungle Wood",2,2,0,8,0,0,0
+items,minecraft:kelp,"Kelp",0,0,0,1,0,0,0
+items,minecraft:knowledge_book,"Knowledge Book",0,0,0,0,0,0,32
+items,minecraft:ladder,"Ladder",0,0,0,2,0,0,0
+items,minecraft:lantern,"Lantern",8,0,6,0,8,0,0
+items,minecraft:lapis_block,"Block of Lapis Lazuli",0,0,0,0,18,72,18
+items,minecraft:lapis_lazuli,"Lapis Lazuli",0,0,0,0,2,8,2
+items,minecraft:lapis_ore,"Lapis Lazuli Ore",0,0,0,0,8,32,8
+items,minecraft:large_amethyst_bud,"Large Amethyst Bud",0,0,8,0,24,0,16
+items,minecraft:large_fern,"Large Fern",0,0,0,2,0,0,0
+items,minecraft:lava_bucket,"Lava Bucket",36,48,0,0,18,0,0
+items,minecraft:lead,"Lead",0,0,0,2,10,0,0
+items,minecraft:leather,"Leather",0,0,0,4,4,0,0
+items,minecraft:leather_boots,"Leather Boots",0,0,0,12,12,0,0
+items,minecraft:leather_chestplate,"Leather Tunic",0,0,0,24,24,0,0
+items,minecraft:leather_helmet,"Leather Cap",0,0,0,15,15,0,0
+items,minecraft:leather_horse_armor,"Leather Horse Armor",0,0,0,15,15,0,0
+items,minecraft:leather_leggings,"Leather Pants",0,0,0,21,21,0,0
+items,minecraft:lectern,"Lectern",0,0,0,8,8,0,0
+items,minecraft:lever,"Lever",1,0,0,1,0,0,0
+items,minecraft:light,"Light",0,0,15,0,0,0,0
+items,minecraft:light_blue_banner,"Light Blue Banner",0,0,0,12,12,0,0
+items,minecraft:light_blue_bed,"Light Blue Bed",0,0,0,12,8,0,0
+items,minecraft:light_blue_candle,"Light Blue Candle",0,1,1,0,1,0,0
+items,minecraft:light_blue_carpet,"Light Blue Carpet",0,0,0,2,2,0,0
+items,minecraft:light_blue_concrete,"Light Blue Concrete",1,0,0,0,1,0,0
+items,minecraft:light_blue_concrete_powder,"Light Blue Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:light_blue_dye,"Light Blue Dye",0,0,0,1,0,0,0
+items,minecraft:light_blue_glazed_terracotta,"Light Blue Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:light_blue_shulker_box,"Light Blue Shulker Box",0,0,0,8,64,128,32
+items,minecraft:light_blue_stained_glass,"Light Blue Stained Glass",0,0,0,0,3,0,0
+items,minecraft:light_blue_stained_glass_pane,"Light Blue Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:light_blue_terracotta,"Light Blue Terracotta",2,0,0,0,6,0,0
+items,minecraft:light_blue_wool,"Light Blue Wool",0,0,0,4,4,0,0
+items,minecraft:light_gray_banner,"Light Gray Banner",0,0,0,12,12,0,0
+items,minecraft:light_gray_bed,"Light Gray Bed",0,0,0,12,8,0,0
+items,minecraft:light_gray_candle,"Light Gray Candle",0,1,1,0,1,0,0
+items,minecraft:light_gray_carpet,"Light Gray Carpet",0,0,0,2,2,0,0
+items,minecraft:light_gray_concrete,"Light Gray Concrete",1,0,0,0,1,0,0
+items,minecraft:light_gray_concrete_powder,"Light Gray Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:light_gray_dye,"Light Gray Dye",0,0,0,1,0,0,0
+items,minecraft:light_gray_glazed_terracotta,"Light Gray Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:light_gray_shulker_box,"Light Gray Shulker Box",0,0,0,8,64,128,32
+items,minecraft:light_gray_stained_glass,"Light Gray Stained Glass",0,0,0,0,3,0,0
+items,minecraft:light_gray_stained_glass_pane,"Light Gray Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:light_gray_terracotta,"Light Gray Terracotta",2,0,0,0,6,0,0
+items,minecraft:light_gray_wool,"Light Gray Wool",0,0,0,4,4,0,0
+items,minecraft:light_weighted_pressure_plate,"Light Weighted Pressure Plate",16,0,48,0,8,0,0
+items,minecraft:lightning_rod,"Lightning Rod",18,8,0,0,12,0,0
+items,minecraft:lilac,"Lilac",0,0,0,8,0,0,0
+items,minecraft:lily_of_the_valley,"Lily of the Valley",0,0,0,4,0,0,0
+items,minecraft:lily_pad,"Lily Pad",0,0,0,2,0,0,0
+items,minecraft:lime_banner,"Lime Banner",0,0,0,12,12,0,0
+items,minecraft:lime_bed,"Lime Bed",0,0,0,12,8,0,0
+items,minecraft:lime_candle,"Lime Candle",0,1,1,0,1,0,0
+items,minecraft:lime_carpet,"Lime Carpet",0,0,0,2,2,0,0
+items,minecraft:lime_concrete,"Lime Concrete",1,0,0,0,1,0,0
+items,minecraft:lime_concrete_powder,"Lime Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:lime_dye,"Lime Dye",0,0,0,1,0,0,0
+items,minecraft:lime_glazed_terracotta,"Lime Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:lime_shulker_box,"Lime Shulker Box",0,0,0,8,64,128,32
+items,minecraft:lime_stained_glass,"Lime Stained Glass",0,0,0,0,3,0,0
+items,minecraft:lime_stained_glass_pane,"Lime Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:lime_terracotta,"Lime Terracotta",2,0,0,0,6,0,0
+items,minecraft:lime_wool,"Lime Wool",0,0,0,4,4,0,0
+items,minecraft:lingering_potion,"Lingering Potion",4,0,0,0,2,1,16
+items,minecraft:llama_spawn_egg,"Llama Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:lodestone,"Lodestone",128,0,0,0,96,96,32
+items,minecraft:loom,"Loom",0,0,0,4,4,0,0
+items,minecraft:magenta_banner,"Magenta Banner",0,0,0,12,12,0,0
+items,minecraft:magenta_bed,"Magenta Bed",0,0,0,12,8,0,0
+items,minecraft:magenta_candle,"Magenta Candle",0,1,1,0,1,0,0
+items,minecraft:magenta_carpet,"Magenta Carpet",0,0,0,2,2,0,0
+items,minecraft:magenta_concrete,"Magenta Concrete",1,0,0,0,1,0,0
+items,minecraft:magenta_concrete_powder,"Magenta Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:magenta_dye,"Magenta Dye",0,0,0,1,0,0,0
+items,minecraft:magenta_glazed_terracotta,"Magenta Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:magenta_shulker_box,"Magenta Shulker Box",0,0,0,8,64,128,32
+items,minecraft:magenta_stained_glass,"Magenta Stained Glass",0,0,0,0,3,0,0
+items,minecraft:magenta_stained_glass_pane,"Magenta Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:magenta_terracotta,"Magenta Terracotta",2,0,0,0,6,0,0
+items,minecraft:magenta_wool,"Magenta Wool",0,0,0,4,4,0,0
+items,minecraft:magma_block,"Magma Block",0,96,0,0,48,0,0
+items,minecraft:magma_cream,"Magma Cream",0,24,0,0,12,0,0
+items,minecraft:magma_cube_spawn_egg,"Magma Cube Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:mangrove_boat,"Mangrove Boat",0,0,0,10,0,0,0
+items,minecraft:mangrove_button,"Mangrove Button",0,0,0,1,0,0,0
+items,minecraft:mangrove_chest_boat,"Mangrove Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:mangrove_door,"Mangrove Door",0,0,0,4,0,0,0
+items,minecraft:mangrove_fence,"Mangrove Fence",0,0,0,2,0,0,0
+items,minecraft:mangrove_fence_gate,"Mangrove Fence Gate",0,0,0,6,0,0,0
+items,minecraft:mangrove_hanging_sign,"Mangrove Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:mangrove_leaves,"Mangrove Leaves",0,0,0,1,0,0,0
+items,minecraft:mangrove_log,"Mangrove Log",2,2,0,8,0,0,0
+items,minecraft:mangrove_planks,"Mangrove Planks",0,0,0,2,0,0,0
+items,minecraft:mangrove_pressure_plate,"Mangrove Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:mangrove_propagule,"Mangrove Propagule",0,0,0,6,0,0,0
+items,minecraft:mangrove_roots,"Mangrove Roots",0,0,0,2,0,0,0
+items,minecraft:mangrove_sign,"Mangrove Sign",0,0,0,4,0,0,0
+items,minecraft:mangrove_slab,"Mangrove Slab",0,0,0,1,0,0,0
+items,minecraft:mangrove_stairs,"Mangrove Stairs",0,0,0,2,0,0,0
+items,minecraft:mangrove_trapdoor,"Mangrove Trapdoor",0,0,0,6,0,0,0
+items,minecraft:mangrove_wood,"Mangrove Wood",2,2,0,8,0,0,0
+items,minecraft:map,"Empty Map",0,0,0,10,8,8,0
+items,minecraft:medium_amethyst_bud,"Medium Amethyst Bud",0,0,4,0,12,0,8
+items,minecraft:melon,"Melon",0,0,0,8,0,0,0
+items,minecraft:melon_seeds,"Melon Seeds",0,0,0,1,0,0,0
+items,minecraft:melon_slice,"Melon Slice",0,0,0,3,0,0,0
+items,minecraft:milk_bucket,"Milk Bucket",36,0,0,6,18,0,0
+items,minecraft:minecart,"Minecart",80,0,0,0,40,0,0
+items,minecraft:miner_pottery_sherd,"Miner Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:mojang_banner_pattern,"Banner Pattern",0,0,0,0,4,0,4
+items,minecraft:mooshroom_spawn_egg,"Mooshroom Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:moss_block,"Moss Block",0,0,0,2,0,0,0
+items,minecraft:moss_carpet,"Moss Carpet",0,0,0,1,0,0,0
+items,minecraft:mossy_cobblestone,"Mossy Cobblestone",2,0,0,1,1,0,0
+items,minecraft:mossy_cobblestone_slab,"Mossy Cobblestone Slab",1,0,0,0,0,0,0
+items,minecraft:mossy_cobblestone_stairs,"Mossy Cobblestone Stairs",2,0,0,1,1,0,0
+items,minecraft:mossy_cobblestone_wall,"Mossy Cobblestone Wall",2,0,0,1,1,0,0
+items,minecraft:mossy_stone_brick_slab,"Mossy Stone Brick Slab",0,0,0,0,1,0,0
+items,minecraft:mossy_stone_brick_stairs,"Mossy Stone Brick Stairs",1,0,0,1,1,0,0
+items,minecraft:mossy_stone_brick_wall,"Mossy Stone Brick Wall",1,0,0,1,1,0,0
+items,minecraft:mossy_stone_bricks,"Mossy Stone Bricks",1,0,0,1,1,0,0
+items,minecraft:mourner_pottery_sherd,"Mourner Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:mud,"Mud",0,0,0,1,0,0,0
+items,minecraft:mud_brick_slab,"Mud Brick Slab",0,0,0,1,0,0,0
+items,minecraft:mud_brick_stairs,"Mud Brick Stairs",0,0,0,2,0,0,0
+items,minecraft:mud_brick_wall,"Mud Brick Wall",0,0,0,2,0,0,0
+items,minecraft:mud_bricks,"Mud Bricks",0,0,0,2,0,0,0
+items,minecraft:muddy_mangrove_roots,"Muddy Mangrove Roots",0,0,0,2,0,0,0
+items,minecraft:mule_spawn_egg,"Mule Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:mushroom_stem,"Mushroom Stem",0,0,0,6,0,0,0
+items,minecraft:mushroom_stew,"Mushroom Stew",0,0,0,6,0,0,0
+items,minecraft:music_disc_11,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_13,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_5,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_blocks,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_cat,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_chirp,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_far,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_mall,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_mellohi,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_otherside,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_pigstep,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_relic,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_stal,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_strad,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_wait,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:music_disc_ward,"Music Disc",0,0,0,0,8,0,24
+items,minecraft:mutton,"Raw Mutton",0,0,0,6,0,0,0
+items,minecraft:mycelium,"Mycelium",0,0,0,2,0,0,0
+items,minecraft:name_tag,"Name Tag",0,0,0,0,4,0,4
+items,minecraft:nautilus_shell,"Nautilus Shell",0,0,0,0,12,12,0
+items,minecraft:nether_brick,"Nether Brick",1,1,0,0,0,0,0
+items,minecraft:nether_brick_fence,"Nether Brick Fence",3,3,0,0,0,0,0
+items,minecraft:nether_brick_slab,"Nether Brick Slab",2,2,0,0,0,0,0
+items,minecraft:nether_brick_stairs,"Nether Brick Stairs",4,4,0,0,0,0,0
+items,minecraft:nether_brick_wall,"Nether Brick Wall",4,4,0,0,0,0,0
+items,minecraft:nether_bricks,"Nether Bricks",4,4,0,0,0,0,0
+items,minecraft:nether_gold_ore,"Nether Gold Ore",12,0,30,0,10,0,0
+items,minecraft:nether_quartz_ore,"Nether Quartz Ore",0,0,12,0,24,0,0
+items,minecraft:nether_sprouts,"Nether Sprouts",0,0,0,1,0,0,0
+items,minecraft:nether_star,"Nether Star",128,64,192,32,64,64,456
+items,minecraft:nether_wart,"Nether Wart",0,1,0,2,0,0,1
+items,minecraft:nether_wart_block,"Nether Wart Block",0,4,0,12,0,0,4
+items,minecraft:netherite_axe,"Netherite Axe",234,96,48,0,256,0,70
+items,minecraft:netherite_block,"Block of Netherite",1728,1152,576,0,1728,0,576
+items,minecraft:netherite_boots,"Netherite Boots",264,96,48,0,294,0,78
+items,minecraft:netherite_chestplate,"Netherite Chestplate",384,96,48,0,444,0,108
+items,minecraft:netherite_helmet,"Netherite Helmet",294,96,48,0,331,0,85
+items,minecraft:netherite_hoe,"Netherite Hoe",204,96,48,0,219,0,63
+items,minecraft:netherite_ingot,"Netherite Ingot",192,128,64,0,192,0,64
+items,minecraft:netherite_leggings,"Netherite Leggings",354,96,48,0,406,0,100
+items,minecraft:netherite_pickaxe,"Netherite Pickaxe",234,96,48,0,256,0,70
+items,minecraft:netherite_scrap,"Netherite Scrap",64,48,0,0,64,0,16
+items,minecraft:netherite_shovel,"Netherite Shovel",174,96,48,0,181,0,55
+items,minecraft:netherite_sword,"Netherite Sword",204,96,48,0,219,0,63
+items,minecraft:netherite_upgrade_smithing_template,"Netherite Upgrade Smithing Template",48,0,0,0,48,0,32
+items,minecraft:netherrack,"Netherrack",1,1,0,0,0,0,0
+items,minecraft:note_block,"Note Block",4,0,2,8,0,0,0
+items,minecraft:oak_boat,"Oak Boat",0,0,0,10,0,0,0
+items,minecraft:oak_button,"Oak Button",0,0,0,1,0,0,0
+items,minecraft:oak_chest_boat,"Oak Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:oak_door,"Oak Door",0,0,0,4,0,0,0
+items,minecraft:oak_fence,"Oak Fence",0,0,0,2,0,0,0
+items,minecraft:oak_fence_gate,"Oak Fence Gate",0,0,0,6,0,0,0
+items,minecraft:oak_hanging_sign,"Oak Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:oak_leaves,"Oak Leaves",0,0,0,1,0,0,0
+items,minecraft:oak_log,"Oak Log",2,2,0,8,0,0,0
+items,minecraft:oak_planks,"Oak Planks",0,0,0,2,0,0,0
+items,minecraft:oak_pressure_plate,"Oak Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:oak_sapling,"Oak Sapling",0,0,0,6,0,0,0
+items,minecraft:oak_sign,"Oak Sign",0,0,0,4,0,0,0
+items,minecraft:oak_slab,"Oak Slab",0,0,0,1,0,0,0
+items,minecraft:oak_stairs,"Oak Stairs",0,0,0,2,0,0,0
+items,minecraft:oak_trapdoor,"Oak Trapdoor",0,0,0,6,0,0,0
+items,minecraft:oak_wood,"Oak Wood",2,2,0,8,0,0,0
+items,minecraft:observer,"Observer",20,0,8,0,12,0,0
+items,minecraft:obsidian,"Obsidian",12,0,0,0,24,4,0
+items,minecraft:ocelot_spawn_egg,"Ocelot Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:ochre_froglight,"Ochre Froglight",0,0,48,8,0,0,0
+items,minecraft:orange_banner,"Orange Banner",0,0,0,12,12,0,0
+items,minecraft:orange_bed,"Orange Bed",0,0,0,12,8,0,0
+items,minecraft:orange_candle,"Orange Candle",0,1,1,0,1,0,0
+items,minecraft:orange_carpet,"Orange Carpet",0,0,0,2,2,0,0
+items,minecraft:orange_concrete,"Orange Concrete",1,0,0,0,1,0,0
+items,minecraft:orange_concrete_powder,"Orange Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:orange_dye,"Orange Dye",0,0,0,1,0,0,0
+items,minecraft:orange_glazed_terracotta,"Orange Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:orange_shulker_box,"Orange Shulker Box",0,0,0,8,64,128,32
+items,minecraft:orange_stained_glass,"Orange Stained Glass",0,0,0,0,3,0,0
+items,minecraft:orange_stained_glass_pane,"Orange Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:orange_terracotta,"Orange Terracotta",2,0,0,0,6,0,0
+items,minecraft:orange_tulip,"Orange Tulip",0,0,0,4,0,0,0
+items,minecraft:orange_wool,"Orange Wool",0,0,0,4,4,0,0
+items,minecraft:oxeye_daisy,"Oxeye Daisy",0,0,0,4,0,0,0
+items,minecraft:oxidized_copper,"Oxidized Copper",72,36,0,0,36,0,0
+items,minecraft:oxidized_cut_copper,"Oxidized Cut Copper",18,9,0,0,9,0,0
+items,minecraft:oxidized_cut_copper_slab,"Oxidized Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:oxidized_cut_copper_stairs,"Oxidized Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:packed_ice,"Packed Ice",0,0,0,0,18,0,0
+items,minecraft:packed_mud,"Packed Mud",0,0,0,2,0,0,0
+items,minecraft:painting,"Painting",0,0,0,8,4,0,0
+items,minecraft:panda_spawn_egg,"Panda Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:paper,"Paper",0,0,0,2,1,0,0
+items,minecraft:parrot_spawn_egg,"Parrot Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:pearlescent_froglight,"Pearlescent Froglight",0,0,48,8,0,0,0
+items,minecraft:peony,"Peony",0,0,0,8,0,0,0
+items,minecraft:petrified_oak_slab,"Petrified Oak Slab",0,0,0,0,1,0,0
+items,minecraft:phantom_membrane,"Phantom Membrane",0,0,0,2,0,0,4
+items,minecraft:phantom_spawn_egg,"Phantom Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:pig_spawn_egg,"Pig Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:piglin_banner_pattern,"Banner Pattern",0,0,0,0,4,0,4
+items,minecraft:piglin_brute_spawn_egg,"Piglin Brute Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:piglin_head,"Piglin Head",0,0,0,8,0,0,32
+items,minecraft:piglin_spawn_egg,"Piglin Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:pillager_spawn_egg,"Pillager Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:pink_banner,"Pink Banner",0,0,0,12,12,0,0
+items,minecraft:pink_bed,"Pink Bed",0,0,0,12,8,0,0
+items,minecraft:pink_candle,"Pink Candle",0,1,1,0,1,0,0
+items,minecraft:pink_carpet,"Pink Carpet",0,0,0,2,2,0,0
+items,minecraft:pink_concrete,"Pink Concrete",1,0,0,0,1,0,0
+items,minecraft:pink_concrete_powder,"Pink Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:pink_dye,"Pink Dye",0,0,0,1,0,0,0
+items,minecraft:pink_glazed_terracotta,"Pink Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:pink_petals,"Pink Petals",0,0,0,1,0,0,0
+items,minecraft:pink_shulker_box,"Pink Shulker Box",0,0,0,8,64,128,32
+items,minecraft:pink_stained_glass,"Pink Stained Glass",0,0,0,0,3,0,0
+items,minecraft:pink_stained_glass_pane,"Pink Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:pink_terracotta,"Pink Terracotta",2,0,0,0,6,0,0
+items,minecraft:pink_tulip,"Pink Tulip",0,0,0,4,0,0,0
+items,minecraft:pink_wool,"Pink Wool",0,0,0,4,4,0,0
+items,minecraft:piston,"Piston",24,0,0,4,12,0,0
+items,minecraft:pitcher_plant,"Pitcher Plant",0,0,8,8,0,0,0
+items,minecraft:pitcher_pod,"Pitcher Pod",0,0,2,4,0,0,0
+items,minecraft:player_head,"Player Head",0,0,0,8,0,0,32
+items,minecraft:plenty_pottery_sherd,"Plenty Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:podzol,"Podzol",0,0,0,1,0,0,0
+items,minecraft:pointed_dripstone,"Pointed Dripstone",1,0,0,0,0,0,0
+items,minecraft:poisonous_potato,"Poisonous Potato",0,0,0,2,0,0,1
+items,minecraft:polar_bear_spawn_egg,"Polar Bear Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:polished_andesite,"Polished Andesite",2,0,0,0,1,0,0
+items,minecraft:polished_andesite_slab,"Polished Andesite Slab",1,0,0,0,0,0,0
+items,minecraft:polished_andesite_stairs,"Polished Andesite Stairs",2,0,0,0,1,0,0
+items,minecraft:polished_basalt,"Polished Basalt",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone,"Polished Blackstone",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_brick_slab,"Polished Blackstone Brick Slab",1,1,0,0,1,0,0
+items,minecraft:polished_blackstone_brick_stairs,"Polished Blackstone Brick Stairs",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_brick_wall,"Polished Blackstone Brick Wall",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_bricks,"Polished Blackstone Bricks",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_button,"Polished Blackstone Button",1,0,0,0,0,0,0
+items,minecraft:polished_blackstone_pressure_plate,"Polished Blackstone Pressure Plate",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_slab,"Polished Blackstone Slab",1,1,0,0,1,0,0
+items,minecraft:polished_blackstone_stairs,"Polished Blackstone Stairs",2,3,0,0,2,0,0
+items,minecraft:polished_blackstone_wall,"Polished Blackstone Wall",2,3,0,0,2,0,0
+items,minecraft:polished_deepslate,"Polished Deepslate",3,0,0,0,2,0,0
+items,minecraft:polished_deepslate_slab,"Polished Deepslate Slab",1,0,0,0,1,0,0
+items,minecraft:polished_deepslate_stairs,"Polished Deepslate Stairs",3,0,0,0,2,0,0
+items,minecraft:polished_deepslate_wall,"Polished Deepslate Wall",3,0,0,0,2,0,0
+items,minecraft:polished_diorite,"Polished Diorite",2,0,0,0,1,0,0
+items,minecraft:polished_diorite_slab,"Polished Diorite Slab",1,0,0,0,0,0,0
+items,minecraft:polished_diorite_stairs,"Polished Diorite Stairs",2,0,0,0,1,0,0
+items,minecraft:polished_granite,"Polished Granite",2,0,0,0,1,0,0
+items,minecraft:polished_granite_slab,"Polished Granite Slab",1,0,0,0,0,0,0
+items,minecraft:polished_granite_stairs,"Polished Granite Stairs",2,0,0,0,1,0,0
+items,minecraft:popped_chorus_fruit,"Popped Chorus Fruit",0,0,0,0,2,8,0
+items,minecraft:poppy,"Poppy",0,0,0,4,0,0,0
+items,minecraft:porkchop,"Raw Porkchop",0,0,0,6,0,0,0
+items,minecraft:potato,"Potato",0,0,0,3,0,0,0
+items,minecraft:potion,"Potion",0,0,0,0,2,1,0
+items,minecraft:powder_snow_bucket,"Powder Snow Bucket",36,0,0,0,20,0,0
+items,minecraft:powered_rail,"Powered Rail",6,0,18,0,6,0,0
+items,minecraft:prismarine,"Prismarine",0,0,0,0,16,8,0
+items,minecraft:prismarine_brick_slab,"Prismarine Brick Slab",0,0,0,0,16,8,0
+items,minecraft:prismarine_brick_stairs,"Prismarine Brick Stairs",0,0,0,0,32,16,0
+items,minecraft:prismarine_bricks,"Prismarine Bricks",0,0,0,0,32,16,0
+items,minecraft:prismarine_crystals,"Prismarine Crystals",0,0,10,0,2,0,0
+items,minecraft:prismarine_shard,"Prismarine Shard",0,0,0,0,4,2,0
+items,minecraft:prismarine_slab,"Prismarine Slab",0,0,0,0,8,4,0
+items,minecraft:prismarine_stairs,"Prismarine Stairs",0,0,0,0,16,8,0
+items,minecraft:prismarine_wall,"Prismarine Wall",0,0,0,0,16,8,0
+items,minecraft:prize_pottery_sherd,"Prize Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:pufferfish,"Pufferfish",0,0,0,3,0,0,1
+items,minecraft:pufferfish_bucket,"Bucket of Pufferfish",36,0,0,4,18,0,0
+items,minecraft:pufferfish_spawn_egg,"Pufferfish Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:pumpkin,"Pumpkin",0,0,0,8,0,0,0
+items,minecraft:pumpkin_pie,"Pumpkin Pie",0,0,0,6,0,0,0
+items,minecraft:pumpkin_seeds,"Pumpkin Seeds",0,0,0,1,0,0,0
+items,minecraft:purple_banner,"Purple Banner",0,0,0,12,12,0,0
+items,minecraft:purple_bed,"Purple Bed",0,0,0,12,8,0,0
+items,minecraft:purple_candle,"Purple Candle",0,1,1,0,1,0,0
+items,minecraft:purple_carpet,"Purple Carpet",0,0,0,2,2,0,0
+items,minecraft:purple_concrete,"Purple Concrete",1,0,0,0,1,0,0
+items,minecraft:purple_concrete_powder,"Purple Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:purple_dye,"Purple Dye",0,0,0,1,0,0,0
+items,minecraft:purple_glazed_terracotta,"Purple Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:purple_shulker_box,"Purple Shulker Box",0,0,0,8,64,128,32
+items,minecraft:purple_stained_glass,"Purple Stained Glass",0,0,0,0,3,0,0
+items,minecraft:purple_stained_glass_pane,"Purple Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:purple_terracotta,"Purple Terracotta",2,0,0,0,6,0,0
+items,minecraft:purple_wool,"Purple Wool",0,0,0,4,4,0,0
+items,minecraft:purpur_block,"Purpur Block",0,0,0,0,2,8,0
+items,minecraft:purpur_pillar,"Purpur Pillar",0,0,0,0,2,8,0
+items,minecraft:purpur_slab,"Purpur Slab",0,0,0,0,1,4,0
+items,minecraft:purpur_stairs,"Purpur Stairs",0,0,0,0,2,8,0
+items,minecraft:quartz,"Nether Quartz",0,0,8,0,20,0,0
+items,minecraft:quartz_block,"Block of Quartz",0,0,32,0,80,0,0
+items,minecraft:quartz_bricks,"Quartz Bricks",0,0,32,0,80,0,0
+items,minecraft:quartz_pillar,"Quartz Pillar",0,0,32,0,80,0,0
+items,minecraft:quartz_slab,"Quartz Slab",0,0,16,0,40,0,0
+items,minecraft:quartz_stairs,"Quartz Stairs",0,0,32,0,80,0,0
+items,minecraft:rabbit,"Raw Rabbit",0,0,0,4,0,0,0
+items,minecraft:rabbit_foot,"Rabbit's Foot",0,0,0,4,0,0,4
+items,minecraft:rabbit_hide,"Rabbit Hide",0,0,0,2,0,0,0
+items,minecraft:rabbit_spawn_egg,"Rabbit Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:rabbit_stew,"Rabbit Stew",0,0,0,10,0,0,0
+items,minecraft:rail,"Rail",6,0,0,0,3,0,0
+items,minecraft:raiser_armor_trim_smithing_template,"Raiser Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:ravager_spawn_egg,"Ravager Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:raw_copper,"Raw Copper",10,4,0,0,6,0,0
+items,minecraft:raw_copper_block,"Block of Raw Copper",90,36,0,0,54,0,0
+items,minecraft:raw_gold,"Raw Gold",12,0,30,0,8,0,0
+items,minecraft:raw_gold_block,"Block of Raw Gold",108,0,270,0,72,0,0
+items,minecraft:raw_iron,"Raw Iron",20,0,0,0,10,0,0
+items,minecraft:raw_iron_block,"Block of Raw Iron",180,0,0,0,90,0,0
+items,minecraft:recovery_compass,"Recovery Compass",48,0,0,0,24,160,256
+items,minecraft:red_banner,"Red Banner",0,0,0,12,12,0,0
+items,minecraft:red_bed,"Red Bed",0,0,0,12,8,0,0
+items,minecraft:red_candle,"Red Candle",0,1,1,0,1,0,0
+items,minecraft:red_carpet,"Red Carpet",0,0,0,2,2,0,0
+items,minecraft:red_concrete,"Red Concrete",1,0,0,0,1,0,0
+items,minecraft:red_concrete_powder,"Red Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:red_dye,"Red Dye",0,0,0,1,0,0,0
+items,minecraft:red_glazed_terracotta,"Red Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:red_mushroom,"Red Mushroom",0,0,0,3,0,0,0
+items,minecraft:red_mushroom_block,"Red Mushroom Block",0,0,0,6,0,0,0
+items,minecraft:red_nether_brick_slab,"Red Nether Brick Slab",2,2,0,1,0,0,0
+items,minecraft:red_nether_brick_stairs,"Red Nether Brick Stairs",4,4,0,3,0,0,0
+items,minecraft:red_nether_brick_wall,"Red Nether Brick Wall",4,4,0,3,0,0,0
+items,minecraft:red_nether_bricks,"Red Nether Bricks",4,4,0,3,0,0,0
+items,minecraft:red_sand,"Red Sand",0,0,0,0,3,0,0
+items,minecraft:red_sandstone,"Red Sandstone",3,0,0,0,5,0,0
+items,minecraft:red_sandstone_slab,"Red Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:red_sandstone_stairs,"Red Sandstone Stairs",3,0,0,0,5,0,0
+items,minecraft:red_sandstone_wall,"Red Sandstone Wall",3,0,0,0,5,0,0
+items,minecraft:red_shulker_box,"Red Shulker Box",0,0,0,8,64,128,32
+items,minecraft:red_stained_glass,"Red Stained Glass",0,0,0,0,3,0,0
+items,minecraft:red_stained_glass_pane,"Red Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:red_terracotta,"Red Terracotta",2,0,0,0,6,0,0
+items,minecraft:red_tulip,"Red Tulip",0,0,0,4,0,0,0
+items,minecraft:red_wool,"Red Wool",0,0,0,4,4,0,0
+items,minecraft:redstone,"Redstone Dust",6,0,2,0,1,0,0
+items,minecraft:redstone_block,"Block of Redstone",54,0,18,0,9,0,0
+items,minecraft:redstone_lamp,"Redstone Lamp",16,0,64,0,0,0,0
+items,minecraft:redstone_ore,"Redstone Ore",24,0,8,0,4,0,0
+items,minecraft:redstone_torch,"Redstone Torch",4,0,2,0,0,0,0
+items,minecraft:reinforced_deepslate,"Reinforced Deepslate",96,0,0,0,128,64,64
+items,minecraft:repeater,"Redstone Repeater",8,0,4,0,4,0,0
+items,minecraft:repeating_command_block,"Repeating Command Block",32,0,0,0,0,64,64
+items,minecraft:respawn_anchor,"Respawn Anchor",96,0,0,0,48,32,48
+items,minecraft:rib_armor_trim_smithing_template,"Rib Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:rooted_dirt,"Rooted Dirt",0,0,0,1,0,0,0
+items,minecraft:rose_bush,"Rose Bush",0,0,0,8,0,0,0
+items,minecraft:rotten_flesh,"Rotten Flesh",0,0,0,2,0,0,0
+items,minecraft:saddle,"Saddle",0,0,0,16,12,0,0
+items,minecraft:salmon,"Raw Salmon",0,0,0,4,0,0,0
+items,minecraft:salmon_bucket,"Bucket of Salmon",36,0,0,4,18,0,0
+items,minecraft:salmon_spawn_egg,"Salmon Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:sand,"Sand",0,0,0,0,3,0,0
+items,minecraft:sandstone,"Sandstone",3,0,0,0,5,0,0
+items,minecraft:sandstone_slab,"Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:sandstone_stairs,"Sandstone Stairs",3,0,0,0,5,0,0
+items,minecraft:sandstone_wall,"Sandstone Wall",3,0,0,0,5,0,0
+items,minecraft:scaffolding,"Scaffolding",0,0,0,1,0,0,0
+items,minecraft:sculk,"Sculk",0,0,0,0,0,2,10
+items,minecraft:sculk_catalyst,"Sculk Catalyst",0,0,0,0,16,16,48
+items,minecraft:sculk_sensor,"Sculk Sensor",0,0,0,0,8,12,24
+items,minecraft:sculk_shrieker,"Sculk Shrieker",0,0,0,0,16,16,48
+items,minecraft:sculk_vein,"Sculk Vein",0,0,0,0,0,1,2
+items,minecraft:scute,"Scute",0,0,0,4,6,0,0
+items,minecraft:sea_lantern,"Sea Lantern",0,0,48,0,16,8,0
+items,minecraft:sea_pickle,"Sea Pickle",0,0,2,2,0,0,0
+items,minecraft:seagrass,"Seagrass",0,0,0,1,0,0,0
+items,minecraft:sentry_armor_trim_smithing_template,"Sentry Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:shaper_armor_trim_smithing_template,"Shaper Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:sheaf_pottery_sherd,"Sheaf Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:shears,"Shears",24,0,0,0,12,0,0
+items,minecraft:sheep_spawn_egg,"Sheep Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:shelter_pottery_sherd,"Shelter Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:shield,"Shield",16,0,0,8,8,0,0
+items,minecraft:shroomlight,"Shroomlight",0,0,32,8,0,0,0
+items,minecraft:shulker_box,"Shulker Box",0,0,0,8,64,128,32
+items,minecraft:shulker_shell,"Shulker Shell",0,0,0,0,32,64,16
+items,minecraft:shulker_spawn_egg,"Shulker Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:silence_armor_trim_smithing_template,"Silence Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:silverfish_spawn_egg,"Silverfish Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:skeleton_horse_spawn_egg,"Skeleton Horse Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:skeleton_skull,"Skeleton Skull",0,0,0,8,0,0,32
+items,minecraft:skeleton_spawn_egg,"Skeleton Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:skull_banner_pattern,"Banner Pattern",0,0,0,0,4,0,4
+items,minecraft:skull_pottery_sherd,"Skull Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:slime_ball,"Slimeball",0,0,0,4,16,0,0
+items,minecraft:slime_block,"Slime Block",0,0,0,36,144,0,0
+items,minecraft:slime_spawn_egg,"Slime Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:small_amethyst_bud,"Small Amethyst Bud",0,0,2,0,6,0,4
+items,minecraft:small_dripleaf,"Small Dripleaf",0,0,0,2,0,0,0
+items,minecraft:smithing_table,"Smithing Table",24,0,0,6,12,0,0
+items,minecraft:smoker,"Smoker",12,0,0,16,4,0,0
+items,minecraft:smooth_basalt,"Smooth Basalt",2,3,0,0,2,0,0
+items,minecraft:smooth_quartz,"Smooth Quartz Block",0,0,32,0,80,0,0
+items,minecraft:smooth_quartz_slab,"Smooth Quartz Slab",0,0,16,0,40,0,0
+items,minecraft:smooth_quartz_stairs,"Smooth Quartz Stairs",0,0,32,0,80,0,0
+items,minecraft:smooth_red_sandstone,"Smooth Red Sandstone",3,0,0,0,5,0,0
+items,minecraft:smooth_red_sandstone_slab,"Smooth Red Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:smooth_red_sandstone_stairs,"Smooth Red Sandstone Stairs",3,0,0,0,5,0,0
+items,minecraft:smooth_sandstone,"Smooth Sandstone",3,0,0,0,5,0,0
+items,minecraft:smooth_sandstone_slab,"Smooth Sandstone Slab",1,0,0,0,2,0,0
+items,minecraft:smooth_sandstone_stairs,"Smooth Sandstone Stairs",3,0,0,0,5,0,0
+items,minecraft:smooth_stone,"Smooth Stone",1,0,0,0,1,0,0
+items,minecraft:smooth_stone_slab,"Smooth Stone Slab",0,0,0,0,1,0,0
+items,minecraft:sniffer_egg,"Sniffer Egg",0,0,0,32,0,0,16
+items,minecraft:sniffer_spawn_egg,"Sniffer Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:snort_pottery_sherd,"Snort Pottery Sherd",0,0,0,0,6,0,6
+items,minecraft:snout_armor_trim_smithing_template,"Snout Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:snow,"Snow",0,0,0,0,1,0,0
+items,minecraft:snow_block,"Snow Block",0,0,0,0,4,0,0
+items,minecraft:snow_golem_spawn_egg,"Snow Golem Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:snowball,"Snowball",0,0,0,0,1,0,0
+items,minecraft:soul_campfire,"Soul Campfire",0,8,0,4,0,0,4
+items,minecraft:soul_lantern,"Soul Lantern",8,0,4,0,8,0,2
+items,minecraft:soul_sand,"Soul Sand",0,2,0,0,0,0,4
+items,minecraft:soul_soil,"Soul Soil",0,2,0,0,0,0,4
+items,minecraft:soul_torch,"Soul Torch",0,0,1,0,0,0,1
+items,minecraft:spawner,"Monster Spawner",32,0,0,32,32,0,64
+items,minecraft:spectral_arrow,"Spectral Arrow",1,0,12,0,0,0,0
+items,minecraft:spider_eye,"Spider Eye",0,0,0,4,0,0,4
+items,minecraft:spider_spawn_egg,"Spider Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:spire_armor_trim_smithing_template,"Spire Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:splash_potion,"Splash Potion",4,0,0,0,2,1,0
+items,minecraft:sponge,"Sponge",0,0,0,0,16,4,0
+items,minecraft:spore_blossom,"Spore Blossom",0,0,8,8,0,0,0
+items,minecraft:spruce_boat,"Spruce Boat",0,0,0,10,0,0,0
+items,minecraft:spruce_button,"Spruce Button",0,0,0,1,0,0,0
+items,minecraft:spruce_chest_boat,"Spruce Boat with Chest",0,0,0,24,0,0,0
+items,minecraft:spruce_door,"Spruce Door",0,0,0,4,0,0,0
+items,minecraft:spruce_fence,"Spruce Fence",0,0,0,2,0,0,0
+items,minecraft:spruce_fence_gate,"Spruce Fence Gate",0,0,0,6,0,0,0
+items,minecraft:spruce_hanging_sign,"Spruce Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:spruce_leaves,"Spruce Leaves",0,0,0,1,0,0,0
+items,minecraft:spruce_log,"Spruce Log",2,2,0,8,0,0,0
+items,minecraft:spruce_planks,"Spruce Planks",0,0,0,2,0,0,0
+items,minecraft:spruce_pressure_plate,"Spruce Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:spruce_sapling,"Spruce Sapling",0,0,0,6,0,0,0
+items,minecraft:spruce_sign,"Spruce Sign",0,0,0,4,0,0,0
+items,minecraft:spruce_slab,"Spruce Slab",0,0,0,1,0,0,0
+items,minecraft:spruce_stairs,"Spruce Stairs",0,0,0,2,0,0,0
+items,minecraft:spruce_trapdoor,"Spruce Trapdoor",0,0,0,6,0,0,0
+items,minecraft:spruce_wood,"Spruce Wood",2,2,0,8,0,0,0
+items,minecraft:spyglass,"Spyglass",12,0,4,0,12,0,4
+items,minecraft:squid_spawn_egg,"Squid Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:stick,"Stick",0,0,0,1,0,0,0
+items,minecraft:sticky_piston,"Sticky Piston",24,0,0,4,24,0,0
+items,minecraft:stone,"Stone",1,0,0,0,1,0,0
+items,minecraft:stone_axe,"Stone Axe",3,0,0,0,3,0,0
+items,minecraft:stone_brick_slab,"Stone Brick Slab",0,0,0,0,1,0,0
+items,minecraft:stone_brick_stairs,"Stone Brick Stairs",1,0,0,0,1,0,0
+items,minecraft:stone_brick_wall,"Stone Brick Wall",1,0,0,0,1,0,0
+items,minecraft:stone_bricks,"Stone Bricks",1,0,0,0,1,0,0
+items,minecraft:stone_button,"Stone Button",1,0,0,0,0,0,0
+items,minecraft:stone_hoe,"Stone Hoe",2,0,0,0,2,0,0
+items,minecraft:stone_pickaxe,"Stone Pickaxe",3,0,0,0,3,0,0
+items,minecraft:stone_pressure_plate,"Stone Pressure Plate",2,0,0,0,2,0,0
+items,minecraft:stone_shovel,"Stone Shovel",1,0,0,0,1,0,0
+items,minecraft:stone_slab,"Stone Slab",0,0,0,0,1,0,0
+items,minecraft:stone_stairs,"Stone Stairs",1,0,0,0,1,0,0
+items,minecraft:stone_sword,"Stone Sword",2,0,0,0,2,0,0
+items,minecraft:stonecutter,"Stonecutter",12,0,0,0,8,0,0
+items,minecraft:stray_spawn_egg,"Stray Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:strider_spawn_egg,"Strider Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:string,"String",0,0,0,1,2,0,0
+items,minecraft:stripped_acacia_log,"Stripped Acacia Log",2,2,0,8,0,0,0
+items,minecraft:stripped_acacia_wood,"Stripped Acacia Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_bamboo_block,"Block of Stripped Bamboo",0,0,0,6,0,0,0
+items,minecraft:stripped_birch_log,"Stripped Birch Log",2,2,0,8,0,0,0
+items,minecraft:stripped_birch_wood,"Stripped Birch Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_cherry_log,"Stripped Cherry Log",2,2,0,8,0,0,0
+items,minecraft:stripped_cherry_wood,"Stripped Cherry Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_crimson_hyphae,"Stripped Crimson Hyphae",2,2,0,8,0,0,0
+items,minecraft:stripped_crimson_stem,"Stripped Crimson Stem",2,2,0,8,0,0,0
+items,minecraft:stripped_dark_oak_log,"Stripped Dark Oak Log",2,2,0,8,0,0,0
+items,minecraft:stripped_dark_oak_wood,"Stripped Dark Oak Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_jungle_log,"Stripped Jungle Log",2,2,0,8,0,0,0
+items,minecraft:stripped_jungle_wood,"Stripped Jungle Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_mangrove_log,"Stripped Mangrove Log",2,2,0,8,0,0,0
+items,minecraft:stripped_mangrove_wood,"Stripped Mangrove Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_oak_log,"Stripped Oak Log",2,2,0,8,0,0,0
+items,minecraft:stripped_oak_wood,"Stripped Oak Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_spruce_log,"Stripped Spruce Log",2,2,0,8,0,0,0
+items,minecraft:stripped_spruce_wood,"Stripped Spruce Wood",2,2,0,8,0,0,0
+items,minecraft:stripped_warped_hyphae,"Stripped Warped Hyphae",2,2,0,8,0,0,0
+items,minecraft:stripped_warped_stem,"Stripped Warped Stem",2,2,0,8,0,0,0
+items,minecraft:structure_block,"Structure Block",0,0,0,0,32,32,0
+items,minecraft:structure_void,"Structure Void",0,0,0,0,0,16,0
+items,minecraft:sugar,"Sugar",0,0,0,2,0,0,0
+items,minecraft:sugar_cane,"Sugar Cane",0,0,0,4,0,0,0
+items,minecraft:sunflower,"Sunflower",0,0,0,8,0,0,0
+items,minecraft:suspicious_gravel,"Suspicious Gravel",0,0,0,0,2,0,2
+items,minecraft:suspicious_sand,"Suspicious Sand",0,0,0,0,2,0,2
+items,minecraft:suspicious_stew,"Suspicious Stew",0,0,0,6,0,0,1
+items,minecraft:sweet_berries,"Sweet Berries",0,0,0,3,0,0,0
+items,minecraft:tadpole_bucket,"Bucket of Tadpole",36,0,0,4,18,0,0
+items,minecraft:tadpole_spawn_egg,"Tadpole Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:tall_grass,"Tall Grass",0,0,0,2,0,0,0
+items,minecraft:target,"Target",0,0,0,20,8,0,0
+items,minecraft:terracotta,"Terracotta",2,0,0,0,6,0,0
+items,minecraft:tide_armor_trim_smithing_template,"Tide Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:tinted_glass,"Tinted Glass",0,0,0,0,12,0,8
+items,minecraft:tipped_arrow,"Tipped Arrow",1,0,0,1,0,0,0
+items,minecraft:tnt,"TNT",60,30,0,0,0,0,0
+items,minecraft:tnt_minecart,"Minecart with TNT",128,32,0,0,40,0,0
+items,minecraft:torch,"Torch",0,1,1,0,0,0,0
+items,minecraft:torchflower,"Torchflower",0,0,8,8,0,0,0
+items,minecraft:torchflower_seeds,"Torchflower Seeds",0,0,2,4,0,0,0
+items,minecraft:totem_of_undying,"Totem of Undying",0,0,96,128,0,0,96
+items,minecraft:trader_llama_spawn_egg,"Trader Llama Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:trapped_chest,"Trapped Chest",4,0,0,16,0,0,0
+items,minecraft:trident,"Trident",64,0,0,0,64,96,32
+items,minecraft:tripwire_hook,"Tripwire Hook",6,0,0,0,4,0,0
+items,minecraft:tropical_fish,"Tropical Fish",0,0,0,4,0,0,0
+items,minecraft:tropical_fish_bucket,"Bucket of Tropical Fish",36,0,0,4,18,0,0
+items,minecraft:tropical_fish_spawn_egg,"Tropical Fish Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:tube_coral,"Tube Coral",0,0,0,2,2,0,0
+items,minecraft:tube_coral_block,"Tube Coral Block",0,0,0,8,8,0,0
+items,minecraft:tube_coral_fan,"Tube Coral Fan",0,0,0,2,2,0,0
+items,minecraft:tuff,"Tuff",1,0,0,0,1,0,0
+items,minecraft:turtle_egg,"Turtle Egg",0,0,0,8,4,0,0
+items,minecraft:turtle_helmet,"Turtle Shell",0,0,0,16,24,0,0
+items,minecraft:turtle_spawn_egg,"Turtle Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:twisting_vines,"Twisting Vines",0,0,0,1,0,0,0
+items,minecraft:verdant_froglight,"Verdant Froglight",0,0,48,8,0,0,0
+items,minecraft:vex_armor_trim_smithing_template,"Vex Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:vex_spawn_egg,"Vex Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:villager_spawn_egg,"Villager Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:vindicator_spawn_egg,"Vindicator Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:vine,"Vines",0,0,0,1,0,0,0
+items,minecraft:wandering_trader_spawn_egg,"Wandering Trader Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:ward_armor_trim_smithing_template,"Ward Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:warden_spawn_egg,"Warden Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:warped_button,"Warped Button",0,0,0,1,0,0,0
+items,minecraft:warped_door,"Warped Door",0,0,0,4,0,0,0
+items,minecraft:warped_fence,"Warped Fence",0,0,0,2,0,0,0
+items,minecraft:warped_fence_gate,"Warped Fence Gate",0,0,0,6,0,0,0
+items,minecraft:warped_fungus,"Warped Fungus",0,0,0,3,0,0,0
+items,minecraft:warped_fungus_on_a_stick,"Warped Fungus on a Stick",0,0,0,4,4,0,0
+items,minecraft:warped_hanging_sign,"Warped Hanging Sign",2,0,0,8,2,0,0
+items,minecraft:warped_hyphae,"Warped Hyphae",2,2,0,8,0,0,0
+items,minecraft:warped_nylium,"Warped Nylium",0,2,0,2,0,0,0
+items,minecraft:warped_planks,"Warped Planks",0,0,0,2,0,0,0
+items,minecraft:warped_pressure_plate,"Warped Pressure Plate",0,0,0,4,0,0,0
+items,minecraft:warped_roots,"Warped Roots",0,0,0,1,0,0,0
+items,minecraft:warped_sign,"Warped Sign",0,0,0,4,0,0,0
+items,minecraft:warped_slab,"Warped Slab",0,0,0,1,0,0,0
+items,minecraft:warped_stairs,"Warped Stairs",0,0,0,2,0,0,0
+items,minecraft:warped_stem,"Warped Stem",2,2,0,8,0,0,0
+items,minecraft:warped_trapdoor,"Warped Trapdoor",0,0,0,6,0,0,0
+items,minecraft:warped_wart_block,"Warped Wart Block",0,4,0,12,0,0,4
+items,minecraft:water_bucket,"Water Bucket",36,0,0,0,20,0,0
+items,minecraft:waxed_copper_block,"Waxed Block of Copper",72,36,0,0,36,0,0
+items,minecraft:waxed_cut_copper,"Waxed Cut Copper",18,9,0,0,9,0,0
+items,minecraft:waxed_cut_copper_slab,"Waxed Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:waxed_cut_copper_stairs,"Waxed Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:waxed_exposed_copper,"Waxed Exposed Copper",72,36,0,0,36,0,0
+items,minecraft:waxed_exposed_cut_copper,"Waxed Exposed Cut Copper",18,9,0,0,9,0,0
+items,minecraft:waxed_exposed_cut_copper_slab,"Waxed Exposed Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:waxed_exposed_cut_copper_stairs,"Waxed Exposed Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:waxed_oxidized_copper,"Waxed Oxidized Copper",72,36,0,0,36,0,0
+items,minecraft:waxed_oxidized_cut_copper,"Waxed Oxidized Cut Copper",18,9,0,0,9,0,0
+items,minecraft:waxed_oxidized_cut_copper_slab,"Waxed Oxidized Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:waxed_oxidized_cut_copper_stairs,"Waxed Oxidized Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:waxed_weathered_copper,"Waxed Weathered Copper",72,36,0,0,36,0,0
+items,minecraft:waxed_weathered_cut_copper,"Waxed Weathered Cut Copper",18,9,0,0,9,0,0
+items,minecraft:waxed_weathered_cut_copper_slab,"Waxed Weathered Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:waxed_weathered_cut_copper_stairs,"Waxed Weathered Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:wayfinder_armor_trim_smithing_template,"Wayfinder Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:weathered_copper,"Weathered Copper",72,36,0,0,36,0,0
+items,minecraft:weathered_cut_copper,"Weathered Cut Copper",18,9,0,0,9,0,0
+items,minecraft:weathered_cut_copper_slab,"Weathered Cut Copper Slab",9,4,0,0,4,0,0
+items,minecraft:weathered_cut_copper_stairs,"Weathered Cut Copper Stairs",18,9,0,0,9,0,0
+items,minecraft:weeping_vines,"Weeping Vines",0,0,0,1,0,0,0
+items,minecraft:wet_sponge,"Wet Sponge",0,0,0,0,16,4,0
+items,minecraft:wheat,"Wheat",0,0,0,3,0,0,0
+items,minecraft:wheat_seeds,"Wheat Seeds",0,0,0,1,0,0,0
+items,minecraft:white_banner,"White Banner",0,0,0,12,12,0,0
+items,minecraft:white_bed,"White Bed",0,0,0,12,8,0,0
+items,minecraft:white_candle,"White Candle",0,1,1,0,1,0,0
+items,minecraft:white_carpet,"White Carpet",0,0,0,2,2,0,0
+items,minecraft:white_concrete,"White Concrete",1,0,0,0,1,0,0
+items,minecraft:white_concrete_powder,"White Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:white_dye,"White Dye",0,0,0,1,0,0,0
+items,minecraft:white_glazed_terracotta,"White Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:white_shulker_box,"White Shulker Box",0,0,0,8,64,128,32
+items,minecraft:white_stained_glass,"White Stained Glass",0,0,0,0,3,0,0
+items,minecraft:white_stained_glass_pane,"White Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:white_terracotta,"White Terracotta",2,0,0,0,6,0,0
+items,minecraft:white_tulip,"White Tulip",0,0,0,4,0,0,0
+items,minecraft:white_wool,"White Wool",0,0,0,4,4,0,0
+items,minecraft:wild_armor_trim_smithing_template,"Wild Armor Trim Smithing Template",0,0,0,0,24,0,16
+items,minecraft:witch_spawn_egg,"Witch Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:wither_rose,"Wither Rose",0,0,0,4,0,0,8
+items,minecraft:wither_skeleton_skull,"Wither Skeleton Skull",32,0,0,0,0,0,128
+items,minecraft:wither_skeleton_spawn_egg,"Wither Skeleton Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:wither_spawn_egg,"Wither Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:wolf_spawn_egg,"Wolf Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:wooden_axe,"Wooden Axe",0,0,0,6,0,0,0
+items,minecraft:wooden_hoe,"Wooden Hoe",0,0,0,4,0,0,0
+items,minecraft:wooden_pickaxe,"Wooden Pickaxe",0,0,0,6,0,0,0
+items,minecraft:wooden_shovel,"Wooden Shovel",0,0,0,2,0,0,0
+items,minecraft:wooden_sword,"Wooden Sword",0,0,0,4,0,0,0
+items,minecraft:writable_book,"Book and Quill",0,0,0,8,6,0,0
+items,minecraft:written_book,"Written Book",0,0,0,8,6,0,0
+items,minecraft:yellow_banner,"Yellow Banner",0,0,0,12,12,0,0
+items,minecraft:yellow_bed,"Yellow Bed",0,0,0,12,8,0,0
+items,minecraft:yellow_candle,"Yellow Candle",0,1,1,0,1,0,0
+items,minecraft:yellow_carpet,"Yellow Carpet",0,0,0,2,2,0,0
+items,minecraft:yellow_concrete,"Yellow Concrete",1,0,0,0,1,0,0
+items,minecraft:yellow_concrete_powder,"Yellow Concrete Powder",1,0,0,0,1,0,0
+items,minecraft:yellow_dye,"Yellow Dye",0,0,0,1,0,0,0
+items,minecraft:yellow_glazed_terracotta,"Yellow Glazed Terracotta",2,0,0,0,6,0,0
+items,minecraft:yellow_shulker_box,"Yellow Shulker Box",0,0,0,8,64,128,32
+items,minecraft:yellow_stained_glass,"Yellow Stained Glass",0,0,0,0,3,0,0
+items,minecraft:yellow_stained_glass_pane,"Yellow Stained Glass Pane",0,0,0,0,1,0,0
+items,minecraft:yellow_terracotta,"Yellow Terracotta",2,0,0,0,6,0,0
+items,minecraft:yellow_wool,"Yellow Wool",0,0,0,4,4,0,0
+items,minecraft:zoglin_spawn_egg,"Zoglin Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:zombie_head,"Zombie Head",0,0,0,8,0,0,32
+items,minecraft:zombie_horse_spawn_egg,"Zombie Horse Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:zombie_spawn_egg,"Zombie Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:zombie_villager_spawn_egg,"Zombie Villager Spawn Egg",0,0,0,32,0,0,16
+items,minecraft:zombified_piglin_spawn_egg,"Zombified Piglin Spawn Egg",0,0,0,32,0,0,16
+items,luminancy:luminance_wand,"Luminance Wand",24,0,80,0,48,0,16
+items,luminancy:luminance_wand_head,"Luminance Wand Head",16,0,64,0,48,0,16
+items,luminancy:infused_glowstone,"Infused Glowstone",0,0,48,0,0,0,16
+items,luminancy:infused_glowstone_dust,"Infused Glowstone Dust",0,0,12,0,0,0,4
+items,luminancy:polished_crying_obsidian,"Polished Crying Obsidian",12,0,0,0,24,4,8
+items,luminancy:lumina_lantern,"Lumina Lantern",12,0,4,0,8,0,4
+items,luminancy:empty_core,"Empty Core",0,0,4,0,16,0,4
+items,luminancy:lumina_core,"Lumina Core",0,0,16,0,40,0,16
+items,luminancy:infusing_pedestal,"Infusing Pedestal",48,0,0,0,56,0,8
+items,luminancy:lumite_ore,"Lumite Ore",0,0,8,0,16,0,8
+items,luminancy:deepslate_lumite_ore,"Deepslate Lumite Ore",0,0,8,0,16,0,8
+items,luminancy:lumite_shard,"Lumite Shard",0,0,4,0,8,0,4
+items,luminancy:infused_lumite_shard,"Infused Lumite Shard",0,0,4,0,8,0,4
+items,luminancy:tank,"Tank",0,0,4,0,32,0,4
+items,luminancy:lumina_collector,"Lumina Collector",4,0,12,0,40,0,12
+items,luminancy:luminall_bucket,"Luminall Bucket",36,0,0,0,18,0,0
+items,luminancy:luminall_bottle,"Luminall Bottle",0,0,0,0,3,0,0
+items,luminancy:lumina_drain,"Lumina Drain",12,0,0,0,24,0,4
+items,luminancy:creative_luminall_tank,"Creative Luminall Tank",0,0,128,0,128,0,128
+items,luminancy:platform,"Platform",48,0,16,0,64,0,12
+items,luminancy:resonator,"Resonator",64,0,48,0,80,0,24
+items,luminancy:splitter,"Splitter",12,0,16,0,64,0,0
+items,luminancy:mirror,"Mirror",6,0,2,0,4,0,0
+items,luminancy:spectra_collector,"Spectra Collector",12,0,16,0,96,0,0
+items,luminancy:white_focal_lens,"White Focal Lens",0,0,24,0,48,0,24
+items,luminancy:red_focal_lens,"Red Focal Lens",32,0,12,0,32,0,12
+items,luminancy:orange_focal_lens,"Orange Focal Lens",0,32,12,0,32,0,12
+items,luminancy:yellow_focal_lens,"Yellow Focal Lens",0,0,44,0,32,0,12
+items,luminancy:green_focal_lens,"Green Focal Lens",0,0,12,32,32,0,12
+items,luminancy:blue_focal_lens,"Blue Focal Lens",0,0,12,0,32,32,12
+items,luminancy:cyan_focal_lens,"Cyan Focal Lens",0,0,12,0,64,0,12
+items,luminancy:violet_focal_lens,"Violet Focal Lens",0,0,12,0,32,0,44
+items,luminancy:dampener,"Dampener",2,0,0,4,4,0,0
+items,luminancy:ritual_platform,"Ritual Platform",1,0,1,0,1,0,0
+items,luminancy:imbuement_altar,"Imbuement Altar",64,0,64,0,128,32,96
+items,luminancy:ring_foundation,"Ring Foundation",12,0,8,0,24,0,8
+items,luminancy:pylon,"Pylon",24,0,16,0,48,0,16
+items,luminancy:iron_gear,"Iron Gear",64,0,0,0,32,0,0
+items,luminancy:platform_socket,"Platform Socket",64,0,0,0,32,0,4
+items,luminancy:binding_glass,"Binding Glass",0,0,4,0,20,0,0
+items,luminancy:binding_glass_pane,"Binding Glass Pane",0,0,1,0,8,0,0
+items,luminancy:transference_vial,"Transference Vial",0,0,1,0,6,0,0
+items,luminancy:reservoir,"Reservoir",1,0,16,0,96,0,0

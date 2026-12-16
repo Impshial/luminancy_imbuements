@@ -1,3 +1,4 @@
+import {codes,effectiveCost,costText,costEditor} from './cost.js'
 import {valid,validRecord,same,imported,reconcile,recoverDrafts} from './model.js'
 import {draftKey,readDrafts,writeDraft} from './drafts.js'
 
@@ -19,7 +20,7 @@ function editorTargets(){
 }
 for(const g of categories)$('cat').add(new Option(g,g))
 for(const s of states)$('verdict').add(new Option(s,s))
-$('picks').innerHTML=Object.keys(colors).map(c=>'<label title="'+colors[c][1]+'"><input type="checkbox" id="pick'+c+'" value="'+c+'">'+swatch(c)+'</label>').join('')
+let dialogCost, dialogChanges
 $('cat').onchange=()=>{$('target').value='';editorTargets()}
 function openEditor(d){
  editing=d?.id||''
@@ -31,7 +32,8 @@ function openEditor(d){
  $('effectField').value=d?.effect||''
  $('bounds').value=d?.limit||''
  $('verdict').value=d?decisionFor(d):'Review'
- for(const c of Object.keys(colors))$('pick'+c).checked=(d?.c||'').includes(c)
+ dialogCost=effectiveCost(d||{id:'',c:''},choices[d?.id]);dialogChanges={}
+ const host=$('picks');costEditor(host,dialogCost,(c,v)=>{dialogChanges[c]=v})
  $('formHeading').textContent=d?'Edit Imbuement':'New Imbuement'
  $('commit').textContent=d?'Save changes':'Add Imbuement'
  $('warning').textContent=''
@@ -51,10 +53,11 @@ function commit(e){
  if(same&&same.g!==g)return fail('This item is listed under '+same.g+'. Choose that category.','cat')
  if(same)t=same.t
  if(data.some(d=>key(d.t)===key(t)&&key(d.n)===key(n)&&d.id!==editing))return fail('That Imbuement already exists for this item. Choose a different name.','titleField')
- const c=Object.keys(colors).filter(k=>$('pick'+k).checked).join('')
+ const c=codes.filter(k=>dialogCost[k]!==0).join('')
  const d={id:editing||'personal-'+uid(),mine:true,n,t,g,effect,limit,c}
  if(editing){const i=data.findIndex(r=>r.mine&&r.id===editing);if(i<0)return;data[i]=d}else data.push(d)
- choices[d.id]={state:$('verdict').value,note:note(d)}
+ choices[d.id]={...choices[d.id],state:$('verdict').value,note:note(d)}
+ if(Object.keys(dialogChanges).length)choices[d.id].cost={...choices[d.id].cost,...dialogChanges}
  $('editor').close()
  const wasMine=mineOnly; resetFilters();selectMine(wasMine)
  group=d.g;item=d.t;nav();render();persist()
@@ -112,7 +115,7 @@ function nav(){
 function render(){
  $('mine').textContent='Custom ideas ('+(data.length-initialCount)+')'
  stats();let q=$('search').value.toLowerCase().trim(),filter=$('state').value,c=$('color').value
- let list=data.filter(d=>(!mineOnly||d.mine)&&(group==='All'||group===d.g)&&(!item||d.t===item)&&(!filter||decisionFor(d)===filter)&&d.c.includes(c)&&[d.g,d.t,d.n,d.effect,d.limit,note(d)].join(' ').toLowerCase().includes(q))
+ let list=data.filter(d=>(!mineOnly||d.mine)&&(group==='All'||group===d.g)&&(!item||d.t===item)&&(!filter||decisionFor(d)===filter)&&(!c||effectiveCost(d,choices[d.id])[c]!==0)&&[d.g,d.t,d.n,d.effect,d.limit,note(d)].join(' ').toLowerCase().includes(q))
  $('rule').textContent=item==='Pickaxe'?'Proposed combination rule • A direct hit sets the 3×3 plane. Only the original ore can start a vein. Count overlapping blocks once, then apply Fortune, AutoSmelt and Magnetism in that order. Silk Touch bypasses smelting.':rules[group]
  $('heading').textContent=(item|| (group==='All'?'All items':group))+'  ·  '+list.length+ (list.length===1?' idea':' ideas')
  $('cards').replaceChildren()
@@ -120,12 +123,20 @@ function render(){
  for(let d of list){
  let a=document.createElement('article'),title=safe(d.n),target=safe(d.t)
  a.dataset.entryId=d.id
- a.innerHTML='<div class="row"><span class="label">'+target+'</span><select aria-label="Decision for '+target+' '+title+'"></select></div><h2>'+title+'</h2><div class="spectrum">'+(d.c?[...d.c].map(k=>swatch(k)).join(''):'<span class="muted">Spectra undecided</span>')+'</div><p>'+safe(d.effect)+'</p>'+(d.limit?'<div class="limit">'+safe(d.limit)+'</div>':'')+(d.fixed?'<div class="line"><span class="baseline">Original choice</span> · '+safe(d.fixed)+'</div>':'')+'<details class="note"><summary></summary><textarea aria-label="Notes for '+target+' '+title+'" placeholder="What would you change?"></textarea></details>'
+ a.innerHTML='<div class="row"><span class="label">'+target+'</span><select aria-label="Decision for '+target+' '+title+'"></select></div><h2>'+title+'</h2><details class="cost"><summary aria-label="Edit Spectra cost"><b>Spectra cost</b></summary><div class="amounts"></div></details><p>'+safe(d.effect)+'</p>'+(d.limit?'<div class="limit">'+safe(d.limit)+'</div>':'')+(d.fixed?'<div class="line"><span class="baseline">Original choice</span> · '+safe(d.fixed)+'</div>':'')+'<details class="note"><summary></summary><textarea aria-label="Notes for '+target+' '+title+'" placeholder="What would you change?"></textarea></details>'
  if(d.mine)customControls(d,a)
- let sel=a.querySelector('select'),ta=a.querySelector('textarea'),sm=a.querySelector('summary')
+ let sel=a.querySelector('select'),ta=a.querySelector('textarea'),sm=a.querySelector('.note summary')
  for(let state of states)sel.add(new Option(state,state))
  sel.dataset.v=sel.value=decisionFor(d);ta.maxLength=30000;ta.value=note(d);sm.textContent=ta.value?'View note':'Add note'
- function change(){choices[d.id]={state:sel.value,note:ta.value};sm.textContent=ta.value?'View note':'Add note';sel.dataset.v=sel.value;persist(500);stats()}
+ const price=effectiveCost(d,choices[d.id])
+ const costBox=a.querySelector('.cost')
+ const summary=costEditor(a.querySelector('.amounts'),price,(c,value)=>{
+   choices[d.id]={state:decisionFor(d),note:note(d),...choices[d.id],cost:{...choices[d.id]?.cost,[c]:value}}
+   persist(500)
+ },()=>{if(dirty)queue(0)})
+ costBox.querySelector('summary').appendChild(summary)
+ costBox.ontoggle=()=>{if(!costBox.open && c && price[c]===0)render()}
+ function change(){choices[d.id]={...choices[d.id],state:sel.value,note:ta.value};sm.textContent=ta.value?'View note':'Add note';sel.dataset.v=sel.value;persist(500);stats()}
  sel.onchange=()=>{change();if(filter)render()};ta.oninput=change;ta.onblur=()=>{if(dirty)queue(0)};$('cards').appendChild(a)
  }
 }
@@ -138,7 +149,7 @@ const md=value=>value.replace(/[!-/:-@\[-`{-~]/g,ch=>'&#'+ch.charCodeAt(0)+';')
 $('export').onclick=()=>{
  let text='# Luminancy Imbuements\n\nSpectra and tuning are proposals.\n',last=''
  for(let d of [...data].sort((a,b)=>groups.indexOf(a.g)-groups.indexOf(b.g)||a.t.localeCompare(b.t))){if(d.t!==last){text+='\n## '+d.g+' / '+md(d.t)+'\n\n';last=d.t}
- text+='- **'+decisionFor(d)+' · '+md(d.n)+'** '+(d.mine?'[Custom idea] ':'')+'('+(d.c?[...d.c].map(k=>colors[k][0]).join(' + '):'Spectra undecided')+') '+md(d.effect)+' '+md(d.limit)+(note(d)?'\n  - Note · '+md(note(d)).replaceAll('\n','\n    '):'')+'\n'}
+ text+='- **'+decisionFor(d)+' · '+md(d.n)+'** '+(d.mine?'[Custom idea] ':'')+'('+costText(effectiveCost(d,choices[d.id]))+') '+md(d.effect)+' '+md(d.limit)+(note(d)?'\n  - Note · '+md(note(d)).replaceAll('\n','\n    '):'')+'\n'}
  dl(text,'Luminancy-Imbuement-Notes.md','text/markdown;charset=utf-8')
 }
 
@@ -220,7 +231,7 @@ function conflict(id,a,b,importing=false){
 let composing=false
 document.addEventListener('compositionstart',()=>{composing=true})
 document.addEventListener('compositionend',()=>{composing=false;if(needsRefresh||dirty)queue()})
-function dialogOpen(){return composing||$('editor').open||$('confirmRemove').open}
+function dialogOpen(){return composing||document.activeElement?.closest?.('.cost')||$('editor').open||$('confirmRemove').open}
 function refreshCatalog(payload){
  const active=document.activeElement
  const id=active?.matches('article textarea,article select')&&active.closest('article').dataset.entryId
@@ -283,7 +294,7 @@ async function sync(){
  }finally{busy=false;if(again){again=false;queue(150)}}
 }
 $('retry').onclick=()=>queue()
-$('save').onclick=()=>dl(JSON.stringify(snapshot(),null,2),'Luminancy-backup.json','application/json')
+$('save').onclick=()=>dl(JSON.stringify({...snapshot(),costDefaultsVersion:1,resolvedCosts:Object.fromEntries(data.map(d=>[d.id,effectiveCost(d,choices[d.id])]))},null,2),'Luminancy-backup.json','application/json')
 $('load').onclick=()=>$('importer').click()
 $('importer').onchange=async()=>{
  const file=$('importer').files[0];$('importer').value=''

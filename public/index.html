@@ -2,7 +2,7 @@
 <script type="text/javascript" src="/bookmark.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
-<header><a class="logo" aria-label="Luminancy homepage" href="/"><svg width="31" height="38" viewBox="0 0 32 40" aria-hidden="true"><path fill="#ac88ed" d="M16 0 29 12 26 27 16 40 6 27 3 12Z"/><path fill="#eddfff" d="M16 0 10 13 3 12Z"/><path fill="#cfb7ff" d="M16 0 22 13 10 13Z"/><path fill="#8964c4" d="M10 13 16 40 22 13Z"/><path fill="#684293" d="M22 13 29 12 26 27 16 40Z"/></svg>Luminancy</a><nav class="tool-nav" aria-label="Tools"><a href="/" aria-current="page">Imbuements</a><a href="/resonator">Resonator Simulator</a></nav><div class="actions" id="actions" hidden><input id="importer" type="file" accept=".html,.json" hidden><button id="load">Import</button><button id="export">Export notes</button><button id="save">Backup JSON</button></div></header>
+<header><a class="logo" aria-label="Luminancy homepage" href="/"><svg width="31" height="38" viewBox="0 0 32 40" aria-hidden="true"><path fill="#ac88ed" d="M16 0 29 12 26 27 16 40 6 27 3 12Z"/><path fill="#eddfff" d="M16 0 10 13 3 12Z"/><path fill="#cfb7ff" d="M16 0 22 13 10 13Z"/><path fill="#8964c4" d="M10 13 16 40 22 13Z"/><path fill="#684293" d="M22 13 29 12 26 27 16 40Z"/></svg>Luminancy</a><nav class="tool-nav" aria-label="Tools"><a href="/" aria-current="page">Imbuements</a><a href="/spectra">Spectra Catalog</a><a href="/resonator">Resonator Simulator</a></nav><div class="actions" id="actions" hidden><input id="importer" type="file" accept=".html,.json" hidden><button id="load">Import</button><button id="export">Export notes</button><button id="save">Backup JSON</button></div></header>
 <div class="syncbar"><div class="syncrow"><span id="sync" role="status">Opening your catalog…</span><button id="retry" hidden>Retry</button><button id="recover" hidden>Review pending edits</button><span class="shared-access">Shared catalog · Anyone with the link can edit.</span></div></div>
 <main hidden id="content"><div class="intro"><div><h1>Imbuements</h1><p>Select an item to review its abilities, or add your own idea.</p></div><button id="newIdea">+ New Imbuement</button></div><div class="stat" id="stats"></div>
 <div id="legend" class="spectrum"></div>
@@ -21,7 +21,7 @@
 <div class="pair nameRow"><label>Imbuement name<input id="titleField" required maxlength="70" placeholder="Give your ability a name"></label>
 <label>Decision<select id="verdict"></select></label></div>
 <label>Effect<textarea required maxlength="1600" rows="2" id="effectField" placeholder="What happens when the player uses it?"></textarea></label>
-<fieldset><legend>Spectra <span class="hint"> · Choose any combination or leave open</span></legend><div id="picks"></div></fieldset>
+<fieldset><legend>Spectra cost per application</legend><div id="picks"></div></fieldset>
 <label>Limits and combinations <span class="hint"> · Optional</span><textarea id="bounds" maxlength="1600" rows="2" placeholder="Range, limits, or how it works with another Imbuement"></textarea></label>
 <div role="alert" id="warning"></div>
 <div class="formfoot"><button type="button" id="cancel">Cancel</button><button type="submit" id="commit">Add Imbuement</button></div>
