@@ -37,6 +37,12 @@ export function values(rows,key) {
   const row=rows[key], parent=row.link && rows['tags/'+row.link]
   return Object.fromEntries(codes.map(c=>[c,Object.hasOwn(row,c)?row[c]:parent?.[c]??null]))
 }
+export function eligibleProfile(rows,key) {
+  const [kind]=splitKey(key)
+  if(!['items','blocks'].includes(kind)||!rows[key]||rows[key].excluded)return null
+  const profile=values(rows,key)
+  return codes.some(c=>profile[c]>0)?profile:null
+}
 export function stats(profile,excluded=false) {
   let total=0,dominant=null
   for(const c of codes){total+=profile[c]??0;if(profile[c]>0 && (!dominant||profile[c]>profile[dominant]))dominant=c}

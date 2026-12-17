@@ -19,44 +19,52 @@
 <aside>
 <div id="simBox">
 <div class="row"><span class="eyebrow">Beam control</span><span class="badge" id="live">Live</span></div>
-<h2 style="margin-top:5px">Spectra Resonator</h2>
+<h2 style="margin-top:5px">Resonator</h2>
 <div class="playbar"><button id="sim" aria-pressed="true"><b id="simIcon">Ⅱ</b> Simulate <small id="toggle">ON</small></button><button id="extract" title="Fire a single pulse through this layout">Extract</button></div>
-<div class="row param"><label id="nlabel" for="nplus">Number of Spectra</label><div class="stepper"><button id="nminus" aria-label="Decrease number of Spectra">−</button><strong id="num" aria-live="polite">3</strong><button id="nplus" aria-label="Increase number of Spectra">+</button></div></div>
-<div id="palette" role="group" aria-label="Spectra in order of strength"></div>
-<div id="sequence">Resource Block · Select a Spectrum to make it strongest.</div>
 <div class="row param"><label>Beam view</label><div id="mode"><button id="colorMode" aria-pressed="true">Color</button><button id="ghostMode" aria-pressed="false">White</button></div></div>
-<div class="row param"><label for="plus">Max splitters per path</label><div class="stepper"><button id="minus" aria-label="Decrease splitter limit">−</button><strong id="max">6</strong><button id="plus" aria-label="Increase splitter limit">+</button></div></div>
+<div class="row param"><label for="plus">Splitter limit</label><div class="stepper"><button id="minus" aria-label="Decrease splitter limit">−</button><strong id="max">6</strong><button id="plus" aria-label="Increase splitter limit">+</button></div></div>
+<label><input id="mute" type="checkbox"> Mute audio</label>
+<section id="outcome" aria-label="Extraction results"><h3 id="resultTitle">Projection</h3><p id="summary"></p><progress id="trialProgress" max="160" value="0" aria-label="Extraction time" hidden></progress><ul id="gains"></ul></section>
 </div>
 <div>
 <div class="row"><span class="eyebrow">Selected device</span><span id="pos"></span></div>
 <div id="modelBox"><small>3D</small><canvas id="model" width="400" height="340" aria-label="Mounted device model"></canvas><button id="inspect" title="Turn the model preview, without changing the beam">Orbit ↻</button></div>
-<h2 id="current"></h2><div class="row" id="lensBox" hidden><label for="lens">Focal Lens</label><select id="lens" aria-label="Focal Lens Spectrum"><option value="">None · strongest Spectrum</option></select></div>
+<h2 id="current"></h2><div class="row" id="lensBox" hidden><label for="lens">Focal Lens</label><select id="lens" aria-label="Focal Lens Spectra"><option value="">None · strongest Spectra</option></select></div>
 <label id="dampBox" hidden><input id="damp" type="checkbox"> Dampener <span>· right outlet</span></label>
+<section id="sampleBox" hidden>
+<label for="sampleSearch">Choose Sample</label><input id="sampleSearch" type="search" placeholder="Name or registry ID" autocomplete="off">
+<select id="sampleChoices" aria-label="Matching samples"></select>
+<div class="sample-actions"><button id="applySample">Use sample</button><button id="customSample">Custom</button><button id="clearSample">Clear</button></div>
+<p id="sampleIdentity"></p><ul id="profile"></ul><div id="customBox" hidden><div class="row param"><label id="nlabel" for="nplus">Number of Spectra</label><div class="stepper"><button id="nminus" aria-label="Decrease number of Spectra">−</button><strong id="num" aria-live="polite">3</strong><button id="nplus" aria-label="Increase number of Spectra">+</button></div></div>
+<div id="palette" role="group" aria-label="Spectra in order of strength"></div>
+<div id="sequence">Custom order · Select the strongest Spectra first.</div>
+</div>
+<div class="row"><small id="catalogStatus" role="status"></small><button id="refreshCatalog">Refresh</button></div></section>
+<div id="sourceBox" hidden><label for="tank">Starting Luminall (mB)</label><input id="tank" type="number" min="0" max="4000" step="1"><small>White Focal Lens · 4,000 mB capacity</small></div>
+<div id="collectorBox" hidden><label for="stored">Stored Spectra</label><select id="stored"></select><label for="fill">Starting fill (SU)</label><input id="fill" type="number" min="0" max="2000" step="0.1"><small>2,000 SU capacity</small></div>
 <p id="details"></p>
-<div class="row"><label>Wheel step</label><div class="seg" id="steps"><button data-v="22.5" class="chosen">22.5°</button><button data-v="5">5°</button><button data-v="1">1°</button></div></div>
+<div class="row"><label>Rotation step</label><div class="seg" id="steps"><button data-v="22.5" class="chosen">22.5°</button><button data-v="5">5°*</button><button data-v="1">1°*</button></div></div>
+<small>* Non-game adjustment</small>
 <div id="manual" hidden><div class="stepper"><button id="ccw" aria-label="Rotate left">↶</button><strong id="manualAngle"></strong><button id="cw" aria-label="Rotate right">↷</button></div></div>
 </div></aside>
 </div>
 <div class="foot"><button id="view">Top view</button><button id="detach">Detach</button><button id="rotate">Rotate</button><span id="message" role="status"></span><span class="spacer"></span><button id="download">Save layout</button><button id="upload">Load layout</button><input type="file" id="file" accept=".json" hidden></div>
 </main>
 <dialog id="guide"><div class="row"><h2>Resonator Simulator</h2><button id="close">Close</button></div>
-<p><b>Simulate</b> toggles the test beam. Switch between Color and White to inspect the same paths. No items, Luminall or Spectra are consumed. The beam travels four pixels above each platform, at Y = 20.</p>
-<p><b>Extract</b> fires a single pulse in color. The sample disappears when the white beam reaches it. Only collectors that receive a pure color light up and stay lit. Run again restores the sample for another trial. Simulate or a layout edit returns to the blueprint. Runs leave your saved layout intact.</p>
-<p><b>Resource Block.</b> Place a sample on a pedestal in the white beam. Mirrors can steer the light before and after extraction. White light carries no Spectra, so it stops at a Splitter or Collector. The first sample adds the selected Spectra. Later samples leave the beam unchanged. An empty pedestal lets light through.</p>
-<p><b>Number of Spectra</b> sets how many colors the Resource Block contributes. Bright swatches are active, strongest first. Click any swatch to move it to the front. Clicking a dim one replaces the weakest active color. The order models relative strength, without assuming SU amounts.</p>
-<p><b>Zoom and pan.</b> Scroll over the grid to zoom at the pointer. Drag empty space to pan with any tool. Middle-drag or hold Space and drag to pan over equipment. Carry a device near an edge to scroll farther. Click the percentage for 100%, Fit layout to frame all platforms, or Find source to jump to your Resonator.</p>
-<p><b>Rotate.</b> Hover a device, hold Shift and scroll. Release Shift to hide the angle display. Wheel up turns clockwise. North is 0°, east is 90°. Choose a finer wheel step for precise adjustments. Changing the step snaps the next turn to the next matching angle. You can also select a device and use Rotate or Shift + left/right arrows.</p>
-<p><b>Build.</b> Choose equipment and click a square. An empty tile gets a pedestal automatically. Click a bare pedestal to snap a device into its socket. Drag with Select to move a station. Select a device and click Detach or right-click it to leave the pedestal behind. Detach again to remove the base. Move the single Resonator with its tool or by dragging it.</p>
-<p><b>Splitter.</b> Aim the flat gold-edged face at the incoming beam. The prism points in the direction of travel. A pure beam always turns 45° left. A mixed beam sends the strongest Spectrum left and everything else 45° right. With three Spectra, two divisions produce three pure beams. Any further Splitters along those paths only turn the beams left.</p>
-<p><b>Optional Focal Lens.</b> Select a Splitter and choose the Spectrum to send left. If a mixed beam lacks that color, the entire mix goes right. A pure beam always goes left, regardless of the lens.</p>
-<p><b>Dampener.</b> Select a Splitter and check Dampener to cap its right outlet. The remaining Spectra are absorbed here and lost during extraction. The left side always stays open. If the selected color is absent from a mixed beam, the Dampener takes the entire mix. The preview consumes nothing.</p>
-<p><b>Max splitters per path.</b> Each Splitter a beam passes counts as one step, including a pure left turn. Mirrors are free. The next Splitter after the limit stops that branch. Six splits can separate seven Spectra in a chain.</p>
-<p><b>Mirror.</b> The blue triangle marks the reflective face. Angles measure the front normal. A 22.5° turn changes reflection by 45°. The brass back stops incoming light. Empty bases let the beam pass. Collectors accept it from all sides.</p>
-<p><b>Collectors.</b> Only pure Spectra are collected. A mixed beam dissipates on contact. In Six splitters, the first five right outputs continue around the bend. The sixth separates the last pair.</p>
-<p><b>Saving.</b> The browser remembers the layout where storage is available. Save layout downloads a portable JSON copy. Lenses, Dampeners, colors, orientation and zoom are included.</p>
+<p><b>Build.</b> Place a Platform or place a device to create its Platform. Drag with Select to move a station. Detach removes the attachment first and then the base.</p>
+<p><b>Sample.</b> Select a Platform or Sample. Search by name or registry ID, choose an item or block and press Use sample. Custom uses relative strength without SU amounts.</p>
+<p><b>Simulate.</b> White and Color follow the same paths four pixels above the Platform. The first Sample supplies the Spectra. A spinning cube marks the first empty Platform if the guide reaches it first. Extract skips empty Platforms.</p>
+<p><b>Extract.</b> A strength-15 pulse requires 100 mB. An eight-second extraction uses 100 mB and one Sample. Crossing beams shut down after half a second, use 5 mB and retain the Sample. Stop cancels the trial. Run again uses the original starting quantities.</p>
+<p><b>Splitter.</b> Aim the input mark toward the beam. The strongest Spectra goes 45° left and the rest goes 45° right. A Focal Lens selects its match for the left outlet. A Dampener absorbs the right outlet. White light and misaligned inputs stop. Each branch can use six Splitters. Lower limits are experimental.</p>
+<p><b>Mirror and Spectra Collector.</b> The front of a Mirror reflects the beam. A Spectra Collector accepts one compatible pure color from any side. Full or incompatible collectors let beams through. Excess SU at a partially filled collector is lost.</p>
+<p><b>Rotate.</b> Shift-scroll, use Shift + left/right on the grid, or select Rotate for touch controls. Game headings are 22.5° apart, clockwise from north. Finer steps are experimental.</p>
+<p><b>Camera and layout.</b> Scroll to zoom. Drag empty space to pan, or use Space + drag over devices. Fit layout frames the stations. Find source centers the Resonator. Orbit turns the inspector preview. Save layout and Load layout transfer the blueprint between browsers.</p>
 </dialog>
 <script src="/spectra-names.js"></script>
 <script src="/optics.js"></script>
+<script src="/beam-route.js"></script>
+<script src="/ray-clip.js"></script>
 <script src="/geometry.js"></script>
 <script src="/render.js"></script>
-<script src="/simulator.js"></script></body></html>
+<script src="/trial-panel.js"></script>
+<script src="/simulator.js"></script><script type="module" src="/catalog-loader.js"></script></body></html>

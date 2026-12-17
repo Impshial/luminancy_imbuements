@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {checkSimulator} from './simulator-browser.mjs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import {mkdir, readFile} from 'node:fs/promises'
@@ -107,5 +108,6 @@ try{
   await a.reload()
   assert.equal(await a.locator('#palette button').first().textContent(),'Nexus')
   await a.goBack();await synced(a);assert.equal(new URL(a.url()).pathname,'/spectra')
+  await checkSimulator(browser,url)
   assert.deepEqual(errors,[]);console.log('Browser checks passed in two isolated sessions with disposable PostgreSQL.')
 }finally{await browser?.close();server.kill()}

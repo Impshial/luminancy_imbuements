@@ -17,9 +17,11 @@ The browser loads the saved record before enabling edits. Wait for **Synced** be
 
 ## Resonator Simulator
 
-Arrange a Resonator, Resource Block, Mirrors, Splitters and Collectors. **Simulate** previews the beam. **Extract** runs one pulse through the current layout. A Focal Lens selects a color from a mix and a Dampener absorbs the right output. Shift-scroll rotates equipment. Drag empty space to pan, use **Fit layout** to frame all devices, or **Find source** to jump to the Resonator.
+Place a Resonator and select a Platform to choose a Sample. The simulator reads the shared Spectra Catalog with GET `/api/spectra`. Profiles resolve by kind and registry ID. Refresh reloads saved yields. Custom samples use relative strengths and work offline. White and Color views share a 48-cell route with a six-Splitter limit. The first empty Platform can show a guide cube. Extraction uses the first eligible real Sample.
 
-Layouts save locally and support undo and redo. **Save layout** and **Load layout** transfer layouts between browsers. The simulator runs independently of the catalog API.
+Extract models one strength-15 pulse. A successful eight-second trial costs 100 mB. Interference shuts down after half a second and costs 5 mB. Inspect projected and completed collector gains, losses and overflow. Audio, model geometry and the Spectra texture are served locally. To rebuild the indexed device geometry from the supplied reference assets, run `python tools/build-optics.py PATH/TO/reference` with Pillow installed.
+
+Shift-scroll or use the on-screen rotation arrows to turn a device. Drag to pan, use Fit layout to frame the board, or Find source to center the Resonator. Version 5 layout files preserve per-station profiles and starting quantities. Versions 1–4 import their manual palettes as Custom samples. Trials only affect the current display.
 
 ## Local development
 

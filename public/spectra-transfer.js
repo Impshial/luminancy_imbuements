@@ -1,5 +1,5 @@
 import {codes,names} from './cost.js'
-import {blankItem,changeLink,equal,idValid,linkDependencies,metadata,parseCSV,splitKey,stats,transaction,validate,values} from './spectra-model.js'
+import {eligibleProfile,blankItem,changeLink,equal,idValid,linkDependencies,metadata,parseCSV,splitKey,transaction,validate} from './spectra-model.js'
 
 const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true})
 const crcTable=Uint32Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i>>>1)^((i&1)?0xedb88320:0);return i>>>0})
@@ -22,9 +22,8 @@ export function packFiles(rows) {
   const files=[['pack.mcmeta',JSON.stringify({pack:{pack_format:15,description:'Luminancy Spectra profiles'}})]]
   for(const key of Object.keys(rows).sort()){
     const [kind,id]=splitKey(key)
-    if(!['items','blocks'].includes(kind)||rows[key].excluded)continue
-    const profile=values(rows,key)
-    if(!stats(profile).total)continue
+    const profile=eligibleProfile(rows,key)
+    if(!profile)continue
     const body=Object.fromEntries(codes.flatMap((c,i)=>profile[c]>0?[[names[i].toLowerCase(),profile[c]]]:[]))
     files.push(['data/luminancy/spectra/'+kind+'/'+id.replace(':','/')+'.json',JSON.stringify(body)])
   }

@@ -33,7 +33,7 @@ test('legacy keys are stripped without reloading, preserving queries and unrelat
     assert.equal(typeof listeners.hashchange,'function')
   }
 })
-test('simulator scripts are local, external, and independent of the catalog API',()=>{
+test('simulator scripts are local, external, and independent of catalog writes',()=>{
   const scripts=[...read('resonator.html').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
   assert(scripts.length>=4)
   for(const [,attrs,body] of scripts){

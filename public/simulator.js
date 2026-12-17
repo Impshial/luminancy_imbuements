@@ -1,6 +1,6 @@
-const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),storage='luminancy.optical.lab.v4'
-const s={pieces:[],selected:null,hover:null,sim:true,shift:false,tilt:18,tool:'pick',step:22.5,max:6,name:'White light',n:3,order:order.slice(),color:true,zoom:1,cx:23,cy:17}
-const info={bg:document.createElement('canvas'),result:null}
+const $=id=>document.getElementById(id),board=$('board'),ctx=board.getContext('2d'),storage='luminancy.optical.lab.v5'
+const s={pieces:[],selected:null,hover:null,sim:true,shift:false,tilt:18,tool:'pick',step:22.5,max:6,name:'White light',n:3,order:order.slice(),color:false,zoom:1,cx:23,cy:17}
+const info={bg:document.createElement('canvas'),result:null,turns:new Map()}
 let drag=null,manual=false,cam=0,historyList=[],future=[],keyboard={x:1,y:5},messageTimer,frame=0
 const zoomLevels=[MIN_ZOOM,1/1024,1/512,1/256,1/128,1/64,1/32,1/16,.125,.175,.25,1/3,.4,.5,.625,.75,.875,1,1.125,1.25,1.5,1.75,2,2.5,3]
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v))
@@ -46,8 +46,9 @@ function center(){
  zoomTo(zoomLevels.filter(n=>n<=z).pop()||MIN_ZOOM)
 }
 function setNumber(n){
- if(n<1||n>7||n===s.n)return
- remember();s.n=n;update()
+ const custom=s.selected?.custom
+ if(!custom||n<1||n>7||n===custom.n)return
+ remember();custom.n=n;update()
 }
 function setMode(v){s.color=v;update()}
 function tune(o,k,v){
@@ -61,20 +62,21 @@ function splitterControls(o){
  $('lens').value=o?.lens||'';$('damp').checked=!!o?.damp
 }
 function palette(){
- $('num').textContent=s.n;$('nminus').disabled=s.n===1;$('nplus').disabled=s.n===7
+ const custom=s.selected?.custom??{n:s.n,order:s.order}
+ $('num').textContent=custom.n;$('nminus').disabled=custom.n===1;$('nplus').disabled=custom.n===7
  $('colorMode').setAttribute('aria-pressed',s.color)
  $('ghostMode').setAttribute('aria-pressed',!s.color)
- s.order.forEach((v,i)=>{
+ custom.order.forEach((v,i)=>{
   const b=$('palette').children[i]
-  b.style.setProperty('--ink',colors[v]);b.classList.toggle('inactive',i>=s.n)
+  b.style.setProperty('--ink',colors[v]);b.classList.toggle('inactive',i>=custom.n)
   b.textContent=spectraNames[v]
-  b.title=spectrumLabel(v)+(i<s.n?' · active':' · inactive')+'. Click to make strongest.'
-  b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i<s.n)
+  b.title=spectrumLabel(v)+(i<custom.n?' · active':' · inactive')+'. Click to make strongest.'
+  b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i<custom.n)
  })
 }
 for(let i=0;i<order.length;i++){
  const b=document.createElement('button')
- b.onclick=()=>{if(i){remember();s.order.unshift(s.order.splice(i,1)[0]);update()}}
+ b.onclick=()=>{const custom=s.selected?.custom;if(custom&&i){remember();custom.order.unshift(custom.order.splice(i,1)[0]);update()}}
  $('palette').append(b)
 }
 for(const color of Object.keys(spectraNames))$('lens').add(new Option(spectrumLabel(color),color))
@@ -85,19 +87,19 @@ $('zoomIn').onclick=()=>zoomStep(1)
 $('zoomLevel').onclick=()=>zoomTo(1)
 $('zoomFit').onclick=center
 $('home').onclick=()=>{const o=s.pieces.find(p=>p.t==='R')||s.selected;if(!o){center();return} s.cx=o.x;s.cy=o.y;zoomTo(1)}
-$('nplus').onclick=()=>setNumber(s.n+1)
-$('nminus').onclick=()=>setNumber(s.n-1)
+$('nplus').onclick=()=>setNumber(s.selected.custom.n+1)
+$('nminus').onclick=()=>setNumber(s.selected.custom.n-1)
 $('colorMode').onclick=()=>setMode(true)
 $('ghostMode').onclick=()=>setMode(false)
 
 function notify(msg){$('message').textContent=msg;clearTimeout(messageTimer);messageTimer=setTimeout(()=>$('message').textContent='',3900)}
 function at(x,y){return s.pieces.find(o=>o.x===x&&o.y===y)}
-function serial(){return JSON.stringify({v:4,n:s.n,order:s.order,color:s.color,cx:s.cx,cy:s.cy,zoom:s.zoom,name:s.name,pieces:s.pieces,max:s.max,sim:s.sim,step:s.step,tilt:s.tilt,sel:s.pieces.indexOf(s.selected)})}
+function serial(){return JSON.stringify({v:5,n:s.n,order:s.order,color:s.color,cx:s.cx,cy:s.cy,zoom:s.zoom,name:s.name,pieces:s.pieces,max:s.max,sim:s.sim,step:s.step,tilt:s.tilt,sel:s.pieces.indexOf(s.selected)})}
 function persist(){try{localStorage.setItem(storage,serial());$('saveState').textContent='Saved locally'}catch{$('saveState').textContent='Save layout to keep edits'}}
 function remember(){historyList.push(serial());if(historyList.length>180)historyList.shift();future.length=0}
 function unpack(str){
  const v=JSON.parse(str)
- if(!v||![1,2,3,4].includes(v.v)||!Array.isArray(v.pieces)||v.pieces.length>MAX_PARTS||!Number.isInteger(v.max)||v.max<1||v.max>6||![0,18].includes(v.tilt)||![1,5,22.5].includes(v.step)||!Object.hasOwn(examples,v.name)||typeof v.sim!=='boolean')throw Error()
+ if(!v||![1,2,3,4,5].includes(v.v)||!Array.isArray(v.pieces)||v.pieces.length>MAX_PARTS||!Number.isInteger(v.max)||v.max<1||v.max>6||![0,18].includes(v.tilt)||![1,5,22.5].includes(v.step)||!Object.hasOwn(examples,v.name)||typeof v.sim!=='boolean')throw Error()
  if(v.v===1){
   for(const o of v.pieces){
    if(!o||!Number.isInteger(o.x)||!Number.isInteger(o.y)||o.x<0||o.y<0||o.x>=15||o.y>=11)throw Error()
@@ -108,35 +110,46 @@ function unpack(str){
  if(!Number.isInteger(v.n)||v.n<1||v.n>7||typeof v.color!=='boolean'||!Array.isArray(v.order)||v.order.length!==7||!order.every(k=>v.order.includes(k))||![v.zoom,v.cx,v.cy].every(Number.isFinite)||v.zoom<MIN_ZOOM||v.zoom>3)throw Error()
  let keys=new Set(),r=0
  for(let o of v.pieces){
-  if(!o||typeof o.t!=='string'||!Object.hasOwn(names,o.t)||!Number.isInteger(o.x)||!Number.isInteger(o.y)||o.x<MIN||o.x>=W||o.y<MIN||o.y>=H||!Number.isFinite(o.a)||o.a<0||o.a>=360||keys.has(label(o.x,o.y)))throw Error()
+  if(!o||typeof o.t!=='string'||!Object.hasOwn(names,o.t)||!Number.isInteger(o.x)||!Number.isInteger(o.y)||o.x<MIN||o.x>=W||o.y<MIN||o.y>=H||!Number.isFinite(o.a)||o.a<0||o.a>360||keys.has(label(o.x,o.y)))throw Error()
   if(o.lens!==undefined&&(o.t!=='S'||!order.includes(o.lens))||o.damp!==undefined&&(o.t!=='S'||typeof o.damp!=='boolean'))throw Error()
+  if(o.sample!==undefined&&(o.t!=='B'||typeof o.sample!=='string'||o.sample.length>188||! /^(items|blocks)\/[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(o.sample)))throw Error()
+  if(o.custom!==undefined&&(o.t!=='B'||o.sample||!Array.isArray(o.custom?.order)||o.custom.order.length!==7||!order.every(c=>o.custom.order.includes(c))||!Number.isInteger(o.custom.n)||o.custom.n<1||o.custom.n>7))throw Error()
+  if(o.tank!==undefined&&(o.t!=='R'||!Number.isInteger(o.tank)||o.tank<0||o.tank>4000))throw Error()
+  if(o.fill!==undefined&&(o.t!=='C'||!Number.isInteger(o.fill)||o.fill<0||o.fill>collectorCapacity||o.fill>0&&!order.includes(o.stored)))throw Error()
+  if(o.stored!==undefined&&(o.t!=='C'||!order.includes(o.stored)))throw Error()
   keys.add(label(o.x,o.y));if(o.t==='R')r++
  }
  if(r>1)throw Error()
  // Older layouts used an empty socket to stand in for the sample.
- // Only fill the first bare pedestal crossed by the actual source beam.
+ // Only fill the first bare Platform crossed by the actual source beam.
  if(v.v<3&&!v.pieces.some(o=>o.t==='B')){
-  const lines=trace(v.pieces,v.max,[]).lines
+  const lines=trace(v.pieces,v.max,null,true).lines
   for(const line of lines){
    const dx=(line.X-line.x)/line.dist,dy=(line.Y-line.y)/line.dist
    let nearest=null,d=line.dist
    for(const o of v.pieces){
     if(o.t!=='P')continue
     const x=o.x-line.x,y=o.y-line.y,t=x*dx+y*dy
-    if(t>0&&t<d&&Math.abs(x*dy-y*dx)<=.25){d=t;nearest=o}
+    if(t>0&&t<=d+1e-7&&Math.abs(x*dy-y*dx)<=.25){d=t;nearest=o}
    }
    if(nearest){nearest.t='B';break}
   }
  }
- v.v=4
+ v.v=5
  return v
 }
 function restore(v){
- s.pieces=v.pieces.map(o=>({...part(o.t,o.x,o.y,norm(o.a)),...(o.lens?{lens:o.lens}:{}),...(o.damp?{damp:true}:{})}))
+ info.turns.clear()
+ s.pieces=v.pieces.map(o=>{
+  const device=part(o.t,o.x,o.y,o.a)
+  for(const k of ['lens','damp','sample','tank','stored','fill'])if(o[k]!==undefined)device[k]=o[k]
+  if(o.t==='B'&&!o.sample)device.custom={n:o.custom?.n??v.n,order:[...(o.custom?.order??v.order)]}
+  return device
+ })
  Object.assign(s,{n:v.n,order:v.order.slice(),color:v.color,cx:v.cx,cy:v.cy,zoom:v.zoom,name:v.name,max:v.max,step:v.step,tilt:v.tilt,sim:v.sim})
  s.selected=Number.isInteger(v.sel)&&s.pieces[v.sel]||s.pieces[0]||null
  keyboard=s.selected?{x:s.selected.x,y:s.selected.y}:{x:1,y:5}
- cam=0;pan=null;s.hover=null;drag=null;$('stage').classList.remove('drag');s.shift=false;manual=false;choose('pick');update()
+ cam=0;pan=null;s.hover=null;$('sampleSearch').value='';listSamples();drag=null;$('stage').classList.remove('drag');s.shift=false;manual=false;choose('pick');update()
 }
 function preset(name){
  const parts=setup(name),one=name==='Single color'
@@ -153,19 +166,20 @@ function choose(tool){
  draw()
 }
 function select(o){
- if(o!==s.selected)cam=0
+ if(o!==s.selected){cam=0;$('sampleSearch').value=''}
  s.selected=o||null
  if(o)keyboard={x:o.x,y:o.y}
  if(!rot(o?.t||'-'))manual=false
- inspect()
+ listSamples();palette();inspect()
 }
 function inspect(){
  let o=s.selected
  splitterControls(o)
  const a=$('model').getContext('2d')
- if(o)hero($('model'),o.t,o.a,cam);else a.clearRect(0,0,400,340)
+ if(o)hero($('model'),o.t,o.a,cam,o);else a.clearRect(0,0,400,340)
  $('modelBox').hidden=!o;$('current').textContent=o?names[o.t]:'Choose a device'
- $('details').textContent=o?{P:'Empty socket. Choose a device and click here to mount it.',R:'White light can bounce off Mirrors. Aim it through a Resource Block to release Spectra.',B:'White light picks up the selected Spectra as it passes through this sample.',M:'The blue marker shows the reflective side. Turning the mirror changes the reflection by twice the angle.',S:'The gold edge faces the input. Pure beams always turn left. A lens selects a Spectrum from a mix.',C:'Accepts pure Spectra from any direction.'}[o.t]:'Select a device on the grid or place one from the toolbar.'
+ sampleInspector(o)
+ $('details').textContent=o?{P:'Choose a Sample or mount a device.',R:'Aim the white beam at a Sample.',B:'The first Sample in the beam supplies its Spectra.',M:'The reflective face redirects the beam.',S:'The input mark faces the incoming beam.',C:'Receives compatible pure Spectra from any direction.'}[o.t]:'Select or place a device.'
  $('pos').textContent=o?label(o.x,o.y):''
  $('manual').hidden=!o||!rot(o.t)||!(manual||matchMedia('(pointer: coarse)').matches)
  $('manualAngle').textContent=o?o.a+'°':''
@@ -175,37 +189,43 @@ function inspect(){
 }
 function runControls(){
  const shot=info.shot
- $('extract').disabled=!s.pieces.some(o=>o.t==='R')
+ $('extract').disabled=!shot&&!!blocked(info.projection)
  $('extract').textContent=shot?(shot.done?'Run again':'Stop'):'Extract'
  $('sim').setAttribute('aria-pressed',!shot&&s.sim)
  $('toggle').textContent=!shot&&s.sim?'ON':'OFF'
  $('simIcon').textContent=!shot&&s.sim?'Ⅱ':'▶'
  $('simBox').classList.toggle('off',!shot&&!s.sim)
- $('live').textContent=shot?(shot.done?'Complete':'Running'):s.sim?'Preview':'Off'
+ $('live').textContent=shot?(shot.done?(shot.failed?'Shutdown':'Complete'):'Running'):s.sim?'Preview':'Off'
+ outcomes()
 }
 function extract(){
- if(info.shot&&!info.shot.done){info.shot=null;runControls();draw();return}
- if(!s.pieces.some(o=>o.t==='R'))return
- const shot=info.shot=newShot(info.result)
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const start=performance.now()
+ const stop=info.shot&&!info.shot.done
+ cancelTrial();routes()
+ if(stop||blocked(info.projection)){runControls();draw();return}
+ info.turns.clear()
+ const shot=info.shot=newShot(info.projection),start=performance.now()
+ sound('resonator_beam')
  function tick(now){
   if(info.shot!==shot)return
-  advanceShot(shot,reduced?shot.duration:Math.max(0,now-start)/1000)
+  const wasDone=shot.done,lastTick=Math.floor(shot.elapsed*10)
+  advanceShot(shot,(now-start)/1000)
+  if(shot.done&&!wasDone){
+   if(shot.failed)sound('resonator_shutdown')
+   runControls()
+  }else if(!shot.done&&lastTick!==Math.floor(shot.elapsed*10))outcomes()
   draw()
-  if(shot.done)runControls()
-  else requestAnimationFrame(tick)
+  if(shot.elapsed<shot.duration+.4)requestAnimationFrame(tick)
  }
  runControls();requestAnimationFrame(tick)
 }
 
 function update(){
- info.shot=null
+ cancelTrial()
  refreshView();palette()
  if(s.hover)hover(s.hover.x,s.hover.y)
- info.result=trace(s.pieces,s.max,s.order.slice(0,s.n))
+ routes()
  runControls()
- $('max').textContent=s.max;$('minus').disabled=s.max<=1;$('plus').disabled=s.max>=6
+ $('max').textContent=s.max+(s.max<6?' (experimental)':'');$('minus').disabled=s.max<=1;$('plus').disabled=s.max>=6
  $('layouts').value=s.name;$('view').textContent=s.tilt?'Top view':'Tilt view'
  $('undo').disabled=!historyList.length;$('redo').disabled=!future.length
  for(const el of $('steps').children)el.classList.toggle('chosen',+el.dataset.v===s.step)
@@ -230,8 +250,11 @@ function draw(){
  }
  let target=s.hover||s.selected
  $('coords').textContent=target?label(target.x,target.y):'·'
- $('hint').textContent=show?'Release Shift to hide rotation.':(drag?.moved?'Release on a free tile or bare pedestal.':s.tool==='pick'?(o?names[o.t]+'  ·  ':'')+(matchMedia('(pointer: coarse)').matches?'Tap a device to select it. Drag to move.':'Wheel to zoom · Shift + wheel to rotate · Drag empty space to pan'):s.tool==='del'?'Click to detach. Click a bare pedestal to remove it.':'Place '+names[s.tool]+' on an empty tile or socket. Esc to finish.')
- drawScene(ctx,s,info)
+ $('hint').textContent=show?'Release Shift to hide rotation.':(drag?.moved?'Release on a free tile or bare Platform.':s.tool==='pick'?(o?names[o.t]+'  ·  ':'')+(matchMedia('(pointer: coarse)').matches?'Tap a device to select it. Drag to move.':'Wheel to zoom · Shift + wheel to rotate · Drag empty space to pan'):s.tool==='del'?'Click to detach. Click a bare Platform to remove it.':'Place '+names[s.tool]+' on an empty tile or socket. Esc to finish.')
+ const now=performance.now(),angles=visualAngles(now)
+ const guide=angles.size&&s.sim&&!info.shot?trace(s.pieces,s.max,catalogState,true,angles):info.result
+ drawScene(ctx,s,{...info,result:info.shot?.result??guide,angles,now})
+ if(angles.size||(!document.hidden&&!info.shot&&(guide.sample||info.animateContents)&&!matchMedia('(prefers-reduced-motion: reduce)').matches))draw()
  if(drag?.moved&&s.hover){
   let q=Math.cos(s.tilt*D),x=640+(s.hover.x-s.cx)*80*s.zoom,y=480*q+((s.hover.y-s.cy)*80*q+Math.sin(s.tilt*D)*20)*s.zoom
   ctx.globalAlpha=.66;showPart(ctx,'P',x,y,73*s.zoom,0,s.tilt)
@@ -242,17 +265,23 @@ function draw(){
 }
 function rotate(o,dir){
  if(!o||!rot(o.t))return
- remember()
- const pos=o.a/s.step
- o.a=norm((dir>0?Math.floor(pos+1e-8)+1:Math.ceil(pos-1e-8)-1)*s.step)
+ const now=performance.now(),from=visualAngles(now).get(o)??o.a,pos=o.a/s.step
+ const next=(dir>0?Math.floor(pos+1e-8)+1:Math.ceil(pos-1e-8)-1)*s.step
+ if(next>360||next<0)return
+ remember();o.a=next
+ const delta=((o.a-from+540)%360)-180
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)info.turns.set(o,{from,to:from+delta,start:now})
  if(s.tool!=='pick')choose('pick')
  select(o);update()
+}
+function emptyPlatform(o){
+ const {x,y}=o;for(const key of Object.keys(o))delete o[key];Object.assign(o,part('P',x,y))
 }
 function detach(o){
  if(!o)return
  remember()
  if(o.t==='P'){s.pieces.splice(s.pieces.indexOf(o),1);select(null)}
- else{delete o.lens;delete o.damp;o.t='P';o.a=0;select(o)}
+ else{emptyPlatform(o);select(o)}
  update()
 }
 function act(x,y){
@@ -262,13 +291,13 @@ function act(x,y){
  if(o&&o.t!=='P'){select(o);choose('pick');notify('Socket occupied. Detach first.');return}
  if(o&&s.tool==='P'){select(o);draw();return}
  remember()
- if(!o&&s.pieces.length>=MAX_PARTS){notify('Layout full. Remove a pedestal to place another.');return}
+ if(!o&&s.pieces.length>=MAX_PARTS){notify('Layout full. Remove a Platform to place another.');return}
  if(!o){o=part('P',x,y);s.pieces.push(o)}
  if(s.tool==='R'){
   let old=s.pieces.find(v=>v.t==='R')
-  o.a=old?old.a:90;if(old){old.t='P';old.a=0}
+  o.a=old?old.a:90;if(old){o.tank=old.tank;emptyPlatform(old)}
  }else o.a=s.tool==='M'?225:s.tool==='S'?90:0
- o.t=s.tool;select(o);update()
+ const sampleTool=s.tool==='B';o.t=sampleTool?'P':s.tool;select(o);update();if(sampleTool)$('sampleSearch').focus()
 }
 function locate(e){
  const r=board.getBoundingClientRect()
@@ -277,7 +306,7 @@ function locate(e){
  const x=Math.round(s.cx+(u-.5)*16/s.zoom),y=Math.round(s.cy+(v-.5)*12/s.zoom)
  hover(x,y)
 }
-// Auto-scroll the camera while the pointer carries a pedestal near any edge.
+// Auto-scroll the camera while the pointer carries a Platform near any edge.
 function edgePan(e){
  const d=drag
  if(!d||!d.moved)return
@@ -349,7 +378,7 @@ board.onpointerup=e=>{
   const {x,y,o}=s.hover,from=drag.o
   if(!o||o.t==='P'&&from.t!=='P'){
    remember()
-   if(o){o.t=from.t;o.a=from.a;if(from.lens)o.lens=from.lens;if(from.damp)o.damp=true;delete from.lens;delete from.damp;from.t='P';from.a=0;select(o)}
+   if(o){Object.assign(o,from,{x,y});emptyPlatform(from);select(o)}
    else{from.x=x;from.y=y;select(from)}
    update()
   }else if(o!==from)notify('That position is occupied.')
@@ -408,7 +437,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('keyup',e=>{if(e.code==='Space')spacePan=false;if(e.key==='Shift'){s.shift=false;remainder=0;$('hud').hidden=true;draw()}})
 window.onblur=()=>{spacePan=false;s.shift=false;s.hover=null;endDrag();$('hud').hidden=true}
 window.onresize=draw
-for(let [type,title] of [['pick','Select'],['P','Pedestal'],['R','Resonator'],['B','Resource Block'],['S','Splitter'],['M','Mirror'],['C','Collector'],['del','Detach']]){
+for(let [type,title] of [['pick','Select'],['P','Platform'],['R','Resonator'],['B','Sample'],['S','Splitter'],['M','Mirror'],['C','Spectra Collector'],['del','Detach']]){
  const b=document.createElement('button');b.dataset.t=type;b.title=names[type]||title
  if(names[type]){
   const icon=document.createElement('canvas');icon.width=icon.height=100
@@ -423,7 +452,7 @@ $('layouts').onchange=e=>{remember();preset(e.target.value)}
 $('reset').onclick=()=>{remember();preset(s.name)}
 $('undo').onclick=()=>back(historyList,future)
 $('redo').onclick=()=>back(future,historyList)
-$('sim').onclick=()=>{if(info.shot){info.shot=null;s.sim=true;runControls();persist();draw();return}remember();s.sim=!s.sim;update()}
+$('sim').onclick=()=>{if(info.shot){s.sim=true;update();return}remember();s.sim=!s.sim;update()}
 $('extract').onclick=extract
 $('minus').onclick=()=>{if(s.max>1){remember();s.max--;update()}}
 $('plus').onclick=()=>{if(s.max<6){remember();s.max++;update()}}
@@ -445,11 +474,32 @@ $('upload').onclick=()=>$('file').click()
 $('file').onchange=async()=>{
  let f=$('file').files[0];$('file').value=''
  if(!f)return
- try{if(f.size>650000)throw Error();let v=unpack(await f.text());remember();restore(v);notify('Layout loaded.')}
+ try{if(f.size>2100000)throw Error();let v=unpack(await f.text());remember();restore(v);notify('Layout loaded.')}
  catch{notify('Invalid layout. Current setup unchanged.')}
 }
+$('sampleSearch').oninput=listSamples
+$('sampleSearch').onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();$('sampleChoices').focus()}else if(e.key==='Enter')$('applySample').click()}
+$('sampleChoices').onkeydown=e=>{if(e.key==='Enter')$('applySample').click()}
+function assignSample(key){
+ const o=s.selected
+ if(!o||!['P','B'].includes(o.t))return
+ remember();emptyPlatform(o)
+ if(key){o.t='B';if(key==='custom')o.custom={order:s.order.slice(),n:s.n};else o.sample=key}
+ update()
+}
+$('applySample').onclick=()=>{const key=$('sampleChoices').value;if(catalogState?.status==='current'&&catalogState.index.resolve(key))assignSample(key)}
+$('customSample').onclick=()=>assignSample('custom')
+$('clearSample').onclick=()=>assignSample(null)
+$('stored').add(new Option('Empty',''))
+for(const color of spectraOrder)$('stored').add(new Option(spectrumLabel(color),color))
+$('stored').onchange=e=>{remember();const o=s.selected;if(e.target.value)o.stored=e.target.value;else{delete o.stored;o.fill=0}update()}
+$('fill').onchange=e=>{const o=s.selected,n=e.target.valueAsNumber*10;if(!Number.isInteger(n)||n<0||n>collectorCapacity||n&&!o.stored){inspect();notify('Select a color and enter 0–2,000 SU in tenths.');return}remember();o.fill=n;update()}
+$('tank').onchange=e=>{const n=e.target.valueAsNumber;if(!Number.isInteger(n)||n<0||n>4000){inspect();return}remember();s.selected.tank=n;update()}
+try{$('mute').checked=localStorage.getItem('luminancy.optics.mute')==='1'}catch{}
+$('mute').onchange=()=>{silence();try{localStorage.setItem('luminancy.optics.mute',$('mute').checked?'1':'0')}catch{}}
+window.addEventListener('pagehide',()=>{cancelTrial();routes();runControls()})
 try{const current=localStorage.getItem(storage)
- const val=current||localStorage.getItem('luminancy.optical.lab.v3')||localStorage.getItem('luminancy.optical.lab.v2')||localStorage.getItem('luminancy.optical.lab.v1');if(!val)throw Error()
+ const val=current||localStorage.getItem('luminancy.optical.lab.v4')||localStorage.getItem('luminancy.optical.lab.v3')||localStorage.getItem('luminancy.optical.lab.v2')||localStorage.getItem('luminancy.optical.lab.v1');if(!val)throw Error()
  const v=unpack(val)
  if(!current&&v.name==='Six splitters'&&v.pieces.map(o=>[o.t,o.x-OX,o.y-OY,o.a].join()).join('|')==='R,1,8,90|S,3,8,90|S,5,6,45|S,7,6,90|S,9,4,45|S,11,4,90|S,13,2,45|C,5,10,0|C,5,2,0|C,9,8,0|C,9,1,0|C,13,6,0|C,13,0,0|C,14,2,0')preset('Six splitters')
  else restore(v)}catch{preset('White light')}
