@@ -67,7 +67,8 @@ function palette(){
  s.order.forEach((v,i)=>{
   const b=$('palette').children[i]
   b.style.setProperty('--ink',colors[v]);b.classList.toggle('inactive',i>=s.n)
-  b.title=v+(i<s.n?' · active':' · inactive')+'. Click to make strongest.'
+  b.textContent=spectraNames[v]
+  b.title=spectrumLabel(v)+(i<s.n?' · active':' · inactive')+'. Click to make strongest.'
   b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',i<s.n)
  })
 }
@@ -76,7 +77,7 @@ for(let i=0;i<order.length;i++){
  b.onclick=()=>{if(i){remember();s.order.unshift(s.order.splice(i,1)[0]);update()}}
  $('palette').append(b)
 }
-for(const k of ['Red','Orange','Yellow','Green','Cyan','Blue','Violet'])$('lens').add(new Option(k,k))
+for(const color of Object.keys(spectraNames))$('lens').add(new Option(spectrumLabel(color),color))
 $('lens').onchange=e=>tune(s.selected,'lens',e.target.value)
 $('damp').onchange=e=>tune(s.selected,'damp',e.target.checked)
 $('zoomOut').onclick=()=>zoomStep(-1)
@@ -164,7 +165,7 @@ function inspect(){
  const a=$('model').getContext('2d')
  if(o)hero($('model'),o.t,o.a,cam);else a.clearRect(0,0,400,340)
  $('modelBox').hidden=!o;$('current').textContent=o?names[o.t]:'Choose a device'
- $('details').textContent=o?{P:'Empty socket. Choose a device and click here to mount it.',R:'White light can bounce off Mirrors. Aim it through a Resource Block to release Spectra.',B:'White light picks up the selected Spectra as it passes through this sample.',M:'The blue marker shows the reflective side. Turning the mirror changes the reflection by twice the angle.',S:'The gold edge faces the input. Pure beams always turn left. A lens selects a color from a mix.',C:'Accepts pure Spectra from any direction.'}[o.t]:'Select a device on the grid or place one from the toolbar.'
+ $('details').textContent=o?{P:'Empty socket. Choose a device and click here to mount it.',R:'White light can bounce off Mirrors. Aim it through a Resource Block to release Spectra.',B:'White light picks up the selected Spectra as it passes through this sample.',M:'The blue marker shows the reflective side. Turning the mirror changes the reflection by twice the angle.',S:'The gold edge faces the input. Pure beams always turn left. A lens selects a Spectrum from a mix.',C:'Accepts pure Spectra from any direction.'}[o.t]:'Select a device on the grid or place one from the toolbar.'
  $('pos').textContent=o?label(o.x,o.y):''
  $('manual').hidden=!o||!rot(o.t)||!(manual||matchMedia('(pointer: coarse)').matches)
  $('manualAngle').textContent=o?o.a+'°':''

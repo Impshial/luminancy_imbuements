@@ -76,8 +76,8 @@ dialog::backdrop{background:#080716cd}dialog h2{color:var(--gold)}dialog p{margi
 #simBox .row{gap:5px}
 #simBox .param{margin:9px 0}
 #simBox #nlabel{font-weight:650;color:#f1eefb}
-#palette{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:6px 0}
-#palette button{display:grid;place-items:center;min-width:0;padding:5px 0;border:1px solid #504c60;background:#2a2838}
+#palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.25rem,1fr));gap:5px;margin:6px 0}
+#palette button{display:grid;place-items:center;gap:3px;min-width:0;padding:5px 0;font-size:11px;border:1px solid #504c60;background:#2a2838}
 #palette button:before,.dot{content:"";display:inline-block;background:var(--ink);width:13px;height:13px;border-radius:50%;box-shadow:inset 0 1px 3px white,0 0 7px color-mix(in srgb,var(--ink),transparent 70%)}
 #palette button.inactive{background:transparent;border-color:#373647}
 #palette button.inactive:before{opacity:.32;box-shadow:none}

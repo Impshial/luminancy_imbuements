@@ -25,7 +25,11 @@ function sprite(t,a,tilt=0,spin=0){
   const h=j?[cos*.5,sin*v*.5]:l?[cos*.5,sin*v*.5]:[-sin*.5,cos*v*.5]
   const w=j?[-sin*.5,cos*v*.5]:[0,-u*.5]
   let col=GEO.atlas[p],light=j?1.06:1-.14*nx-.12*nz
-  const color='rgb('+col.match(/../g).map(ch=>Math.min(255,Math.round(parseInt(ch,16)*light))).join(',')+')'
+  // Only the Splitter's cyan and violet prism texels transmit light. The frame stays solid.
+  const glass=t==='S'&&p>=16&&p<=24
+  const alpha=glass?(p===19||p===20||p===24 ? .92 : .72):1
+  const rgb=col.match(/../g).map(ch=>Math.min(255,Math.round(parseInt(ch,16)*light)))
+  const color='rgba('+rgb.join(',')+','+alpha+')'
   polys.push([y*v+Z*u,180+k*X,180+k*(Z*v-y*u),h,w,color])
  }
  polys.sort((a,b)=>a[0]-b[0])

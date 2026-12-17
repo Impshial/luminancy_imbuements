@@ -1,4 +1,4 @@
-import {codes,names,domains,hues,parseAmount} from './cost.js'
+import {codes,names as colorNames,domains,hues,parseAmount} from './cost.js'
 import {blankItem,cellEdit,linkEdit,enableTag,conflicts,equal,idValid,metadata,splitKey,stats,transaction,values} from './spectra-model.js'
 import {SpectraSession} from './spectra-sync.js'
 import {membershipCSV,membershipPack,packFiles,refreshMembers,restore,zip} from './spectra-transfer.js'
@@ -22,8 +22,10 @@ const session=new SpectraSession({onStatus:(msg,retry=false)=>{$('sync').textCon
   review:(issues,pending)=>{const choice=prompt(details(issues,pending)+'\nType draft or shared. Cancel postpones review.');return choice==='draft'?true:choice==='shared'?false:null}})
 let view='items',page=0,detailKey='',fileMode='',pendingPaint=false
 const viewMemory={items:{page:0,scroll:0},tags:{page:0,scroll:0}},limit=25
-const namesFor=(p)=>codes.filter(c=>p[c]>0).sort((a,b)=>p[b]-p[a]).map(c=>names[codes.indexOf(c)]+' '+p[c]).join(' → ')
-for(const [i,c] of codes.entries()){$('color').add(new Option(names[i],c));$('sort').add(new Option('Highest '+names[i],c))}
+const names=colorNames.map(color=>spectraNames[color])
+const labels=colorNames.map(spectrumLabel)
+const namesFor=(p)=>codes.filter(c=>p[c]>0).sort((a,b)=>p[b]-p[a]).map(c=>labels[codes.indexOf(c)]+' '+p[c]).join(' → ')
+for(const [i,c] of codes.entries()){$('color').add(new Option(labels[i],c));$('sort').add(new Option('Highest '+labels[i],c))}
 const descriptions = [
   'Physical strength and impact, as in stone and anvils.',
   'Fuel and heat, as in charcoal and lava.',
@@ -33,11 +35,11 @@ const descriptions = [
   'Distance and movement through space, as in ender pearls.',
   'Magic and enchantment, as in Nether stars and bottles of enchanting.'
 ]
-for(const [i,name] of names.entries()){
+for(const i of names.keys()){
   const term=el('dt'), dot=el('i',undefined,'dot')
   dot.style.backgroundColor=hues[i]
   dot.setAttribute('aria-hidden','true')
-  term.append(dot, name+' · '+domains[i])
+  term.append(dot, labels[i]+' · '+domains[i])
   $('meanings').append(term,el('dd',descriptions[i]))
 }
 const wideGuide=matchMedia('(min-width: 1100px)')
@@ -47,7 +49,7 @@ wideGuide.addEventListener('change',setGuideLayout)
 
 for(const title of ['Material / tag',...names,'Total SU','Status']){
   const i=names.indexOf(title),th=el('th',title,i<0?'':'color-col')
-  if(i>=0){const dot=el('i',undefined,'dot');dot.style.backgroundColor=hues[i];th.prepend(dot)}
+  if(i>=0){const dot=el('i',undefined,'dot');dot.style.backgroundColor=hues[i];th.prepend(dot);th.title=labels[i]}
   $('head').append(th)
 }
 const dirtyInputs=new Map()
@@ -66,7 +68,7 @@ function flush(){
   session.schedule(0)
 }
 function numberInput(key,c){
-  const row=session.rows[key],group=key.startsWith('tags/'),p=values(session.rows,key),name=names[codes.indexOf(c)]
+  const row=session.rows[key],group=key.startsWith('tags/'),p=values(session.rows,key),name=labels[codes.indexOf(c)]
   const input=el('input',undefined,'su')
   input.type='text';input.inputMode='numeric';input.autocomplete='off';input.placeholder='—'
   input.dataset.key=key;input.dataset.code=c;input.value=p[c]??''
@@ -105,13 +107,13 @@ function numberInput(key,c){
 function updateTotals(key,p){
   const s=stats(p,session.rows[key]?.excluded)
   for(const t of document.querySelectorAll('[data-total="'+esc(key)+'"]'))t.textContent=String(s.total)
-  for(const t of document.querySelectorAll('[data-dominant="'+esc(key)+'"]'))t.textContent=s.dominant?names[codes.indexOf(s.dominant)]:'—'
+  for(const t of document.querySelectorAll('[data-dominant="'+esc(key)+'"]'))t.textContent=s.dominant?labels[codes.indexOf(s.dominant)]:'—'
 }
 function fieldSummary(key){
   const wrap=el('div',undefined,'fields'),row=session.rows[key],group=key.startsWith('tags/'),[_,id]=splitKey(key)
   const linked=group?row.members.filter(m=>session.rows['items/'+m]?.link===id):[]
   for(const [i,c] of codes.entries()){
-    const field=el('div'),l=el('label',names[i]+' SU');l.append(numberInput(key,c));field.append(l)
+    const field=el('div'),l=el('label',labels[i]+' SU');l.append(numberInput(key,c));field.append(l)
     if(group && row.enabled){
       const count=linked.filter(m=>Object.hasOwn(session.rows['items/'+m],c)).length
       field.append(el('small',count+' of '+linked.length+' differs '),button('Reapply',()=>{
@@ -167,7 +169,7 @@ function paint(force=false){
       tr.append(td)
     }
     const total=el('td',String(s.total));total.dataset.total=k
-    const dominant=el('small',s.dominant?names[codes.indexOf(s.dominant)]:'—');dominant.dataset.dominant=k
+    const dominant=el('small',s.dominant?labels[codes.indexOf(s.dominant)]:'—');dominant.dataset.dominant=k
     const status=el('td',group?(row.enabled?'Per item':'Browse only'):s.status);status.append(dominant);tr.append(total,status);frag.append(tr)
   }
   $('body').replaceChildren(frag);$('page').textContent=(list.length?page*limit+1:0)+'–'+Math.min(list.length,(page+1)*limit)+' of '+list.length
@@ -191,12 +193,12 @@ function drawDetail(key){
       box.append(button('Link ungrouped members',()=>{
         const candidates=row.members.map(m=>values(rows,'items/'+m)),first=candidates.find(p=>stats(p).total)||{}
         const preview=candidates.filter((p,i,a)=>a.findIndex(v=>equal(p,v))===i)
-        const raw=prompt(preview.slice(0,8).map(p=>namesFor(p)||'Unassigned').join('\n')+'\nChoose default SU in Red, Orange, Yellow, Green, Cyan, Blue, Violet order. Existing differences will be retained.',codes.map(c=>first[c]??'').join(','))
+        const raw=prompt(preview.slice(0,8).map(p=>namesFor(p)||'Unassigned').join('\n')+'\nEnter default SU in this order: '+labels.join(', ')+'. Existing differences will be retained.',codes.map(c=>first[c]??'').join(','))
         if(raw===null)return
         session.edit(enableTag(rows,key,parseProfile(raw,true)));openDetail(key)
       }))
-    }else box.append(button('Set multiple colors',()=>{
-      const raw=prompt('Enter color=SU pairs, e.g. R=8,G=100. Leave a value blank to clear it.')
+    }else box.append(button('Set multiple Spectra',()=>{
+      const raw=prompt('Enter Spectrum=SU pairs, e.g. Impetus=8,Vita=100. Leave a value blank to clear it.')
       if(raw!==null){editCells(key,parseProfile(raw,false));openDetail(key)}
     }))
     const members=el('details'),summary=el('summary','Member values');members.append(summary)
@@ -228,8 +230,9 @@ function parseProfile(text,ordered){
   const parts=text.split(','),out={}
   if(ordered&&parts.length!==7)throw Error('Enter seven comma-separated values.')
   parts.forEach((part,i)=>{
-    const pair=ordered?[codes[i],part]:part.split('='),c=pair[0].trim().toUpperCase()
-    if(pair.length!==2||!codes.includes(c)||Object.hasOwn(out,c))throw Error('Use one entry for each selected color.')
+    const pair=ordered?[codes[i],part]:part.split('='),key=pair[0].trim().toLowerCase()
+    const c=codes.find((code,j)=>[code,colorNames[j],names[j]].some(v=>v.toLowerCase()===key))
+    if(pair.length!==2||!codes.includes(c)||Object.hasOwn(out,c))throw Error('Use one entry for each selected Spectrum.')
     out[c]=parseAmount(pair[1].trim())
   })
   return out

@@ -5,7 +5,7 @@ import handler from '../api/catalog.js'
 import config from '../vercel.json' with {type:'json'}
 const assets = [
   "index.html", "imbuements.html", "home.css", "book.png", "optics.png", "transference_vial.png", "transference_vial_fill.png",
-  "app.js", "cost.js", "cost-defaults.js", "spectra.html", "spectra.js", "spectra-model.js", "spectra-sync.js", "spectra-transfer.js", "spectra.css",
+  "app.js", "cost.js", "cost-defaults.js", "spectra.html", "spectra.js", "spectra-names.js", "spectra-model.js", "spectra-sync.js", "spectra-transfer.js", "spectra.css",
   "model.js",
   "style.css",
   "bookmark.js",
