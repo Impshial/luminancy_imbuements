@@ -24,7 +24,7 @@ try{
   }
   await Promise.all([a.goto(url),b.goto(url)])
   for(const page of [a,b]){
-    assert.deepEqual(await page.locator('main nav a h2').allTextContents(),['Imbuements','Resonator Simulator','Spectra Catalog'])
+    assert.deepEqual(await page.locator('main nav a h2').allTextContents(),['Imbuements','Resonator Simulator','Spectra Catalog','Research Designer'])
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
   await shot(a,'home-desktop');await shot(b,'home-mobile')

@@ -1,6 +1,6 @@
 # Luminancy design tools
 
-The homepage links to Imbuements, Resonator Simulator and Spectra Catalog. Imbuements opens one shared catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
+The homepage links to Imbuements, Resonator Simulator, Spectra Catalog and Research Designer. Imbuements opens one shared catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
 
 | Tool | Routes | Storage |
 | --- | --- | --- |
@@ -8,6 +8,11 @@ The homepage links to Imbuements, Resonator Simulator and Spectra Catalog. Imbue
 | Imbuements | `/imbuements`, `/imbuements.html` | Existing Supabase catalog |
 | Spectra Catalog | `/spectra`, `/spectra.html` | Separate shared Supabase material catalog |
 | Resonator Simulator | `/resonator`, `/resonator.html` | Browser storage and JSON layout files |
+| Research Designer | `/research`, `/research.html` | Page memory only |
+
+## Research Designer
+
+Orrery Alignment reads the Spectra Catalog through GET `/api/spectra`. The game checks the nine playtest profiles before using them. When a profile changes it labels the local snapshot and keeps the rest of the Catalog. An offline game has 14 materials. Reloading clears the board. Run `node tests/research-browser.mjs` with the same Playwright settings as the other browser checks.
 
 ## Catalog
 

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Designer · Luminancy</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/research.css"><script defer src="/bookmark.js"></script>
+<script defer src="/spectra-names.js"></script><script type="module" src="/research.js"></script>
+</head><body class="research">
+<header><a class="logo" aria-label="Luminancy homepage" href="/"><svg width="31" height="38" viewBox="0 0 32 40" aria-hidden="true"><path fill="#ac88ed" d="M16 0 29 12 26 27 16 40 6 27 3 12Z"/><path fill="#eddfff" d="M16 0 10 13 3 12Z"/><path fill="#cfb7ff" d="M16 0 22 13 10 13Z"/><path fill="#8964c4" d="M10 13 16 40 22 13Z"/><path fill="#684293" d="M22 13 29 12 26 27 16 40Z"/></svg>Luminancy</a><nav class="tool-nav" aria-label="Tools"><a href="/imbuements">Imbuements</a><a href="/spectra">Spectra Catalog</a><a href="/resonator">Resonator Simulator</a><a href="/research" aria-current="page">Research Designer</a></nav></header>
+<main id="workspace">
+  <div class="heading"><h1>Research Designer</h1><div id="subject"></div><div id="gameActions"></div></div>
+  <div class="panels">
+    <aside id="catalogPanel" aria-label="Material picker">
+      <label for="game">Research Game</label><select id="game"></select>
+      <section id="picker" aria-label="Catalog">
+        <div class="searchline"><h2>Catalog</h2><input id="search" type="search" placeholder="Search materials..." aria-label="Search materials" autocomplete="off"><button id="closePicker" aria-label="Close Catalog">X</button></div>
+        <div class="filterbar"><div id="filters" role="group" aria-label="Require Spectra"></div><button id="clear">Clear</button></div>
+        <div class="sourcebar"><span id="source" role="status">Loading Catalog...</span><button id="retry" hidden>Retry</button></div>
+        <div class="columnTitles"><span>Material</span><span>Spectra (SU)</span></div>
+        <div id="materials"></div>
+      </section>
+    </aside>
+    <section id="gameBoard" aria-label="Research board"></section>
+  </div>
+</main></body></html>
