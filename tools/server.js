@@ -4,6 +4,7 @@ import spectra from '../api/spectra.js'
 import handler from '../api/catalog.js'
 import config from '../vercel.json' with {type:'json'}
 const assets = [
+  "progression.html","progression.css","progression.js","progression-data.json","progression-licenses.txt",
   "research.html","research.css","research.js","orrery.js","orrery-model.js","research-art.js","OrreryPixel.woff",
   "index.html", "imbuements.html", "home.css", "book.png", "optics.png", "transference_vial.png", "transference_vial_fill.png",
   "app.js", "cost.js", "cost-defaults.js", "spectra.html", "spectra.js", "spectra-names.js", "spectra-model.js", "spectra-sync.js", "spectra-transfer.js", "spectra.css",
@@ -23,11 +24,12 @@ const assets = [
 ]
 const files = Object.fromEntries(assets.map(name=>['/'+name,name]))
 files['/']='index.html'
+files['/progression']='progression.html'
 files['/imbuements']='imbuements.html'
 files['/research']='research.html'
 files['/spectra']='spectra.html'
 files['/resonator']='resonator.html'
-const mime={woff:'font/woff',js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',svg:'image/svg+xml',ogg:'audio/ogg',wav:'audio/wav'}
+const mime={txt:'text/plain',json:'application/json',woff:'font/woff',js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',svg:'image/svg+xml',ogg:'audio/ogg',wav:'audio/wav'}
 createServer(async (req,res)=>{
  try{
  for(const h of config.headers[0].headers)res.setHeader(h.key,h.value)

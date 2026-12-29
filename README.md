@@ -1,6 +1,6 @@
 # Luminancy design tools
 
-The homepage links to Imbuements, Resonator Simulator, Spectra Catalog and Research Designer. Imbuements opens one shared catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
+The homepage links to Imbuements, Resonator Simulator, Spectra Catalog, Research Designer and Progression Map. Imbuements opens one shared catalog. Anyone who can reach the site can read it, edit decisions and notes, and add or delete custom ideas. The catalog opens at the same address on every device. [Open Luminancy](https://luminancy-imbuements.vercel.app/)
 
 | Tool | Routes | Storage |
 | --- | --- | --- |
@@ -9,6 +9,23 @@ The homepage links to Imbuements, Resonator Simulator, Spectra Catalog and Resea
 | Spectra Catalog | `/spectra`, `/spectra.html` | Separate shared Supabase material catalog |
 | Resonator Simulator | `/resonator`, `/resonator.html` | Browser storage and JSON layout files |
 | Research Designer | `/research`, `/research.html` | Page memory only |
+| Progression Map | `/progression`, `/progression.html` | Read-only snapshot and browser-local planning state |
+
+## Progression Map
+
+Open `/progression` or `/progression.html`. Search by display name or registry ID, or choose a branch such as First Wand or First Steel. Select a node to inspect its recipe, direct inputs, missing supplies, build order and downstream uses. **Show path** isolates its dependencies. **Materials** expands the raw inputs. Solid arrows are direct inputs. Dashed arrows cross collapsed steps. Use **Fit view** for the whole graph. The connector selector offers Step, Curve (default) and Line. The browser remembers the connector style separately from the plan.
+
+**Have** records repeatable access on this browser. **Can make** means the immediate inputs are confirmed, **Needs steps** requires craftable intermediates, and **Missing** indicates unconfirmed supplies or a blocked route. A potential step assumes acquisition of the missing supplies. Steps count dependency depth. They are independent of time and player level. Reset clears recorded access and recipe choices. Explicit recipe choices last until reset or reload. The map reads only local static assets and has no inventory or catalog connection.
+
+The checked-in snapshot uses [Luminancy 0.9.0](https://github.com/Impshial/luminancy/tree/2fd4ffc020484767e2711f7aa99321eebbf33a0d). It covers 132 recipe files, including 34 Artisan recipes, three Athanor recipes, 25 spell unlocks and four Wand upgrades, plus operating rules, 19 imbuements and the seven Spectra. The shortest reachable route wins unless a route is pinned. Quantities are for one target. Consumed inputs sum before batch rounding, reusable equipment is counted at peak demand, and bucket leftovers stay with the receiving machine. The first Steel route consumes five Reservoirs in machine recipes and uses one more as a reusable transfer vessel.
+
+The planner uses default costs and first-imbuement prices. Vanilla acquisition is abbreviated, and only selected vanilla conversions are expanded. Extraction models two example samples per color from the shipped catalog and discards unused split outputs. Orrery analysis uses Oak Planks as an example. Alchemy covers setup because this revision ships no product recipes. World layouts, actual inventory counts, server overrides and custom data packs are outside this snapshot.
+
+### Refreshing the map
+
+1. Use a clean Luminancy source checkout. Review the manual operating rules, tags, rank requirements and sample choices in `tools/progression.py` against that revision before changing the supported version. Run `python tools/progression.py ../Luminancy` with Python 3.10+ from the website root. It reads the mod source, recipes, local item sprites and built-in Spectra archive and writes `public/progression-data.json` with the mod version and commit.
+2. The checked-in browser bundle uses React Flow 11.11.4, React 18.3.1 and Dagre. For UI or dependency changes run `pnpm install --frozen-lockfile` then `pnpm run build:map`. Commit the generated JS, CSS and license notices with the source changes. Data-only refreshes do not need rebundling.
+3. Run `node --test tests/*.test.js`. Installing the map development dependencies enables the Dagre layout check. The fallback layout and planning checks work without installation. Run `node tests/progression-browser.mjs` with Playwright and Chromium available for a loopback-only check. Set `TEST_PLAYWRIGHT` and `TEST_CHROMIUM` for separate installations. Captures including `wand.png` go to `node_modules/.map-check/`.
 
 ## Research Designer
 

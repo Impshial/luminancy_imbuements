@@ -4,17 +4,18 @@ import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
 const read=name=>readFileSync(new URL('../public/'+name,import.meta.url),'utf8')
 
-test('the homepage links to four separate tools and the Imbuements catalog remains shared',()=>{
+test('the homepage links to five separate tools and the Imbuements catalog remains shared',()=>{
   const home=read('index.html')
   const links=[...home.matchAll(/<a href="([^"]+)">[\s\S]*?<h2>([^<]+)<\/h2><\/a>/g)]
   assert.deepEqual(links.map(m=>[m[1],m[2]]),[
-    ['/imbuements','Imbuements'],['/resonator','Resonator Simulator'],['/spectra','Spectra Catalog'],['/research','Research Designer']
+    ['/imbuements','Imbuements'],['/resonator','Resonator Simulator'],['/spectra','Spectra Catalog'],['/research','Research Designer'],['/progression','Progression Map']
   ])
   assert.doesNotMatch(home,/src="\/app.js"|id="cards"/)
   const vercel=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'))
   for(const [,route] of links){
     const file=route.slice(1)+'.html'
     assert(vercel.rewrites.some(rule=>rule.source===route&&rule.destination==='/'+file))
+    assert.match(read(file),/href="\/progression"/)
     assert.match(read(file),/href="\/"/)
   }
   assert.match(read('imbuements.html'),/id="cards"/)

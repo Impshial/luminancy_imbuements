@@ -6,7 +6,7 @@ header { border-bottom: 1px solid #3b354b; background: #1b1824 }
 .brand { display: flex; gap: 12px; align-items: center; min-height: 76px; font: 26px Georgia,serif }
 main { padding-block: clamp(32px,6vw,78px) }
 h1 { margin: 0 0 28px; font: normal clamp(36px,5vw,54px)/1.1 Georgia,serif; letter-spacing: -.025em }
-nav { display: grid; gap: clamp(14px,2vw,24px); grid-template-columns: repeat(4,minmax(0,1fr)) }
+nav { display: grid; gap: clamp(14px,2vw,24px); grid-template-columns: repeat(6,minmax(0,1fr)) }
 nav a { overflow: hidden; color: inherit; background: #211d2b; border: 1px solid #474051; border-radius: 12px; text-decoration: none }
 nav a:hover,nav a:focus-visible { border-color: #c5a2f3; background: #2c2539 }
 nav a:focus-visible { outline: 3px solid #e6be81; outline-offset: 4px }
@@ -24,4 +24,8 @@ h2::after { content: ''; flex: none; width: 8px; height: 8px; border: solid #ccb
 .orrery i:nth-child(3) { height:32%; transform:translate(-50%,-50%) rotate(240deg); color:#799aff }
 .orrery i::after { content:""; display:block; width:10px; height:10px; position:absolute; top:-7px; left:calc(50% - 7px); background:currentColor; border:2px solid #23100e; box-shadow:0 0 0 2px #eba75d }
 @media (min-width:761px) and (max-width:1020px) { nav { grid-template-columns:repeat(2,minmax(0,1fr)) } }
-@media (max-width: 760px) { nav { grid-template-columns: 1fr } nav a { display: grid; grid-template-columns: minmax(96px,36%) 1fr; align-items: stretch } nav img,.vials,.orrery { height: 100%; min-height: 90px; object-fit: cover; border: 0; border-right: 1px solid #474051 } h2 { padding: 14px } }
+@media (max-width: 760px) { nav { grid-template-columns: 1fr } nav a { display: grid; grid-template-columns: minmax(96px,36%) 1fr; align-items: stretch } nav img,.vials,.orrery,.map-art { height: 100%; min-height: 90px; object-fit: cover; border: 0; border-right: 1px solid #474051 } h2 { padding: 14px } }
+
+.map-art{width:100%;display:block;aspect-ratio:1040/442;background:radial-gradient(ellipse,#453064,#20172e);border-bottom:1px solid #474051}
+@media(min-width:1021px){nav a{grid-column:span 2}nav a:nth-child(4){grid-column:2/span 2}}
+@media(min-width:761px) and (max-width:1020px){nav a:last-child{grid-column:1/-1;width:49%;justify-self:center}}

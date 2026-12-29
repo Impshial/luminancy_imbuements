@@ -25,6 +25,7 @@
     }
   ],
   "rewrites": [
+    {"source":"/progression","destination":"/progression.html"},
     {
       "source": "/research",
       "destination": "/research.html"
