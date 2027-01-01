@@ -1,6 +1,6 @@
 import {codes, validAmount} from './cost.js'
 const states=['Review','Keep','Revise','Later','Cut']
-const groups=['Tools','Adventuring','Utility','Functional blocks','Luminancy','Automatons']
+const groups=['Tools','Adventuring','Utility','Functional blocks','Luminancy','Luminancy Automatons']
 const str=(s,max,min=0)=>typeof s==='string'&&s.length<=max&&s.trim().length>=min&&!s.includes('\0')
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o)
 const only=(o,keys)=>Object.keys(o).every(k=>keys.includes(k))

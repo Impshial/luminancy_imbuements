@@ -96,7 +96,7 @@ Adventuring:'These effects belong to equipped items. Removing the item ends its 
 Utility:'Bind destinations and samples deliberately. An Imbuement can remember a place the player has visited or a material they have analyzed. It cannot find hidden resources.',
 'Functional blocks':'These are optional candidates. Imbue the empty block as an inventory item. Preserve its abilities on placement and pickup. Verify access before moving any contents.',
 Luminancy:'These are future options, including devices still in design. Extraction stays a single shot. Mixed beams cannot fill collectors and vials can never hold partial measures.',
-Automatons:'Optional add-on only. Attach the magic to equipment or a component. Ordinary Automaton jobs remain available without Imbuements.'
+'Luminancy Automatons':'Optional add-on only. Attach the magic to equipment or a component. Ordinary Automaton jobs remain available without Imbuements.'
 }
 function swatch(c,legend=false){const i=codes.indexOf(c), name=names[i], domain=domains[i], hex=swatchHues[i];return '<span class="tag"><i class="dot" style="background:'+hex+'"></i>'+name+(legend?' <small>· '+domain+'</small>':'')+'</span>'}
 $('legend').innerHTML=codes.map(k=>swatch(k,true)).join('')
