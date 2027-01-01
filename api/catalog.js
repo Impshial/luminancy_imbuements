@@ -1,4 +1,4 @@
-import {valid, validRecord} from '../public/model.js'
+import {currentCatalog, valid, validRecord} from '../public/model.js'
 
 export function allowsWrite(req) {
   const site = req.headers['sec-fetch-site']
@@ -41,6 +41,7 @@ export default async function handler(req, res) {
         Object.keys(input).some(field => !['revision', 'payload'].includes(field)) || !valid(input.payload)) {
       return reply(400, {error: 'Invalid revision or edits'})
     }
+    input.payload = currentCatalog(input.payload)
     if (Buffer.byteLength(JSON.stringify(input.payload)) > 2000000) return reply(413, {error: 'Catalog size limit'})
     // Older open tabs send legacy choices without prices. Keep saved overrides for
     // surviving entries, including choices absent from a legacy backup.
@@ -70,6 +71,6 @@ export default async function handler(req, res) {
     if (Array.isArray(rows) && !rows.length) return reply(req.method === 'GET' ? 503 : 409, {error: 'Missing record or revision changed'})
     if (!Array.isArray(rows) || rows.length !== 1 || !validRecord(rows[0])) return reply(502, {error: 'Unexpected catalog data'})
     const {revision, payload, updated_at} = rows[0]
-    return reply(200, {revision, payload, updated_at})
+    return reply(200, {revision, payload: currentCatalog(payload), updated_at})
   } catch { return reply(502, {error: 'Database unavailable'}) }
 }

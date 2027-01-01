@@ -1,6 +1,13 @@
 import {codes, validAmount} from './cost.js'
 const states=['Review','Keep','Revise','Later','Cut']
-const groups=['Tools','Adventuring','Utility','Functional blocks','Luminancy','Luminancy Automatons']
+const workerGroup='Luminancy Automatons'
+const groups=['Tools','Adventuring','Utility','Functional blocks','Luminancy',workerGroup]
+const groupName=g=>g==='Automatons'?workerGroup:g
+// Leave saved drafts intact so acknowledgements still match the original snapshots.
+const currentIdea=d=>groupName(d.g)===d.g?d:{...d,g:workerGroup}
+export function currentCatalog(p){
+ return {...p,ideas:p.ideas.map(currentIdea)}
+}
 const str=(s,max,min=0)=>typeof s==='string'&&s.length<=max&&s.trim().length>=min&&!s.includes('\0')
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o)
 const only=(o,keys)=>Object.keys(o).every(k=>keys.includes(k))
@@ -8,13 +15,13 @@ export function valid(p){
  if(!obj(p)||!only(p,['ideas','choices'])||!Array.isArray(p.ideas)||!obj(p.choices)||p.ideas.length>2000||Object.keys(p.choices).length>2500)return false
  const ids=new Set()
  for(const d of p.ideas){
-  if(!obj(d)||!only(d,['id','mine','t','n','g','c','effect','limit'])||d.mine!==true||!groups.includes(d.g)||!str(d.id,100)||!/^personal-[a-z0-9-]+$/.test(d.id)||ids.has(d.id)||!str(d.n,70,1)||!str(d.t,70,1)||!str(d.effect,1600,1)||!str(d.limit,1600)||!str(d.c,7)||!/^[ROYGCBV]*$/.test(d.c))return false
+  if(!obj(d)||!only(d,['id','mine','t','n','g','c','effect','limit'])||d.mine!==true||!groups.includes(groupName(d.g))||!str(d.id,100)||!/^personal-[a-z0-9-]+$/.test(d.id)||ids.has(d.id)||!str(d.n,70,1)||!str(d.t,70,1)||!str(d.effect,1600,1)||!str(d.limit,1600)||!str(d.c,7)||!/^[ROYGCBV]*$/.test(d.c))return false
   ids.add(d.id)
  }
  return Object.entries(p.choices).every(([k,v])=>str(k,180,1)&&!Object.hasOwn(Object.prototype,k)&&obj(v)&&only(v,['state','note','cost'])&&(!('cost' in v)||(obj(v.cost)&&only(v.cost,codes)&&Object.values(v.cost).every(validAmount)))&&states.includes(v.state)&&str(v.note,30000))
 }
 function flat(p){
- const m=new Map(p.ideas.map(d=>[d.id,{idea:d}]))
+ const m=new Map(p.ideas.map(d=>[d.id,{idea:currentIdea(d)}]))
  for(const [id,v] of Object.entries(p.choices))m.set(id,{...m.get(id),choice:v})
  return m
 }
@@ -80,7 +87,7 @@ export function imported(raw){
  }
  const result={ideas:p.ideas,choices:p.choices}
  if(!valid(result))throw new Error('Invalid catalog data.')
- return result
+ return currentCatalog(result)
 }
 
 export function validRecord(record) {

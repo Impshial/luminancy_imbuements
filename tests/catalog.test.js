@@ -1,11 +1,32 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { imported,reconcile,valid,same } from '../public/model.js'
+import { imported,reconcile,valid,same,recoverDrafts } from '../public/model.js'
 import handler from '../api/catalog.js'
 const raw=readFileSync(new URL('./fixture.json',import.meta.url),'utf8')
 const fixture=imported(raw)
 const empty={ideas:[],choices:{}}
+function workerCatalog(g){
+ const catalog=structuredClone(fixture)
+ catalog.ideas[0].g=g
+ catalog.choices[catalog.ideas[0].id].cost={R:12}
+ return catalog
+}
+test('the renamed group keeps saved reviews and merges old drafts without a category conflict',()=>{
+ const old=workerCatalog('Automatons'),current=workerCatalog('Luminancy Automatons')
+ assert.deepEqual(imported(JSON.stringify(old)),current)
+ assert.deepEqual(imported('<script id="personal" type="application/json">'+JSON.stringify(old)+'</script>'),current)
+ assert(!valid(workerCatalog('Unknown group')))
+ const local=structuredClone(old)
+ local.ideas[0].effect='Edited offline'
+ const draft={base:{revision:1,payload:old},local}
+ const result=recoverDrafts(current,[draft])
+ assert.equal(result.leftovers.size,0)
+ assert.deepEqual(result.payload.ideas,[{...current.ideas[0],effect:'Edited offline'}])
+ assert.deepEqual({...result.payload.choices},current.choices)
+ assert.equal(local.ideas[0].g,'Automatons')
+})
+
 test('123 built-in entries with stable IDs across 50 targets',()=>{
  const html=readFileSync(new URL('../public/imbuements.html',import.meta.url),'utf8')
  const items=JSON.parse(html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1])
@@ -88,6 +109,16 @@ test('shared API validates anonymous writes, their origin, size and revision bef
  assert.deepEqual((await call('GET'))[1].payload,fixture)
  assert.equal((await call('PUT',input))[0],409)
  assert.deepEqual(row.payload,fixture)
+ // Older rows and open tabs may still use the original group.
+ row.payload=workerCatalog('Automatons')
+ const priorRevision=row.revision
+ const [status,read]=await call('GET')
+ assert.equal(status,200)
+ assert.deepEqual(read.payload,workerCatalog('Luminancy Automatons'))
+ assert.equal(row.revision,priorRevision)
+ assert.equal(row.payload.ideas[0].g,'Automatons')
+ assert.equal((await call('PUT',{revision:priorRevision,payload:row.payload}))[0],200)
+ assert.deepEqual(row.payload,workerCatalog('Luminancy Automatons'))
  global.fetch=async()=>Response.json([])
  assert.equal((await call('GET'))[0],503)
  global.fetch=async()=>Response.json([{revision:0,payload:empty,updated_at:'invalid'}])
